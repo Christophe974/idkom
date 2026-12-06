@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Montage maison du père Noël</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Établi : la maquette 3D en haut comme sur l'établi, la fiche de l'étape dessous, repères de pièces au crayon */
+:root{
+  --bg:#eef1f3; --panel:#ffffff; --ink:#1d2630; --muted:#5d6a76; --line:#d5dbe0;
+  --accent:#e2550f; --accent-soft:#fde6d9; --stage:#e4e8eb; --ground:#d3d9de; --edge:#36414c;
+  --wood:#d8b98b; --ply:#cfae80; --ply10:#d9bb90; --ply5:#e2c9a3;
+  --screw:#1f6fe0; --screw-soft:#e3edfc; --steel:#8d98a3;
+  --pvc-wall:#9b5c2c; --pvc-roof:#f5f2ee; --pvc-door:#b3202a; --pvc-trim:#ffffff;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171c; --panel:#1a2128; --ink:#e7ecef; --muted:#9aa7b2; --line:#2c3640;
+  --accent:#ff7a3d; --accent-soft:#3a2418; --stage:#182027; --ground:#222c35; --edge:#0b0f12;
+  --screw:#4d93ff; --screw-soft:#16243a; --steel:#7b8793; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171c; --panel:#1a2128; --ink:#e7ecef; --muted:#9aa7b2; --line:#2c3640;
+  --accent:#ff7a3d; --accent-soft:#3a2418; --stage:#182027; --ground:#222c35; --edge:#0b0f12;
+  --screw:#4d93ff; --screw-soft:#16243a; --steel:#7b8793; color-scheme:dark}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:18px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
+h1{font:700 clamp(30px,5vw,46px)/1 var(--display);letter-spacing:.01em;margin:0;text-transform:uppercase;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0;max-width:62ch}
+.dims{display:flex;flex-wrap:wrap;gap:6px}
+.dims span{font:500 13px var(--mono);border:1px solid var(--line);border-radius:4px;padding:3px 8px;background:var(--panel);white-space:nowrap}
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.main{grid-template-columns:1fr}}
+.stage{position:relative;background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:4/3.4;max-width:100%}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.hint{position:absolute;left:12px;bottom:10px;font:500 12px var(--mono);color:var(--muted);pointer-events:none}
+.viewer{display:grid;gap:8px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font:600 13px var(--body);color:var(--muted)}
+@media (max-width:600px){.hint{display:none}}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.recenter{position:absolute;right:10px;bottom:8px;font:600 13px var(--body);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+.side{display:grid;gap:14px;min-width:0}
+.nav{display:flex;align-items:center;gap:10px}
+.nav button{font:700 15px var(--body);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer}
+.nav button:disabled{opacity:.4;cursor:default}
+.nav .count{font:700 22px var(--display);letter-spacing:.04em;flex:1;text-align:center;text-transform:uppercase}
+.nav .count b{color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chips button{flex:0 0 auto;font:500 13px var(--mono);min-width:38px;height:34px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+.chips button[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chips button.done{color:var(--ink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;display:grid;gap:12px;min-width:0}
+.card h2{font:700 28px/1.05 var(--display);margin:0;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.card h2 small{display:block;font:600 13px var(--mono);color:var(--accent);letter-spacing:.04em;margin-bottom:4px}
+.card ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.card p{margin:0}
+.vis{background:var(--screw-soft);border-radius:8px;padding:10px 12px 10px;font-size:15px}
+.vis h3{margin:0 0 6px;font:700 17px var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--screw)}
+.vis h3 i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--screw);margin-right:7px;vertical-align:1px}
+.vis ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.xray{display:flex;align-items:center;gap:6px;font:600 13px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer}
+.basics{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.basics summary{cursor:pointer;font:700 20px var(--display);text-transform:uppercase;letter-spacing:.03em}
+.basics ol{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;max-width:75ch}
+.tip{background:var(--accent-soft);border-radius:8px;padding:10px 12px;font-size:15px}
+.tip b{color:var(--accent)}
+.pieces{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td.rep{font:500 14px var(--mono);color:var(--accent);white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--mono);font-size:13px}
+footer{color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Montage de la maison du père Noël</h1>
+      <p class="sub">Urne aux dessins pour le Crédit Mutuel. Une étape à la fois : les pièces à poser sont en orange, celles déjà posées en bois.</p>
+    </div>
+    <div class="dims" aria-label="Dimensions">
+      <span>60 × 50 cm au sol</span><span>1,12 m au faîtage</span><span>fente 22 × 1,5</span><span>tasseaux 27 × 27</span>
+    </div>
+  </header>
+
+  <div class="main">
+    <div class="viewer">
+      <div class="stage" id="stage">
+        <div class="hint">Glisse pour tourner · pince pour zoomer</div>
+        <button class="recenter" id="recenter" type="button">Recentrer</button>
+      </div>
+      <div class="bar">
+        <div class="legend"><span><i style="background:var(--accent)"></i>à poser</span><span><i style="background:var(--wood)"></i>déjà posé</span><span><i style="background:var(--screw);border-radius:50%"></i>vis et équerres</span></div>
+        <label class="xray" for="xray"><input type="checkbox" id="xray" checked> Voir les vis à travers le bois</label>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="nav">
+        <button id="prev" type="button" aria-label="Étape précédente">‹ Avant</button>
+        <div class="count" id="count">Étape <b>1</b> / 12</div>
+        <button id="next" type="button" aria-label="Étape suivante">Après ›</button>
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="Étapes"></div>
+      <article class="card" id="card" aria-live="polite"></article>
+    </div>
+  </div>
+
+  <details class="basics" open>
+    <summary>Visser sans fendre le bois</summary>
+    <ol>
+      <li><b>Trace</b> au crayon l'endroit de la vis, au milieu de l'épaisseur de la pièce qui reçoit la vis.</li>
+      <li><b>Avant-trou</b> : foret de 3 mm (2,5 mm pour les vis 3,5), aussi profond que la vis. Sans lui, le sapin fend, surtout près d'un bout.</li>
+      <li><b>Fraisage</b> : un petit coup d'embout fraisoir pour que la tête de vis rentre à fleur du bois.</li>
+      <li><b>Colle</b> sur les deux surfaces, puis serre les pièces avec un serre-joint pour qu'elles ne bougent pas.</li>
+      <li><b>Visse</b> doucement jusqu'à ce que la tête affleure, sans forcer. Essuie tout de suite la colle qui déborde avec un chiffon humide.</li>
+    </ol>
+  </details>
+
+  <footer>D'après le plan de fabrication du 6 octobre 2026 (fente passée à 22 cm). Cotes en centimètres. Avant-trou de 3 mm à au moins 2 cm du bout de chaque tasseau, de la colle sur chaque surface en contact.</footer>
+</div>
+
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script>
+(function(){
+const STEPS=[
+ {t:"Le plancher",view:"front",
+  pieces:[["H","Plancher","CP 18 mm","1","60 × 75"]],
+  todo:["Pose le plancher bien à plat, sur deux tréteaux ou au sol.","La bande de 25 cm devant restera libre : c'est là que viendra la marche."],
+  tip:"Fais découper tous les rectangles de contreplaqué en magasin : il ne restera que les triangles et la fente à la scie sauteuse."},
+ {t:"Le cadre bas",view:"front",
+  pieces:[["A","Lisse longue","tasseau","2","60"],["B","Lisse courte","tasseau","2","44,6"]],
+  todo:["Glisse les deux lisses B entre les deux lisses A.","Par angle : 2 vis 4 × 60 à travers la lisse A, dans le bout de la lisse B, avec colle.","Vérifie l'équerre : les deux diagonales doivent être égales, environ 78,1 cm.","Pose le cadre sur le plancher, aligné sur l'arrière et les deux côtés, puis visse par-dessous : 8 vis 4 × 40."],
+  tip:"La colle prend en 20 minutes : tu as le temps de régler l'équerre avant de serrer."},
+ {t:"Les 4 montants",view:"front",
+  pieces:[["C","Montant d'angle","tasseau","4","74,6"]],
+  todo:["Pose un montant dans chaque angle, sur le cadre bas, à fleur de l'extérieur.","Colle + 2 équerres sur les faces intérieures de chaque montant.","Contrôle l'aplomb à l'équerre de menuisier."],
+  tip:"Pendant le séchage, tiens chaque montant avec un serre-joint et une chute vissée en diagonale."},
+ {t:"Le cadre haut",view:"front",
+  pieces:[["A","Lisse longue","tasseau","2","60"],["B","Lisse courte","tasseau","2","44,6"]],
+  todo:["Assemble le cadre haut exactement comme le cadre bas (diagonales égales).","Pose-le sur les montants, à fleur partout.","Visse en descendant dans le bout de chaque montant : 1 vis 4 × 60 par montant, avec colle."],
+  tip:"Le haut du cadre arrive à 81,8 cm du sol : mesure-le aux quatre coins, ils doivent être identiques."},
+ {t:"Les traverses avant et arrière",view:"front",
+  pieces:[["D","Traverse longue","tasseau","2","54,6"]],
+  todo:["Une traverse sur la face avant, une sur la face arrière, à fleur de l'extérieur.","Pose la chute de 40 cm debout sur le cadre bas : la traverse vient se poser dessus.","Fixe avec colle et équerres."],
+  tip:"Ces traverses soutiennent le PVC au milieu des grandes faces : sans elles, il plierait sous la main d'un enfant."},
+ {t:"Les traverses des pignons",view:"side",
+  pieces:[["E","Traverse courte","tasseau","2","44,6"]],
+  todo:["Même chose sur les deux côtés, avec la cale de 43 cm.","Fixe avec colle et équerres."],
+  tip:"Le décalage de 3 cm avec les traverses avant et arrière évite que les vis se croisent dans le montant."},
+ {t:"Les montants de porte",view:"back",
+  pieces:[["F","Montant de porte","tasseau","2","40"]],
+  todo:["Sur la face arrière, entre le cadre bas et la traverse D.","Le premier de 12,3 à 15 cm depuis le coin gauche, le second de 45 à 47,7 cm.","L'ouverture fait alors 30 × 40 cm."],
+  tip:"La face avant n'a pas de montants de porte : seule la traverse y est posée."},
+ {t:"Les pignons",view:"side",
+  pieces:[["L","Pignon (triangle)","CP 10 mm","2","base 50, haut 30"]],
+  todo:["Trace le triangle : sur un rectangle de 50 × 30, marque le milieu du grand côté (25 cm) et tire deux traits vers les coins du bas.","Coupe à la scie sauteuse 1 mm à l'extérieur du trait, puis ponce jusqu'au trait.","Pose chaque pignon sur la lisse courte du cadre haut, à fleur de l'extérieur : colle + 3 équerres à l'intérieur. Vérifie qu'il est bien vertical."],
+  tip:"La pente fait environ 50° : c'est elle qui donne sa silhouette à la maison."},
+ {t:"Les pannes du toit",view:"side",
+  pieces:[["G","Panne","tasseau","4","58"]],
+  todo:["Trace sur la face intérieure des pignons, en mesurant le long de la pente depuis le coin du bas : panne basse de 12 à 14,7 cm, panne haute de 31,3 à 34 cm, des deux côtés.","Une face de la panne doit affleurer le bord de la pente.","Fixe chaque panne avec colle + 2 vis 4 × 40 à travers le pignon, dans le bout de la panne."],
+  tip:"Les deux pannes hautes restent séparées d'environ 2 cm sous la pointe. Si elles se touchent, redescends-les un peu."},
+ {t:"Les pans du toit et la fente",view:"front",
+  pieces:[["N","Pan de toit","CP 5 mm","2","66 × 43"]],
+  todo:["Fente sur le pan avant (côté marche) : centrée de 22 à 44 cm sur la longueur, entre 13,25 et 14,75 cm du bord bas. Perce un trou de 14 mm à chaque bout, relie à la scie sauteuse, lime proprement.","Pose d'abord le pan arrière, puis le pan avant : 3 cm de débord de chaque côté, 4 cm en bas, le haut jusqu'au faîtage.","Colle + vis 3,5 × 20 tous les 15 cm sur les pannes et les pignons (avant-trou de 2,5 mm)."],
+  tip:"Trace les pannes au crayon sur le dessus du pan : tu sauras où visser. Peins ensuite en mat le dessous des débords."},
+ {t:"La marche",view:"front",
+  pieces:[["J","Face de marche","CP 18 mm","2","60 × 18,2"],["K","Côté de marche","CP 18 mm","2","21,4 × 18,2"],["I","Dessus de marche","CP 18 mm","1","60 × 25"]],
+  todo:["Assemble les faces J et les côtés K en caisse, les côtés entre les faces.","Conseil : verse 10 kg de sable dans la caisse avant de la fermer. Le lest est plus efficace devant, et les dessins tombent librement à l'intérieur.","Visse le dessus I, colle + vis 4 × 40, puis colle la bande antidérapante."],
+  tip:"La marche se fixe sur le plancher seulement après le PVC : 6 vis 4 × 40 par-dessous."},
+ {t:"Habillage et finitions",view:"front",final:true,
+  pieces:[["P1–P7","Panneaux PVC 3 mm imprimés","PVC","7","voir gabarits"],["M","Porte","CP 10 mm + PVC","1","34 × 44"],["—","Cornières, faîtage 3D, passe-lettre","","",""]],
+  todo:["Colle le PVC dans l'ordre : pignons, façades avant et arrière, cornières d'angle, pan arrière, pan avant (fente alignée), faîtage imprimé en 3D.","Porte : charnière piano dans le montant de gauche, moraillon à droite, clé au responsable du chalet.","Visse la marche contre la façade, pose le passe-lettre dans la fente."],
+  tip:"À vérifier avant d'imprimer : façade avant à 79,6 cm et façade arrière à 81,4 cm de haut, sinon le toit bute sur le PVC. Contrôle final : aucune pointe de vis qui dépasse, une feuille A4 et une feuille cartonnée passent sans accrocher, la maison ne se soulève pas quand on pousse le toit."}
+];
+// Où vont les vis, étape par étape (en bleu sur la 3D)
+const VIS={
+ 1:["Aucune vis : on pose seulement le plancher."],
+ 2:["<b>8 vis 4 × 60</b> aux angles : 2 par angle, à travers la lisse A, dans le bout de la lisse B.","<b>8 vis 4 × 40</b> par-dessous, à travers le plancher, dans le cadre : 2 sous chaque lisse.","Les vis d'angle tombent forcément près du bout de la lisse A (1,35 cm) : l'avant-trou de 3 mm y est indispensable, sinon le sapin fend."],
+ 3:["<b>8 équerres</b> : 2 au pied de chaque montant, côté intérieur. Une aile contre le montant, l'autre à plat sur la lisse.","<b>Vis 4 × 16</b> dans chaque trou d'équerre : elles sont courtes pour ne pas ressortir de l'autre côté."],
+ 4:["<b>8 vis 4 × 60</b> aux angles, exactement comme le cadre bas.","<b>4 vis 4 × 60</b> par le dessus, à travers le cadre haut, dans le bout de chaque montant, au centre du tasseau."],
+ 5:["<b>4 équerres</b> : une sous chaque bout de traverse, l'aile verticale contre le montant.","<b>Vis 4 × 16</b> dans les équerres. La cale de 40 cm tient la traverse pendant que tu visses."],
+ 6:["<b>4 équerres</b> : une sous chaque bout de traverse, contre le montant.","<b>Vis 4 × 16</b> dans les équerres, avec la cale de 43 cm."],
+ 7:["Le plan ne dit pas comment les fixer, voici ce que je te conseille :","<b>1 vis 4 × 60</b> par le dessus de chaque montant, à travers la traverse D, dans le bout du montant.","<b>1 équerre</b> au pied de chaque montant, posée sur la lisse du cadre bas. Vis 4 × 16."],
+ 8:["<b>6 équerres</b> : 3 par pignon, côté intérieur. Une aile contre le pignon, l'autre à plat sur la lisse du cadre haut.","<b>Vis 4 × 16</b> dans les équerres. Contrôle que le pignon est vertical avant de serrer."],
+ 9:["<b>8 vis 4 × 40</b> : 2 par panne, de l'extérieur, à travers le pignon, dans le bout de la panne.","Pour savoir où percer : trace la panne à l'intérieur du pignon, puis reporte le trait à l'extérieur avec l'équerre."],
+ 10:["<b>Environ 28 vis 3,5 × 20</b>, tous les 15 cm : 4 sur chaque panne et 3 dans le chant de chaque pignon, sur chaque pan.","Avant-trou de 2,5 mm bien au centre du chant du pignon : il ne fait que 1 cm d'épaisseur.","Fraise bien les têtes : le PVC sera collé par-dessus, rien ne doit dépasser."],
+ 11:["<b>8 vis 4 × 40</b> pour la caisse : 2 par angle, à travers les faces J, dans le chant des côtés K.","<b>8 vis 4 × 40</b> pour le dessus I, dans le chant des faces et des côtés.","Avant-trou de 3 mm : le chant du contreplaqué fend facilement."],
+ 12:["<b>6 vis 4 × 40</b> par-dessous, à travers le plancher, dans le bas de la marche.","Charnière piano et moraillon : vis courtes (3,5 × 16) dans les montants de porte.","Le PVC est collé à la MS polymère : aucune vis visible sur le décor."]
+};
+
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(36,1,1,3000);
+const controls=new THREE.OrbitControls(cam,renderer.domElement);
+controls.enableDamping=true;controls.target.set(0,55,8);controls.minDistance=90;controls.maxDistance=600;controls.maxPolarAngle=Math.PI*0.52;
+scene.add(new THREE.HemisphereLight(0xffffff,0x9aa4ad,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(120,260,180);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-120,right:120,top:160,bottom:-60,near:10,far:700});
+scene.add(sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshStandardMaterial({roughness:1}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+
+const KIND={pin:'--wood',cp18:'--ply',cp10:'--ply10',cp5:'--ply5',wall:'--pvc-wall',roof:'--pvc-roof',door:'--pvc-door',trim:'--pvc-trim',dark:'--edge'};
+const parts=[];
+function reg(mesh,step,kind){mesh.castShadow=true;mesh.receiveShadow=true;
+  mesh.material=new THREE.MeshStandardMaterial({roughness:.75});
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,20),new THREE.LineBasicMaterial({transparent:true,opacity:.55}));
+  mesh.add(e);scene.add(mesh);parts.push({mesh,step,kind,edges:e});}
+function box(step,kind,x1,x2,y1,y2,z1,z2){const m=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,y2-y1,z2-z1));m.position.set((x1+x2)/2,(y1+y2)/2,(z1+z2)/2);reg(m,step,kind);return m;}
+const a=Math.atan(30/25),ca=Math.cos(a),sa=Math.sin(a);
+// pièce posée sur la pente : s le long de la pente depuis le coin bas, n vers l'intérieur
+function slope(step,kind,side,x1,x2,s1,s2,n1,n2){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,n2-n1,s2-s1));
+  const sm=(s1+s2)/2,nm=(n1+n2)/2;
+  const uz=-side*ca,uy=sa,nz=-side*sa,ny=-ca;
+  m.position.set((x1+x2)/2,81.8+uy*sm+ny*nm,side*25+uz*sm+nz*nm);
+  m.rotation.x=side>0?Math.PI+a:-a;reg(m,step,kind);return m;}
+function prism(step,kind,pts,depth,x,holes){const sh=new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],p[1])));
+  (holes||[]).forEach(h=>sh.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(p[0],p[1])))));
+  const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth,bevelEnabled:false}));return {m,reg:()=>reg(m,step,kind)};}
+
+// 1 plancher
+box(1,'cp18',-30,30,0,1.8,-25,50);
+// 2 cadre bas, 4 cadre haut
+[[2,1.8],[4,79.1]].forEach(([st,y])=>{
+  box(st,'pin',-30,30,y,y+2.7,22.3,25);box(st,'pin',-30,30,y,y+2.7,-25,-22.3);
+  box(st,'pin',-30,-27.3,y,y+2.7,-22.3,22.3);box(st,'pin',27.3,30,y,y+2.7,-22.3,22.3);});
+// 3 montants
+[[-30,-27.3],[27.3,30]].forEach(([x1,x2])=>[[-25,-22.3],[22.3,25]].forEach(([z1,z2])=>box(3,'pin',x1,x2,4.5,79.1,z1,z2)));
+// 5 traverses D, 6 traverses E
+box(5,'pin',-27.3,27.3,44.5,47.2,22.3,25);box(5,'pin',-27.3,27.3,44.5,47.2,-25,-22.3);
+box(6,'pin',-30,-27.3,47.5,50.2,-22.3,22.3);box(6,'pin',27.3,30,47.5,50.2,-22.3,22.3);
+// 7 montants de porte (face arrière, vus de dos : coin gauche = x positif)
+box(7,'pin',15,17.7,4.5,44.5,-25,-22.3);box(7,'pin',-17.7,-15,4.5,44.5,-25,-22.3);
+// 8 pignons
+[[30],[-29]].forEach(([x])=>{const p=prism(8,'cp10',[[-25,0],[25,0],[0,30]],1);p.m.rotation.y=-Math.PI/2;p.m.position.set(x,81.8,0);p.reg();});
+// 9 pannes
+[1,-1].forEach(sd=>{slope(9,'pin',sd,-29,29,12,14.7,0,2.7);slope(9,'pin',sd,-29,29,31.3,34,0,2.7);});
+// 10 pans + fente
+slope(10,'cp5',1,-33,33,-4,39.05,-0.5,0);slope(10,'cp5',-1,-33,33,-4,39.05,-0.5,0);
+slope(10,'dark',1,-11,11,9.25,10.75,-0.56,-0.1);
+// 11 marche
+box(11,'cp18',-30,30,1.8,20,48.2,50);box(11,'cp18',-30,30,1.8,20,25.3,27.1);
+box(11,'cp18',-30,-28.2,1.8,20,27.1,48.2);box(11,'cp18',28.2,30,1.8,20,27.1,48.2);
+box(11,'cp18',-30,30,20,21.8,25.3,50);
+// 12 habillage
+box(12,'wall',-30.3,30.3,1.8,81.4,25,25.3);
+{const p=prism(12,'wall',[[-30.3,0],[30.3,0],[30.3,81.4],[-30.3,81.4]],0.3,0,[[[-15,4.5],[15,4.5],[15,44.5],[-15,44.5]]]);p.m.position.set(0,0,-25.3);p.reg();}
+[[30.3],[-30]].forEach(([x])=>{const p=prism(12,'wall',[[-25,0],[25,0],[25,81.8],[0,111.8],[-25,81.8]],0.3);p.m.rotation.y=-Math.PI/2;p.m.position.set(x,0,0);p.reg();});
+slope(12,'roof',1,-34,34,-5,39.05,-0.8,-0.5);slope(12,'roof',-1,-34,34,-5,39.05,-0.8,-0.5);
+slope(12,'dark',1,-11,11,9.25,10.75,-0.86,-0.4);
+slope(12,'trim',1,-12.5,12.5,8.4,11.6,-1.3,-0.8);slope(12,'dark',1,-11,11,9.25,10.75,-1.36,-1.2);
+box(12,'door',-17,17,2.5,46.5,-26.6,-25.3);
+[[-31.2,-29.2],[29.2,31.2]].forEach(([x1,x2])=>[[-26.2,-24.2],[24.2,26.2]].forEach(([z1,z2])=>box(12,'trim',x1,x2,1.8,81,z1,z2)));
+// faîtage imprimé en 3D : un V ouvert à 80° qui coiffe la jonction des deux pans, bourrelet de neige au sommet
+[1,-1].forEach(sd=>slope(12,'trim',sd,-34,34,34.5,39.6,-1.5,-0.8));
+{const g=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,68,16));g.rotation.z=Math.PI/2;g.position.set(0,113.2,0);reg(g,12,'trim');}
+
+// ── Vis et équerres ──
+const hardware=[];
+const Y=new THREE.Vector3(0,1,0);
+function screw(step,from,dir,len){
+  const d=new THREE.Vector3(...dir).normalize(),o=new THREE.Vector3(...from);
+  const g=new THREE.Group();
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(0.6,0.3,len,10));body.position.y=len/2;
+  const head=new THREE.Mesh(new THREE.CylinderGeometry(1.25,0.6,0.5,14));head.position.y=0.2;
+  g.add(body,head);g.quaternion.setFromUnitVectors(Y,d);g.position.copy(o);
+  scene.add(g);hardware.push({obj:g,meshes:[body,head],step,kind:'screw'});}
+function bracket(step,O,u,v){ // équerre 40 × 40, largeur 2 cm : aile u (le long de la 1re surface), aile v (sur la 2e)
+  const o=new THREE.Vector3(...O),U=new THREE.Vector3(...u),V=new THREE.Vector3(...v),W=new THREE.Vector3().crossVectors(U,V);
+  const g=new THREE.Group(),ms=[];
+  const plate=(along,thick)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1));
+    const c=o.clone().addScaledVector(along,2).addScaledVector(thick,0.12);m.position.copy(c);
+    const basis=new THREE.Matrix4().makeBasis(along,thick,new THREE.Vector3().crossVectors(along,thick));m.quaternion.setFromRotationMatrix(basis);m.scale.set(4,0.24,2);g.add(m);ms.push(m);};
+  plate(U,V);plate(V,U);scene.add(g);hardware.push({obj:g,meshes:ms,step,kind:'bracket'});}
+const SP=(side,x,s,n)=>[x,81.8+sa*s-ca*n,side*25-side*ca*s-side*sa*n];
+const NIN=side=>[0,-ca,-side*sa];
+const S2=[-1,1];
+// 2 et 4 : vis d'angle à travers A dans B
+[[2,1.8],[4,79.1]].forEach(([st,y0])=>S2.forEach(sx=>S2.forEach(sz=>[0.8,1.9].forEach(dy=>screw(st,[sx*28.65,y0+dy,sz*25],[0,0,-sz],6)))));
+// 2 : 8 vis par-dessous dans le cadre bas
+[[15,23.65],[-15,23.65],[15,-23.65],[-15,-23.65],[28.65,10],[28.65,-10],[-28.65,10],[-28.65,-10]].forEach(([x,z])=>screw(2,[x,0,z],[0,1,0],4));
+// 3 : équerres au pied des montants
+S2.forEach(sx=>S2.forEach(sz=>{bracket(3,[sx*27.3,4.5,sz*23.65],[0,1,0],[-sx,0,0]);bracket(3,[sx*28.65,4.5,sz*22.3],[0,1,0],[0,0,-sz]);}));
+// 4 : vis dans le bout des montants
+S2.forEach(sx=>S2.forEach(sz=>screw(4,[sx*28.65,81.8,sz*23.65],[0,-1,0],6)));
+// 5 et 6 : équerres sous les traverses
+S2.forEach(sx=>S2.forEach(sz=>{bracket(5,[sx*27.3,44.5,sz*23.65],[0,-1,0],[-sx,0,0]);bracket(6,[sx*28.65,47.5,sz*22.3],[0,-1,0],[0,0,-sz]);}));
+// 7 : montants de porte
+[[16.35,15,-1],[-16.35,-15,1]].forEach(([xc,xf,vx])=>{screw(7,[xc,47.2,-23.65],[0,-1,0],6);bracket(7,[xf,4.5,-23.65],[0,1,0],[vx,0,0]);});
+// 8 : équerres des pignons
+S2.forEach(sx=>[-15,0,15].forEach(z=>bracket(8,[sx*29,81.8,z],[0,1,0],[-sx,0,0])));
+// 9 : vis à travers le pignon dans les pannes
+S2.forEach(side=>[13.35,32.65].forEach(sc=>[-0.65,0.65].forEach(ds=>S2.forEach(sx=>{const p=SP(side,0,sc+ds,1.35);screw(9,[sx*30,p[1],p[2]],[-sx,0,0],4);}))));
+// 10 : vis des pans (perpendiculaires au pan)
+S2.forEach(side=>{[13.35,32.65].forEach(sc=>[-22.5,-7.5,7.5,22.5].forEach(x=>screw(10,SP(side,x,sc,-0.5),NIN(side),2)));
+  S2.forEach(sx=>[5,20,35].forEach(s=>screw(10,SP(side,sx*29.5,s,-0.5),NIN(side),2)));});
+// 11 : marche
+S2.forEach(sx=>[6.8,14.8].forEach(y=>{screw(11,[sx*29.1,y,50],[0,0,-1],4);screw(11,[sx*29.1,y,25.3],[0,0,1],4);}));
+[[-20,49.1],[0,49.1],[20,49.1],[-20,26.2],[0,26.2],[20,26.2],[29.1,37.7],[-29.1,37.7]].forEach(([x,z])=>screw(11,[x,21.8,z],[0,-1,0],4));
+// 12 : marche vissée par-dessous
+[[-20,49.1],[0,49.1],[20,49.1],[-20,26.2],[0,26.2],[20,26.2]].forEach(([x,z])=>screw(12,[x,0,z],[0,1,0],4));
+const xray=document.getElementById('xray');
+
+let step=1;
+const VIEWS={front:[115,118,215],side:[220,125,70],back:[-120,118,-205]};
+let camGoal=null;
+function applyColors(){
+  const accent=new THREE.Color(css('--accent')),edge=new THREE.Color(css('--edge'));
+  scene.background=new THREE.Color(css('--stage'));ground.material.color.set(css('--ground'));
+  const fin=STEPS[step-1].final;
+  parts.forEach(p=>{
+    const show=fin? true : p.step<=step;
+    const hiddenUnderPvc=fin && p.step<12 && p.step!==11 && p.step!==1;
+    p.mesh.visible=show && !hiddenUnderPvc;
+    const cur=p.step===step && !fin;
+    const base=new THREE.Color(css(KIND[p.kind]));
+    p.mesh.material.color.copy(cur && p.kind!=='dark'?accent:base);
+    p.mesh.material.emissive=new THREE.Color(cur&&p.kind!=='dark'?accent:0x000000);
+    p.mesh.material.emissiveIntensity=cur?0.18:0;
+    p.edges.material.color.copy(edge);
+  });
+  const blue=new THREE.Color(css('--screw')),steel=new THREE.Color(css('--steel'));
+  const see=xray.checked;
+  hardware.forEach(h=>{
+    const cur=h.step===step;
+    // vis : seulement celles de l'étape ; équerres : elles restent en place une fois posées
+    h.obj.visible=fin ? cur : (h.kind==='screw' ? cur : h.step<=step);
+    h.meshes.forEach(m=>{
+      if(!m.material.isMeshStandardMaterial) m.material=new THREE.MeshStandardMaterial({metalness:.5,roughness:.35});
+      m.material.color.copy(cur?blue:steel);
+      m.material.emissive=new THREE.Color(cur?blue:0x000000);m.material.emissiveIntensity=cur?0.45:0;
+      m.material.depthTest=!(cur&&see);m.renderOrder=cur&&see?999:0;m.material.needsUpdate=true;
+    });
+  });
+}
+function render(){
+  const s=STEPS[step-1];
+  document.getElementById('count').innerHTML=`Étape <b>${step}</b> / ${STEPS.length}`;
+  document.getElementById('prev').disabled=step===1;document.getElementById('next').disabled=step===STEPS.length;
+  [...document.querySelectorAll('#chips button')].forEach((b,i)=>{b.setAttribute('aria-current',i+1===step?'step':'false');b.classList.toggle('done',i+1<step);});
+  const rows=s.pieces.map(p=>`<tr><td class="rep">${p[0]}</td><td>${p[1]}${p[2]?`<br><span style="color:var(--muted);font-size:13px">${p[2]}</span>`:''}</td><td class="num">${p[3]}</td><td class="num">${p[4]}</td></tr>`).join('');
+  document.getElementById('card').innerHTML=`<h2><small>ÉTAPE ${String(step).padStart(2,'0')}</small>${s.t}</h2>
+   <div class="pieces"><table><thead><tr><th>Repère</th><th>Pièce</th><th>Qté</th><th>Cote</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <ol>${s.todo.map(t=>`<li>${t}</li>`).join('')}</ol>
+   <div class="vis"><h3><i></i>Les vis de cette étape</h3><ul>${(VIS[step]||[]).map(t=>`<li>${t}</li>`).join('')}</ul></div>
+   <p class="tip"><b>Astuce · </b>${s.tip}</p>`;
+  applyColors();camGoal=new THREE.Vector3(...VIEWS[s.view]);
+  try{localStorage.setItem('urne-step',String(step))}catch(e){}
+}
+function go(n){step=Math.max(1,Math.min(STEPS.length,n));render();}
+const chips=document.getElementById('chips');
+STEPS.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=String(i+1).padStart(2,'0');b.title=s.t;b.setAttribute('role','tab');b.onclick=()=>go(i+1);chips.appendChild(b);});
+xray.addEventListener('change',applyColors);
+document.getElementById('prev').onclick=()=>go(step-1);document.getElementById('next').onclick=()=>go(step+1);
+document.getElementById('recenter').onclick=()=>{controls.target.set(0,55,8);camGoal=new THREE.Vector3(...VIEWS[STEPS[step-1].view]);};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(step+1);if(e.key==='ArrowLeft')go(step-1);});
+renderer.domElement.addEventListener('pointerdown',()=>{camGoal=null;});
+renderer.domElement.addEventListener('wheel',()=>{camGoal=null;},{passive:true});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(stage);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyColors);
+new MutationObserver(applyColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+try{const s=parseInt(localStorage.getItem('urne-step'),10);if(s>=1&&s<=STEPS.length)step=s;}catch(e){}
+{const m=/etape-(\d+)/.exec(location.hash);if(m){const n=+m[1];if(n>=1&&n<=STEPS.length)step=n;}}
+cam.position.set(...VIEWS[STEPS[step-1].view]);resize();render();
+(function loop(){requestAnimationFrame(loop);
+  if(camGoal){if(reduce){cam.position.copy(camGoal);camGoal=null;}else{cam.position.lerp(camGoal,0.08);if(cam.position.distanceTo(camGoal)<0.5)camGoal=null;}}
+  controls.update();renderer.render(scene,cam);})();
+})();
+</script>

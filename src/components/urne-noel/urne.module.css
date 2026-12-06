@@ -1,0 +1,79 @@
+/* Page « Urne de Noël » : guirlande qui scintille, barres des chiffres, égaliseur du lutin. */
+
+@keyframes scintille {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+.guirlande {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.point {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ffd27a;
+  box-shadow: 0 0 10px 2px rgba(255, 196, 92, 0.75);
+  animation: scintille 2.6s ease-in-out infinite;
+  animation-delay: var(--delai, 0s);
+}
+.pointRouge {
+  background: #ff5a6e;
+  box-shadow: 0 0 10px 2px rgba(255, 70, 100, 0.7);
+}
+
+/* Cascade : la lumière dévale le toit, un point après l'autre */
+@keyframes cascade {
+  0%, 70%, 100% { opacity: 0.18; }
+  8% { opacity: 1; box-shadow: 0 0 16px 5px rgba(255, 255, 255, 0.85); background: #fff; }
+}
+.pointCascade {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #ffd27a;
+  opacity: 0.18;
+  animation: cascade 3.2s linear infinite;
+  animation-delay: var(--delai, 0s);
+}
+
+/* Barres des chiffres : elles poussent à l'arrivée */
+@keyframes pousse {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.barre {
+  transform-origin: bottom;
+  animation: pousse 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delai, 0ms);
+}
+
+/* Égaliseur pendant que le lutin parle */
+@keyframes danse {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.egaliseur {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+}
+.egaliseur span {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: danse 0.7s ease-in-out infinite;
+}
+.egaliseur span:nth-child(2) { animation-delay: -0.25s; }
+.egaliseur span:nth-child(3) { animation-delay: -0.5s; }
+.egaliseur span:nth-child(4) { animation-delay: -0.1s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .point, .pointCascade, .barre, .egaliseur span { animation: none; }
+  .point { opacity: 0.9; }
+  .pointCascade { opacity: 0.6; }
+}

@@ -48,6 +48,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     {
+      url: `${BASE_URL}/atelier/urne-de-noel`,
+      lastModified: new Date("2026-12-06"),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
       url: `${BASE_URL}/savoir-faire`,
       lastModified: new Date("2026-02-10"),
       changeFrequency: "monthly",
