@@ -13,6 +13,7 @@ import Counter from './Counter';
 import GlitchStat from './GlitchStat';
 import TestimonialCarousel from './TestimonialCarousel';
 import type { HomepageData } from '@/lib/api';
+import home from './home/home.module.css';
 
 interface BentoGridProps {
   data: HomepageData;
@@ -22,17 +23,31 @@ export default function BentoGrid({ data }: BentoGridProps) {
   const { site, stats, featured_projets, testimonials, categories } = data;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" style={{ gridAutoRows: '140px' }}>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" style={{ gridAutoRows: 'minmax(140px, auto)' }}>
       {/* HERO - 2x4 */}
       <div className="md:col-span-2 row-span-4 bento-card rounded-3xl p-8 bg-gradient-to-br from-[#ff2d55]/10 via-[#7928ca]/5 to-transparent md:backdrop-blur-sm border border-white/10 relative gradient-border animate-fade-in-up">
+        {/* Faisceaux de scène qui balaient le fond */}
+        <div className={home.scene} aria-hidden="true">
+          <span className={home.faisceau} />
+          <span className={home.faisceau} />
+          <span className={home.faisceau} />
+          <div className={home.grain} />
+        </div>
         <div className="h-full flex flex-col justify-between relative z-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-zinc-400 mb-6">
-              <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-              </span>
-              Atelier créatif depuis 1996
+            <div className="flex flex-wrap items-center gap-2 mb-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-zinc-400">
+                <span className="flex h-2 w-2 relative">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                </span>
+                Atelier créatif depuis 1996
+              </div>
+              <a href="#nouveautes" className={home.pastille}>
+                <span className={home.pastilleMot}>Nouveau</span>
+                Les nouveautés de décembre
+                <ArrowRightIcon size={14} />
+              </a>
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] text-white mb-4">
               Agence de communication<br />
@@ -157,7 +172,7 @@ export default function BentoGrid({ data }: BentoGridProps) {
           {/* Project info */}
           <div className="absolute bottom-5 left-5 right-5 flex justify-between items-end z-10">
             <div>
-              <span className="text-xs text-zinc-400 uppercase tracking-wider">Réalisation phare 2025</span>
+              <span className="text-xs text-zinc-400 uppercase tracking-wider">Réalisation à la une</span>
               <h4 className="text-xl font-semibold text-white mt-1">{featured_projets[0]?.title || 'BIO360 — Nantes'}</h4>
               <p className="text-zinc-300 text-sm">
                 {featured_projets[0]?.stats?.stands && `${featured_projets[0].stats.stands} stands • `}

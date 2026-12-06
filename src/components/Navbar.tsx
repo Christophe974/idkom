@@ -16,27 +16,19 @@ export default function Navbar({ menus }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const defaultMenus = [
-    { label: 'Porte-clés NFC', url: '/porte-cles-nfc' },
-    { label: "L'Atelier", url: '/atelier' },
+    { label: 'Séminaires', url: '/seminaire-soiree-entreprise' },
+    { label: 'Animations', url: '/animations' },
     { label: 'Réalisations', url: '/realisations' },
     { label: 'Savoir-faire', url: '/savoir-faire' },
-    { label: 'Animations', url: '/animations' },
+    { label: "L'Atelier", url: '/atelier' },
     { label: 'Blog', url: '/blog' },
   ];
 
-  // Le porte-clé NFC est un produit à part entière : on garantit son entrée dans le
-  // menu même si le CMS (menus.php) ne la liste pas encore. Placée en tête.
-  const productLink = { label: 'Porte-clés NFC', url: '/porte-cles-nfc' };
-  // La boutique est LA destination commerciale (boutique.idkom.fr) : entrée garantie,
-  // en tête du menu, sur toutes les pages (lien qui transmet l'autorité SEO du domaine).
-  const boutiqueLink = { label: 'Boutique', url: 'https://boutique.idkom.fr' };
-  const cmsMenus = menus || defaultMenus;
-  const withProduct = cmsMenus.some((m) => m.url === productLink.url)
-    ? cmsMenus
-    : [productLink, ...cmsMenus];
-  const menuItems = withProduct.some((m) => m.url === boutiqueLink.url)
-    ? withProduct
-    : [boutiqueLink, ...withProduct];
+  // La boutique et les porte-clés NFC quittent le menu de la vitrine (ils auront leur
+  // propre site) : on les écarte même si le CMS (cms_menus) les liste encore.
+  const horsMenu = (url: string) =>
+    url.includes('boutique.idkom.fr') || url.startsWith('/porte-cles-nfc');
+  const menuItems = (menus || defaultMenus).filter((m) => !horsMenu(m.url));
 
   return (
     <nav className="fixed top-0 w-full z-50 border-b border-white/5 bg-zinc-950/95 md:bg-zinc-950/80 md:backdrop-blur-xl">

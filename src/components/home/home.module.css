@@ -1,0 +1,377 @@
+/* ============================================================
+   Page d'accueil : habillage (nouveautés, bandeau, haut de page)
+   ============================================================ */
+
+/* ---------- Entrée des blocs au défilement ---------- */
+.revealHidden {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.revealShown {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Surtitre de section ---------- */
+.surtitre {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ff2d55;
+}
+.surtitreTrait {
+  display: inline-block;
+  width: 2.25rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ff2d55, #7928ca, #00d4ff);
+}
+
+/* ---------- Bandeau défilant ---------- */
+.marquee {
+  position: relative;
+  margin-top: 1.5rem;
+  overflow: hidden;
+  padding: 1.1rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marqueePiste {
+  display: flex;
+  width: max-content;
+  animation: defile 48s linear infinite;
+}
+.marquee:hover .marqueePiste {
+  animation-play-state: paused;
+}
+.marqueeSerie {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.marqueeMot {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #71717a;
+}
+.marqueeMot:nth-child(3n + 1) {
+  color: #e4e4e7;
+}
+.marqueeEtoile {
+  margin: 0 1.6rem;
+  font-size: 0.8em;
+  background: linear-gradient(135deg, #ff2d55, #7928ca, #00d4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@keyframes defile {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Mosaïque des nouveautés ---------- */
+.mosaique {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .mosaique { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .mosaique {
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 160px;
+  }
+}
+
+.carte {
+  position: relative;
+  display: block;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #111113;
+  isolation: isolate;
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s ease,
+    border-color 0.4s ease;
+}
+@media (min-width: 1024px) {
+  .carte { min-height: 0; }
+}
+.carte:hover {
+  transform: translateY(-4px);
+  border-color: transparent;
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.7),
+    0 0 50px -12px rgba(255, 45, 85, 0.35);
+}
+/* Liseré dégradé qui s'allume au survol */
+.carte::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #ff2d55, #7928ca, #00d4ff);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.carte:hover::after,
+.carte:focus-visible::after {
+  opacity: 1;
+}
+.carte:focus-visible {
+  outline: none;
+}
+
+.voile {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: linear-gradient(to top, rgba(9, 9, 11, 0.96) 0%, rgba(9, 9, 11, 0.8) 36%, rgba(9, 9, 11, 0.05) 68%);
+}
+
+.fleche {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  z-index: 10;
+  display: flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(9, 9, 11, 0.5);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+.carte:hover .fleche {
+  transform: rotate(45deg) scale(1.08);
+  background: linear-gradient(135deg, #ff2d55, #7928ca);
+  border-color: transparent;
+}
+
+/* ---------- Carte « show de lumière » ---------- */
+.carteLumiere,
+.carteAtelier {
+  display: flex;
+  flex-direction: column;
+}
+.carteLumiere {
+  background:
+    radial-gradient(120% 90% at 78% 110%, rgba(121, 40, 202, 0.28), transparent 60%),
+    #050507;
+}
+.tubes {
+  position: absolute;
+  inset: 0 4% 0 auto;
+  width: 46%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 0 1.4rem;
+}
+@media (max-width: 1023px) {
+  .tubes {
+    inset: 0 6% auto 6%;
+    width: auto;
+    height: 55%;
+    padding: 1.6rem 0 0;
+  }
+}
+.tube {
+  --c: #ff2d55;
+  display: block;
+  width: 5px;
+  height: 72%;
+  border-radius: 6px;
+  background: var(--c);
+  box-shadow:
+    0 0 10px var(--c),
+    0 0 28px var(--c),
+    0 26px 30px -6px var(--c);
+  opacity: 0.16;
+  animation: battement 2.16s ease-in-out infinite;
+}
+.tube:nth-child(even) { height: 58%; }
+.tube:nth-child(3n) { --c: #7928ca; }
+.tube:nth-child(3n + 2) { --c: #00d4ff; }
+@keyframes battement {
+  0%, 100% { opacity: 0.16; transform: scaleY(0.94); }
+  18% { opacity: 1; transform: scaleY(1); }
+  46% { opacity: 0.22; transform: scaleY(0.95); }
+}
+.voileLumiere {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(5, 5, 7, 0.9) 0%, rgba(5, 5, 7, 0.35) 55%, transparent 100%);
+}
+@media (max-width: 1023px) {
+  .voileLumiere {
+    background: linear-gradient(to top, rgba(5, 5, 7, 0.95) 0%, rgba(5, 5, 7, 0.4) 55%, transparent 100%);
+  }
+}
+
+/* ---------- Carte « nos machines » ---------- */
+.carteAtelier {
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(255, 149, 0, 0.16), transparent 60%),
+    radial-gradient(80% 70% at 0% 100%, rgba(255, 45, 85, 0.12), transparent 60%),
+    #111113;
+}
+.pieces {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+.piece {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transform: rotate(calc((var(--i) - 1) * 3deg));
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--i) * 50ms);
+}
+.carte:hover .piece {
+  transform: rotate(0deg) translateY(-6px);
+}
+
+/* ---------- Haut de page : faisceaux de scène ---------- */
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.faisceau {
+  position: absolute;
+  top: -12%;
+  width: 46%;
+  height: 135%;
+  transform-origin: 50% 0%;
+  filter: blur(26px);
+  mix-blend-mode: screen;
+  opacity: 0.42;
+  animation: balayage 11s ease-in-out infinite alternate;
+}
+/* Le cône est découpé sur le calque intérieur : le flou du parent adoucit ses bords. */
+.faisceau::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, var(--teinte), transparent 80%);
+}
+.faisceau:nth-child(1) {
+  left: 18%;
+  --teinte: rgba(255, 45, 85, 0.6);
+  --de: -24deg;
+  --a: 6deg;
+}
+.faisceau:nth-child(2) {
+  left: 44%;
+  --teinte: rgba(0, 212, 255, 0.4);
+  --de: 20deg;
+  --a: -10deg;
+  animation-duration: 14s;
+}
+.faisceau:nth-child(3) {
+  left: 62%;
+  --teinte: rgba(121, 40, 202, 0.65);
+  --de: 4deg;
+  --a: 30deg;
+  animation-duration: 9s;
+}
+@keyframes balayage {
+  from { transform: rotate(var(--de)); }
+  to { transform: rotate(var(--a)); }
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(110% 90% at 80% 0%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(110% 90% at 80% 0%, #000 0%, transparent 70%);
+}
+@media (max-width: 767px) {
+  .faisceau { display: none; }
+}
+
+/* Pastille « Nouveau » du haut de page */
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.3rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.78rem;
+  color: #d4d4d8;
+  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+.pastille:hover {
+  border-color: rgba(255, 45, 85, 0.55);
+  background: rgba(255, 45, 85, 0.08);
+  color: #fff;
+}
+.pastilleMot {
+  padding: 0.15rem 0.6rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ff2d55, #7928ca);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueePiste,
+  .tube,
+  .faisceau {
+    animation: none;
+  }
+  .tube { opacity: 0.8; }
+}
