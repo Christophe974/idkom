@@ -5,6 +5,7 @@ import { Icon } from '@iconify/react';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
 import AmbientBackground from '@/components/AmbientBackground';
+import TubesCanvas, { type Effet, type Tube } from '@/components/pix-tube/TubesCanvas';
 import { getHomepageData } from '@/lib/api';
 
 // Page « show de lumière » (déc. 2026) : nos 12 Pix Tube 360 (Phocea Light) pilotés par notre
@@ -56,35 +57,50 @@ export const metadata: Metadata = {
 
 export const revalidate = 3600;
 
+// Place des tubes dans les captures de la télécommande (pixels de la capture d'origine) :
+// des tubes vivants sont dessinés par-dessus, avec les mêmes effets sur le téléphone et sur le Mac.
+const TUBES_MAC: Tube[] = Array.from({ length: 12 }, (_, i) => ({ x: 104 + 117.09 * i, y: 382, w: 24, h: 200 }));
+const LIBELLE_MAC = { x: 798, y: 964, w: 480, h: 44, base: 997, taille: 31, fond: 'rgb(22,26,34)' };
+const rangees = (y1: number, y2: number): Tube[] =>
+  [y1, y2].flatMap((y) => Array.from({ length: 6 }, (_, c) => ({ x: 108 + 182.4 * c, y: y - 2, w: 42, h: 286 })));
+const TUBES_TEL_AMBIANCES = rangees(1617, 2100);
+const TUBES_TEL_TUBES = rangees(183, 666);
+
 const moments = [
   {
     icon: 'solar:heart-pulse-linear',
     title: 'Le cœur',
+    effet: 'coeur' as Effet,
     text: 'La salle est presque noire. Un battement part du capot et court d’un tube à l’autre. Personne ne parle plus.',
   },
   {
     icon: 'solar:round-arrow-up-linear',
     title: 'La montée',
+    effet: 'montee' as Effet,
     text: 'Les douze tubes se remplissent ensemble, de bas en haut, pendant que la musique grandit.',
   },
   {
     icon: 'solar:refresh-circle-linear',
     title: 'Le tour de piste',
+    effet: 'comete' as Effet,
     text: 'Une comète fait le tour de la voiture, de plus en plus vite. Les regards la suivent.',
   },
   {
     icon: 'solar:hourglass-line-linear',
     title: 'Le compte à rebours',
+    effet: 'rebours' as Effet,
     text: 'La jauge se vide. Dans les dernières secondes, tout s’affole. Puis le noir complet.',
   },
   {
     icon: 'solar:flashlight-on-linear',
     title: 'La révélation',
+    effet: 'revelation' as Effet,
     text: 'Trois éclairs, et le blanc jaillit du milieu des tubes. Ce que vous aviez à montrer est là, en pleine lumière.',
   },
   {
     icon: 'solar:confetti-minimalistic-linear',
     title: 'La fête',
+    effet: 'fete' as Effet,
     text: 'Vos couleurs tournent autour de la scène, en rythme. On peut s’approcher, trinquer, prendre des photos.',
   },
 ];
@@ -245,6 +261,13 @@ export default async function ShowLumierePixTubePage() {
                     priority
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
+                  <iframe
+                    src="/pix-tube/simulation.html?nu=1"
+                    title="Douze tubes de lumière synchronisés autour d’une voiture (simulation 3D)"
+                    loading="lazy"
+                    tabIndex={-1}
+                    className="hidden lg:block absolute inset-0 w-full h-full"
+                  />
                 </div>
                 <div className="absolute -bottom-6 left-4 sm:-left-6 p-4 rounded-2xl bg-zinc-900/90 backdrop-blur-sm border border-white/10 shadow-xl">
                   <div className="flex items-center gap-3">
@@ -319,6 +342,9 @@ export default async function ShowLumierePixTubePage() {
                   </div>
                   <h3 className="text-xl font-semibold text-white mb-3">{m.title}</h3>
                   <p className="text-zinc-500 text-sm leading-relaxed">{m.text}</p>
+                  <div className="mt-6 rounded-2xl bg-black/60 border border-white/5 px-3">
+                    <TubesCanvas width={360} height={84} effet={m.effet} halo={9} className="w-full h-auto block" />
+                  </div>
                 </div>
               ))}
             </div>
@@ -400,19 +426,20 @@ export default async function ShowLumierePixTubePage() {
             <div className="grid lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-5 flex justify-center gap-4 sm:gap-6">
                 {[
-                  { src: `${IMG}/appli-telephone-ambiances.webp`, alt: 'Télécommande Pulse Lumière sur téléphone : six ambiances d’une soirée (Accueil, Cocktail, Discours, Le compte à rebours, Révélation, Piste de danse) et l’aperçu des tubes' },
-                  { src: `${IMG}/appli-telephone-tubes.webp`, alt: 'Télécommande Pulse Lumière sur téléphone : aperçu en direct des douze tubes, couleurs et effets' },
+                  { tubes: TUBES_TEL_AMBIANCES, couper: 2306, src: `${IMG}/appli-telephone-ambiances.webp`, alt: 'Télécommande Pulse Lumière sur téléphone : six ambiances d’une soirée (Accueil, Cocktail, Discours, Le compte à rebours, Révélation, Piste de danse) et l’aperçu des tubes' },
+                  { tubes: TUBES_TEL_TUBES, couper: 0, src: `${IMG}/appli-telephone-tubes.webp`, alt: 'Télécommande Pulse Lumière sur téléphone : aperçu en direct des douze tubes, couleurs et effets' },
                 ].map((p, i) => (
                   <div
                     key={p.src}
                     className={`relative w-[46%] max-w-[230px] aspect-[390/844] rounded-[2rem] overflow-hidden border-4 border-zinc-800 bg-black shadow-2xl shadow-[#7928ca]/20 ${i === 1 ? 'mt-10' : ''}`}
                   >
                     <Image src={p.src} alt={p.alt} fill className="object-cover" sizes="230px" />
+                    <TubesCanvas width={1170} height={2532} tubes={p.tubes} couperSous={p.couper || undefined} fond="#0b0809" halo={26} className="absolute inset-0 w-full h-full object-cover" />
                   </div>
                 ))}
               </div>
               <div className="lg:col-span-7">
-                <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/50">
+                <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/50">
                   <Image
                     src={`${IMG}/appli-pulse-lumiere-mac.webp`}
                     alt="Pulse Lumière sur le Mac de régie : en marche, boîtier SoloLink relié, aperçu des douze tubes en arc-en-ciel, événement relié et journal"
@@ -421,12 +448,13 @@ export default async function ShowLumierePixTubePage() {
                     className="w-full h-auto"
                     sizes="(max-width: 1024px) 100vw, 55vw"
                   />
+                  <TubesCanvas width={1520} height={1384} tubes={TUBES_MAC} forme="carres" ecart={4.5} fond="rgb(7,8,11)" libelle={LIBELLE_MAC} halo={14} className="absolute inset-0 w-full h-full" />
                 </div>
               </div>
             </div>
             <p className="mt-8 text-center text-sm text-zinc-500">
               Pulse Lumière, notre télécommande maison, sur le téléphone de l&apos;animateur et sur le Mac de régie.
-              Écrans réels, soirée d&apos;exemple.
+              Écrans réels, soirée d&apos;exemple : les tubes y bougent comme pendant une soirée, et les deux écrans montrent la même chose au même instant.
             </p>
           </div>
         </section>

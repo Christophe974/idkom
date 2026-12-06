@@ -242,10 +242,13 @@ if (q.get('fixe')) { controls.autoRotate = false; bTourne.classList.remove('acti
 if (q.get('nu')) for (const id of ['barre', 'titre', 'chrono']) document.getElementById(id).style.display = 'none';   // image seule, pour les captures
 window.__sim = { aller: (t) => { temps = t; }, SCENES, DUREE };
 
+let aLecran = true;   // dans une page, on ne calcule rien tant que la simulation n'est pas à l'écran
+new IntersectionObserver(([e]) => { aLecran = e.isIntersecting; }).observe(canvas);
+
 (function boucle(maintenant) {
   requestAnimationFrame(boucle);
   const dt = Math.min(0.1, ((maintenant || avant) - avant) / 1000); avant = maintenant || avant;
-  if (document.hidden) return;
+  if (document.hidden || !aLecran) return;
   if (joue) temps = (temps + dt) % DUREE;
   controls.update(); appliquer(temps); composer.render();
 })();
