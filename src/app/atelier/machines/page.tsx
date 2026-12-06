@@ -14,7 +14,8 @@ import { getHomepageData } from '@/lib/api';
 
 // Page « Nos machines » (déc. 2026) : le parc de l'atelier (impression 3D, laser, impression
 // couleur et textile) et des pièces qui en sont sorties. Les visuels des pièces sont des photos
-// quand on en a (banquise du Village Givré), sinon des rendus de nos modèles 3D, annoncés comme tels.
+// de Christophe quand on en a (banquise, boîte 103, planche gravée, cartes en tilleul), sinon des
+// rendus de nos modèles 3D, annoncés comme tels. Le QR de la planche est flouté (il ouvre le jeu).
 // Aucun client en marque blanche n'est nommé.
 
 const PAGE_URL = 'https://www.idkom.fr/atelier/machines';
@@ -160,10 +161,9 @@ const pieces: Piece[] = [
     title: "La boîte de l'Opération 103",
     machine: 'Bambu Lab A1',
     text: "Dans un square, quelqu'un « perd » une clé. Quatre équipes ouvrent le cadenas, soulèvent le couvercle, et le jeu repart.",
-    image: '/machines/boite.webp',
-    alt: "Boîte à cadenas bleue, couvercle incrusté en orange du lion de Belfort et du titre Opération 103",
-    kind: 'Modèle 3D',
-    fit: 'contain',
+    image: '/machines/boite-photo.webp',
+    alt: "Boîte à cadenas bleue imprimée en 3D, le lion de Belfort, la citadelle et le titre Opération 103 incrustés en jaune dans le couvercle",
+    kind: 'Photo',
     href: '/animations/operation-103',
     hrefLabel: "Voir l'Opération 103",
   },
@@ -171,9 +171,9 @@ const pieces: Piece[] = [
     title: 'Les cartes en tilleul',
     machine: 'xTool F2 Ultra UV',
     text: "Onze personnages gravés dans le bois pour une soirée quiz. On les garde en main toute la soirée, et on repart avec.",
-    image: '/machines/cartes-tilleul.webp',
-    alt: 'Onze cartes de personnages gravées dans du tilleul : le groom, la voyante, le colonel, le chef de train',
-    kind: 'Aperçu',
+    image: '/machines/cartes-photo.webp',
+    alt: 'Deux cartes gravées dans le tilleul, posées sur une table : la Voyante et sa boule de cristal, l’Illusionniste et son chapeau',
+    kind: 'Photo',
   },
   {
     title: 'Le casier à molettes',
@@ -195,9 +195,28 @@ const pieces: Piece[] = [
   },
 ];
 
+const planche: Piece = {
+  title: 'La planche gravée',
+  machine: 'xTool F2 Ultra UV',
+  text: "Le lion, la citadelle et la date du jeu, gravés dans le bambou. Le souvenir qu'on ressort à chaque apéro.",
+  image: '/machines/planche-gravee.webp',
+  alt: 'Planche à découper en bambou gravée du lion de Belfort sous la citadelle, avec le titre Opération 103 et la date du 4 décembre 2026',
+  kind: 'Photo',
+};
+
+const comptoir: Piece = {
+  title: 'La banquise, côté comptoir',
+  machine: 'Snapmaker U1',
+  text: "Des bacs pour les bonbons, des icebergs pour les sucettes, des blocs juste pour le décor : chacun a été dessiné pour ce comptoir-là.",
+  image: '/machines/banquise-comptoir.webp',
+  alt: 'Le comptoir du Village Givré : une tour de brochettes de fruits et, derrière, les blocs de glace bleus garnis de bonbons et de sucettes',
+  kind: 'Photo',
+  href: '/animations/village-givre',
+  hrefLabel: 'Voir le Village Givré',
+};
+
 const aussi = [
   'Pics à burger gravés',
-  'Planches apéro gravées',
   'Porte-clés aux initiales des invités',
   'Talismans en trois couleurs',
   'Cartes « mot secret » en bois',
@@ -227,7 +246,7 @@ const matieres = [
   'PLA', 'PETG translucide', 'Tilleul', 'Bambou', 'Acrylique', 'Verre', 'Cristal', 'Coton', 'Métal', 'Contreplaqué',
 ];
 
-const teintes = ['#00d4ff', '#ff2d55', '#ff7a1a', '#d9b382', '#8c9099', '#7928ca'];
+const teintes = ['#00d4ff', '#2b74ea', '#d9b382', '#ff2d55', '#8c9099', '#7928ca'];
 
 function Etiquette({ children }: { children: React.ReactNode }) {
   return (
@@ -240,7 +259,7 @@ function Etiquette({ children }: { children: React.ReactNode }) {
 export default async function MachinesPage() {
   const data = await getHomepageData();
   const [banquise, porteCles, boite, cartes, casier, tringle] = pieces;
-  const petites = [porteCles, boite, casier, tringle];
+  const petites = [boite, planche, porteCles, casier];
 
   return (
     <>
@@ -477,7 +496,11 @@ export default async function MachinesPage() {
                         src={p.image}
                         alt={p.alt}
                         fill
-                        className="object-contain p-4 mix-blend-screen transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-2"
+                        className={
+                          p.fit === 'contain'
+                            ? 'object-contain p-4 mix-blend-screen transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-2'
+                            : 'object-cover transition-transform duration-700 group-hover:scale-110'
+                        }
                         sizes="(max-width: 768px) 100vw, 25vw"
                       />
                       <div className="absolute top-3 left-3"><Etiquette>{p.kind}</Etiquette></div>
@@ -511,29 +534,78 @@ export default async function MachinesPage() {
                 );
               })}
 
-              {/* Les cartes en tilleul, en large */}
+              {/* Les cartes en tilleul : la photo à gauche, l'histoire à droite */}
               <Reveal className="md:col-span-2">
-                <article className="group relative h-full min-h-[300px] rounded-3xl overflow-hidden border border-white/10 bg-[#1a0f14]">
+                <article className="group h-full rounded-3xl overflow-hidden border border-white/10 bg-[#12151f] grid sm:grid-cols-2">
+                  <div className="relative min-h-[240px]">
+                    <Image
+                      src={cartes.image}
+                      alt={cartes.alt}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      sizes="(max-width: 640px) 100vw, 30vw"
+                    />
+                    <div className="absolute top-4 left-4"><Etiquette>{cartes.kind}</Etiquette></div>
+                  </div>
+                  <div className="p-7 flex flex-col justify-center">
+                    <p className="text-xs uppercase tracking-widest text-[#d9b382] mb-2">{cartes.machine}</p>
+                    <h3 className="text-2xl font-bold text-white mb-3">{cartes.title}</h3>
+                    <p className="text-zinc-300 leading-relaxed">{cartes.text}</p>
+                  </div>
+                </article>
+              </Reveal>
+
+              {/* La banquise, côté comptoir */}
+              <Reveal delay={110} className="md:col-span-2">
+                <Link
+                  prefetch={false}
+                  href={comptoir.href!}
+                  className="group relative block h-full min-h-[300px] rounded-3xl overflow-hidden border border-white/10"
+                >
                   <Image
-                    src={cartes.image}
-                    alt={cartes.alt}
+                    src={comptoir.image}
+                    alt={comptoir.alt}
                     fill
-                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-transparent" />
-                  <div className="absolute top-4 left-4"><Etiquette>{cartes.kind}</Etiquette></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent" />
+                  <div className="absolute top-4 left-4"><Etiquette>{comptoir.kind}</Etiquette></div>
                   <div className="absolute bottom-0 left-0 right-0 p-7">
-                    <p className="text-xs uppercase tracking-widest text-[#d9b382] mb-2">{cartes.machine}</p>
-                    <h3 className="text-2xl font-bold text-white mb-2">{cartes.title}</h3>
-                    <p className="text-zinc-300 leading-relaxed max-w-lg">{cartes.text}</p>
+                    <p className="text-xs uppercase tracking-widest text-[#00d4ff] mb-2">{comptoir.machine}</p>
+                    <h3 className="text-2xl font-bold text-white mb-2">{comptoir.title}</h3>
+                    <p className="text-zinc-300 leading-relaxed max-w-lg">{comptoir.text}</p>
+                  </div>
+                </Link>
+              </Reveal>
+
+              {/* Le support de tringle */}
+              <Reveal className="h-full">
+                <article
+                  className={`${styles.carte} group h-full rounded-3xl overflow-hidden bg-zinc-950 flex flex-col`}
+                  style={{ '--teinte': '#7928ca' } as React.CSSProperties}
+                >
+                  <div className="relative h-44" style={{ background: 'radial-gradient(60% 70% at 50% 55%, #7928ca40, transparent 72%), #000' }}>
+                    <Image
+                      src={tringle.image}
+                      alt={tringle.alt}
+                      fill
+                      className="object-contain p-4 mix-blend-screen transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-2"
+                      sizes="(max-width: 768px) 100vw, 25vw"
+                    />
+                    <div className="absolute top-3 left-3"><Etiquette>{tringle.kind}</Etiquette></div>
+                  </div>
+                  <div className="p-6">
+                    <p className="text-xs uppercase tracking-widest mb-2 text-[#b98cf0]">{tringle.machine}</p>
+                    <h3 className="text-lg font-semibold text-white mb-2">{tringle.title}</h3>
+                    <p className="text-sm text-zinc-400 leading-relaxed">{tringle.text}</p>
                   </div>
                 </article>
               </Reveal>
 
               {/* Et aussi */}
-              <Reveal delay={110} className="md:col-span-2">
-                <div className="h-full rounded-3xl p-8 border border-white/10 bg-gradient-to-br from-[#ff2d55]/10 via-[#7928ca]/10 to-[#00d4ff]/10">
+              <Reveal delay={110} className="md:col-span-1 lg:col-span-3">
+                <div className="h-full rounded-3xl p-8 border border-white/10 bg-gradient-to-br from-[#ff2d55]/10 via-[#7928ca]/10 to-[#00d4ff]/10 flex flex-col justify-center">
                   <p className="text-sm uppercase tracking-widest text-zinc-400 mb-2">Et aussi</p>
                   <h3 className="text-2xl font-bold text-white mb-6">Tout ça est passé par ici</h3>
                   <div className="flex flex-wrap gap-3">
