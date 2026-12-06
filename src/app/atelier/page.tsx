@@ -155,7 +155,7 @@ export default async function AtelierPage() {
               <span className="text-xs uppercase tracking-widest text-zinc-500 mb-2 block">Sorti de l&apos;atelier</span>
               <h3 className="text-3xl font-bold text-white mb-4">La maison du père Noël</h3>
               <p className="text-zinc-400 max-w-lg">
-                Une boîte aux dessins à hauteur d&apos;enfant : on glisse sa feuille dans le toit, un lutin dit merci
+                À Belfort, pour le Mois Givré, une boîte aux dessins à hauteur d&apos;enfant : on glisse sa feuille dans le toit, un lutin dit merci
                 et la maison s&apos;illumine. Le montage, la carte électronique, les voix et les chiffres.
               </p>
               <span className="inline-flex items-center gap-2 text-[#ffd27a] text-sm font-medium mt-4 group-hover:gap-3 transition-all">

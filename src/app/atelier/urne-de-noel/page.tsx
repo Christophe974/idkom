@@ -14,7 +14,7 @@ import { getHomepageData } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 
 // Page « Urne de Noël » (déc. 2026) : la maison du père Noël fabriquée à l'atelier pour le chalet
-// d'un marché de Noël. Les enfants y glissent leur dessin, un lutin dit merci, le toit s'illumine.
+// du Mois Givré, à Belfort. Les enfants y glissent leur dessin, un lutin dit merci, le toit s'illumine.
 // Les chiffres viennent en direct de l'urne (fonction publique urne_vitrine : des totaux, rien d'autre) ;
 // si la lecture échoue, on affiche le relevé du 6 décembre 2026.
 // L'imprimeur et les outils ne sont pas nommés. Les photos sont celles de l'atelier et du chalet.
@@ -29,12 +29,14 @@ const OR = '#ffd27a';
 export const metadata: Metadata = {
   title: 'Urne de Noël sur mesure : la boîte aux dessins qui dit merci',
   description:
-    "Une maison en pain d'épices à hauteur d'enfant : on y glisse son dessin pour le père Noël, un lutin répond et le toit s'illumine. Dessinée, montée et câblée à l'atelier, de la première vis à la voix du lutin.",
+    "Une maison en pain d'épices à hauteur d'enfant : on y glisse son dessin pour le père Noël, un lutin répond et le toit s'illumine. Dessinée, montée et câblée à l'atelier, de la première vis à la voix du lutin. À voir à Belfort, pendant le Mois Givré.",
   keywords: [
     'urne de Noël',
     'boîte aux lettres du père Noël',
     'boîte aux dessins père Noël',
     'animation marché de Noël',
+    'Mois Givré Belfort',
+    'marché de Noël Belfort',
     'urne sur mesure',
     'PLV de Noël sur mesure',
     'objet sur mesure Montbéliard',
@@ -47,7 +49,7 @@ export const metadata: Metadata = {
     siteName: 'iDkom',
     locale: 'fr_FR',
     type: 'website',
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "La maison du père Noël en pain d'épices, dans le chalet" }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "La maison du père Noël en pain d'épices, dans le chalet du Mois Givré à Belfort" }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -238,10 +240,10 @@ const etapes: Etape[] = [
   {
     n: '6',
     quand: 'Samedi 28 novembre',
-    title: 'Au chalet',
-    text: "La maison prend sa place dans l'atelier du père Noël, le matin de l'ouverture du marché. Un seul câble à brancher, et elle attend son premier dessin.",
+    title: 'À Belfort, au Mois Givré',
+    text: "La maison prend sa place dans le chalet du père Noël, à Belfort, le matin de l'ouverture du Mois Givré. Un seul câble à brancher, et elle attend son premier dessin.",
     image: 'chalet.webp',
-    alt: "La maison du père Noël terminée, installée dans le chalet, guirlandes allumées",
+    alt: "La maison du père Noël terminée, installée dans le chalet du Mois Givré à Belfort, guirlandes allumées",
   },
 ];
 
@@ -331,7 +333,8 @@ export default async function UrneDeNoelPage() {
                 </p>
                 <p className="text-zinc-500 mb-8 max-w-xl leading-relaxed">
                   Cette maison en pain d&apos;épices, on l&apos;a dessinée, montée, habillée et câblée à l&apos;atelier
-                  pour le chalet du père Noël, aux couleurs du Crédit Mutuel. Voici comment elle est née, vis par vis.
+                  pour le chalet du père Noël du Mois Givré, à Belfort, aux couleurs du Crédit Mutuel. Voici comment elle
+                  est née, vis par vis.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <a
@@ -416,7 +419,7 @@ export default async function UrneDeNoelPage() {
                   <source src={STORY} type="video/mp4" />
                 </video>
               </div>
-              <p className="mt-4 text-center text-sm text-zinc-500">11 secondes, au chalet · mettez le son</p>
+              <p className="mt-4 text-center text-sm text-zinc-500">11 secondes, à Belfort · mettez le son</p>
             </Reveal>
             <div>
               <Reveal>
@@ -722,7 +725,7 @@ export default async function UrneDeNoelPage() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ backgroundColor: OR }} />
                   <span className="relative inline-flex rounded-full h-2 w-2" style={{ backgroundColor: OR }} />
                 </span>
-                En direct du chalet
+                En direct de Belfort
               </p>
               <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
                 La maison <span className="gradient-text">tient ses comptes</span>
@@ -904,7 +907,7 @@ export default async function UrneDeNoelPage() {
             '@type': 'VideoObject',
             name: 'La maison du père Noël · un dessin glissé, le lutin répond',
             description:
-              "Dans le chalet du père Noël, un dessin glissé dans le toit de la maison en pain d'épices : un lutin dit merci et la guirlande s'illumine.",
+              "À Belfort, dans le chalet du père Noël du Mois Givré, un dessin glissé dans le toit de la maison en pain d'épices : un lutin dit merci et la guirlande s'illumine.",
             thumbnailUrl: [`https://www.idkom.fr${A}/story-poster.webp`, OG_IMAGE],
             uploadDate: '2026-12-06',
             duration: 'PT11S',
