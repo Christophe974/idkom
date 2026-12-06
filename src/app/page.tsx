@@ -120,7 +120,7 @@ export default async function Home() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <SectionTitle
               surtitre="Sur le terrain"
-              titre="Nos réalisations événementielles"
+              titre="Nos dernières réalisations"
               texte={<>Soirées, séminaires, assemblées générales et stands : ce qui s&apos;y est passé</>}
             />
             <Link
@@ -135,7 +135,8 @@ export default async function Home() {
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {data.featured_projets.slice(0, 3).map((projet, index) => (
+            {/* La première réalisation à la une est déjà dans le haut de page : on montre les trois suivantes */}
+            {data.featured_projets.slice(1, 4).map((projet, index) => (
               <Reveal key={projet.id} delay={index * 90} className="grid">
                 <ProjetCard projet={projet} index={index} />
               </Reveal>

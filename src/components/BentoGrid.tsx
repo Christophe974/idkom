@@ -97,8 +97,8 @@ export default function BentoGrid({ data }: BentoGridProps) {
         <div className="h-full flex flex-col justify-center items-center text-center">
           <GlitchStat
             pastValue="2025"
-            futureValue={String(stats.goodies || 5000)}
-            pastLabel="distribués en"
+            futureValue={String(stats.goodies || 9389)}
+            pastLabel="distribués depuis"
             futureLabel="goodies personnalisés"
             delay={2500}
           />
@@ -170,16 +170,17 @@ export default function BentoGrid({ data }: BentoGridProps) {
           <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent"></div>
 
           {/* Project info */}
-          <div className="absolute bottom-5 left-5 right-5 flex justify-between items-end z-10">
-            <div>
+          <div className="absolute bottom-5 left-5 right-5 flex justify-between items-end gap-4 z-10">
+            <div className="min-w-0">
               <span className="text-xs text-zinc-400 uppercase tracking-wider">Réalisation à la une</span>
-              <h4 className="text-xl font-semibold text-white mt-1">{featured_projets[0]?.title || 'BIO360 — Nantes'}</h4>
+              <h4 className="text-xl font-semibold text-white mt-1 line-clamp-2">{featured_projets[0]?.title || 'BIO360 — Nantes'}</h4>
               <p className="text-zinc-300 text-sm">
                 {featured_projets[0]?.stats?.stands && `${featured_projets[0].stats.stands} stands • `}
                 {featured_projets[0]?.stats?.visiteurs && `${featured_projets[0].stats.visiteurs.toLocaleString()} visiteurs`}
+                {!featured_projets[0]?.stats?.stands && !featured_projets[0]?.stats?.visiteurs && featured_projets[0]?.location}
               </p>
             </div>
-            <span className="px-3 py-1 bg-white/10 md:backdrop-blur border border-white/10 rounded-full text-xs text-zinc-300">
+            <span className="shrink-0 px-3 py-1 bg-white/10 md:backdrop-blur border border-white/10 rounded-full text-xs text-zinc-300">
               Voir la réalisation
             </span>
           </div>
@@ -243,13 +244,19 @@ export default function BentoGrid({ data }: BentoGridProps) {
         </div>
       </Link>
 
-      {/* Stat 3 - Lignes de code */}
-      <div className="bento-card rounded-3xl p-6 bg-zinc-900/50 md:backdrop-blur-sm border border-white/10 glow-cyan animate-fade-in-up delay-600">
+      {/* Parc machines de l'atelier */}
+      <Link
+        prefetch={false}
+        href="/atelier/machines"
+        className="bento-card rounded-3xl p-6 bg-zinc-900/50 md:backdrop-blur-sm border border-white/10 glow-cyan animate-fade-in-up delay-600 group hover:border-[#00d4ff]/30 hover:bg-[#00d4ff]/5 transition-all duration-300"
+      >
         <div className="h-full flex flex-col justify-center items-center text-center">
-          <Counter target={stats.lines_of_code || 150000} className="text-4xl font-bold gradient-text" />
-          <span className="text-zinc-400 text-sm mt-1">lignes de code</span>
+          <Counter target={7} className="text-4xl font-bold gradient-text" />
+          <span className="text-zinc-400 text-sm mt-1">machines à l&apos;atelier</span>
+          <span className="text-[10px] text-zinc-500 mt-1">impression 3D, laser, couleur, textile</span>
+          <span className="text-xs text-[#00d4ff] mt-2">Voir le parc →</span>
         </div>
-      </div>
+      </Link>
     </div>
   );
 }

@@ -68,10 +68,10 @@ export default function ProjetCard({ projet, index = 0 }: ProjetCardProps) {
 
       {/* Content */}
       <div className="p-5">
-        <h3 className="text-xl font-semibold text-white group-hover:text-[#7928ca] transition-colors">
+        <h3 className="text-xl font-semibold text-white group-hover:text-[#7928ca] transition-colors line-clamp-3">
           {projet.title}
         </h3>
-        <p className="text-zinc-400 text-sm mt-1">
+        <p className="text-zinc-400 text-sm mt-1 line-clamp-2">
           {projet.location} • {projet.event_name || projet.surface || 'Projet'}
         </p>
         <div className="flex items-center text-zinc-400 text-sm mt-3 group-hover:text-white group-hover:gap-3 gap-2 transition-all">
