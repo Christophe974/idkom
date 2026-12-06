@@ -479,15 +479,26 @@ export default async function SeminaireSoireeEntreprisePage() {
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Une soirée de fin d&apos;année à prévoir ?</h2>
             <p className="text-zinc-400 max-w-2xl mx-auto mb-6">
               Au Domaine les 12 Ponts, une soirée de Noël clé en main pour vos équipes : le repas, les jeux et l&apos;ambiance, tout est prévu.
+              Et pour l&apos;arbre de Noël des familles, le goûter se sert dans un village d&apos;échoppes givrées, monté chez vous.
             </p>
-            <Link
-              prefetch={false}
-              href="/noel-en-bande-organisee"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all"
-            >
-              Noël en bande organisée
-              <Icon icon="solar:arrow-right-linear" width={18} />
-            </Link>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link
+                prefetch={false}
+                href="/noel-en-bande-organisee"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all"
+              >
+                Noël en bande organisée
+                <Icon icon="solar:arrow-right-linear" width={18} />
+              </Link>
+              <Link
+                prefetch={false}
+                href="/animations/village-givre"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all"
+              >
+                Le Village Givré
+                <Icon icon="solar:arrow-right-linear" width={18} />
+              </Link>
+            </div>
           </div>
         </section>
 

@@ -371,6 +371,14 @@ export default async function CityPage({ params }: PageProps) {
                 Team building à {city.city_name}
                 <Icon icon="solar:arrow-right-linear" width={18} />
               </Link>
+              <Link
+                prefetch={false}
+                href="/animations/village-givre"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all"
+              >
+                Arbre de Noël : le Village Givré
+                <Icon icon="solar:arrow-right-linear" width={18} />
+              </Link>
             </div>
           </div>
         </section>
