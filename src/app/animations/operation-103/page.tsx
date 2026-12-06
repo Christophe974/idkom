@@ -58,8 +58,9 @@ export const metadata: Metadata = {
 
 export const revalidate = 3600;
 
-// Le même jeu écrit pour Montbéliard, puis deux journées d'équipe déjà jouées.
+// La première partie jouée (Crédit Mutuel Belfort Sud, 4 déc. 2026), le même jeu à Montbéliard, puis d'autres journées d'équipe.
 const PROJECT_SLUGS = [
+  'operation-103-escape-game-credit-mutuel-belfort-sud',
   'operation-code-wurtemberg-escape-game-montbeliard',
   'ag-credit-mutuel-belfort-centre-kinepolis-saynetes-quiz-bar-a-goodies',
   'revival-90-seminaire-orange-domaine-les-12-ponts',
