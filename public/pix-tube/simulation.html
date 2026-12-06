@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>12 Pix Tube 360 synchronisés autour d'une voiture · simulation iDkom</title>
+<style>
+  :root { --rose: #ff2d55; --trait: rgba(255,255,255,.16); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #030304; color: #fff; font: 14px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; overflow: hidden; }
+  canvas#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #titre { position: fixed; left: 18px; top: 14px; text-transform: uppercase; letter-spacing: .16em; font-size: 11px; color: rgba(255,255,255,.6); pointer-events: none; }
+  #titre b { display: block; color: #fff; font-size: 14px; letter-spacing: .1em; margin-bottom: 2px; }
+  #chrono { position: fixed; right: 18px; top: 14px; text-align: right; font-variant-numeric: tabular-nums; pointer-events: none; }
+  #chrono b { display: block; font-size: 22px; font-weight: 600; letter-spacing: .02em; }
+  #chrono span { font-size: 11px; color: rgba(255,255,255,.55); letter-spacing: .08em; text-transform: uppercase; }
+  #barre { position: fixed; left: 0; right: 0; bottom: 0; padding: 26px 16px 14px; background: linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,0)); }
+  #moment { font-size: 13px; color: #fff; margin-bottom: 10px; min-height: 18px; }
+  #moment b { color: var(--rose); text-transform: uppercase; letter-spacing: .12em; font-size: 12px; margin-right: 8px; }
+  #scenes { display: flex; gap: 4px; margin-bottom: 10px; }
+  #scenes button { flex: 1; min-width: 0; height: 26px; padding: 0 6px; border: 0; border-radius: 6px; background: rgba(255,255,255,.1); color: rgba(255,255,255,.7); font: inherit; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; position: relative; }
+  #scenes button i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--rose); opacity: .55; border-radius: 6px; }
+  #scenes button span { position: relative; }
+  #scenes button.actif { color: #fff; background: rgba(255,255,255,.16); }
+  #ligne { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .b { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 12px; cursor: pointer; }
+  .b:hover { border-color: #fff; }
+  .b.actif { background: #fff; border-color: #fff; color: #000; }
+  #lecture { background: var(--rose); border-color: var(--rose); font-weight: 600; min-width: 86px; }
+  #note { margin-left: auto; font-size: 11px; color: rgba(255,255,255,.4); }
+  @media (max-width: 640px) { #scenes button { font-size: 0; } #note { display: none; } #titre b { font-size: 12px; } #chrono b { font-size: 18px; } }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="titre"><b>12 Pix Tube 360</b>Une seule conduite · simulation</div>
+<div id="chrono"><b id="temps">0:00,0</b><span>96 points de lumière · 30 images/s</span></div>
+
+<div id="barre">
+  <div id="moment"></div>
+  <div id="scenes"></div>
+  <div id="ligne">
+    <button class="b" id="lecture">❚❚ Pause</button>
+    <span id="vues">
+      <button class="b actif" data-vue="quarts">Trois quarts</button>
+      <button class="b" data-vue="face">Face</button>
+      <button class="b" data-vue="dessus">Dessus</button>
+    </span>
+    <button class="b actif" id="b-tourne">Caméra qui tourne</button>
+    <button class="b" id="b-numeros">N° des tubes</button>
+    <span id="note">Simulation : niveaux de lumière indicatifs.</span>
+  </div>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/* ───────── La conduite : 12 tubes de 8 segments, une seule horloge ─────────
+   Même principe que nos vrais shows : chaque scène calcule la couleur de chaque segment
+   de chaque tube à l'instant s. Ici le résultat s'affiche en 3D ; en salle, il part aux tubes. */
+const TUBES = 12, SEG = 8;
+const NOIR = [0, 0, 0], BLANC = [1, 1, 1], ROSE = [1, 0.16, 0.32], VIOLET = [0.5, 0.17, 0.9], CYAN = [0, 0.8, 1], AMBRE = [1, 0.55, 0.08], CHAUD = [1, 0.86, 0.66];
+const borne = (x) => Math.max(0, Math.min(1, x));
+const k = (c, f) => c.map((v) => v * borne(f));
+const mix = (a, b, f) => a.map((v, i) => v + (b[i] - v) * borne(f));
+const doux = (u) => { const x = borne(u); return x * x * (3 - 2 * x); };
+const point = (seg, pos, largeur = 1.3) => Math.max(0, 1 - Math.abs(seg - pos) / largeur);
+const ecart = (t) => Math.min(t, TUBES - t);                 // tubes entre celui-ci et le n° 1 (devant le capot)
+const angle = (t) => (2 * Math.PI * t) / TUBES;
+const hasard = (a, b, c) => { const x = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return x - Math.floor(x); };
+const palette = (u) => { const x = ((u % 1) + 1) % 1 * 3; return x < 1 ? mix(ROSE, VIOLET, x) : x < 2 ? mix(VIOLET, CYAN, x - 1) : mix(CYAN, ROSE, x - 2); };
+// battements de cœur qui accélèrent : instants des coups
+const COUPS = []; { let t = 0.4, pas = 1.05; while (t < 7) { COUPS.push(t); t += pas; pas *= 0.9; } }
+const depuisCoup = (s) => { let d = 9; for (const c of COUPS) if (c <= s) d = s - c; return d; };
+
+const SCENES = [
+  { nom: 'Le cœur', duree: 7, texte: 'Presque noir. Un battement part du capot et court d’un tube à l’autre.', rendu: (t, seg, s, p) => {
+    const dt = depuisCoup(s - ecart(t) * 0.04);
+    const coup = Math.max(Math.exp(-dt * 7), Math.exp(-Math.abs(dt - 0.25) * 12) * 0.55);
+    return k(ROSE, (0.025 + (0.3 + 0.6 * p) * coup) * (0.3 + 0.7 * point(seg, 1 + 5 * p, 3 + 3 * p)));
+  } },
+  { nom: 'La montée', duree: 7, texte: 'Les douze tubes se remplissent ensemble, de bas en haut.', rendu: (t, seg, s, p) => {
+    const h = doux(p * 1.08) * (SEG + 0.6) + 0.3 * Math.sin(s * 2.4 + t * 0.9);
+    if (seg > h) return k(VIOLET, 0.02);
+    const c = mix(CYAN, VIOLET, seg / (SEG - 1));
+    return mix(k(c, 0.35 + 0.65 * p), BLANC, seg > h - 1 ? 0.75 : 0);
+  } },
+  { nom: 'Le tour de piste', duree: 8, texte: 'Une comète fait le tour de la voiture, de plus en plus vite.', rendu: (t, seg, s) => {
+    const pos = 5 * s + 0.75 * s * s;                         // tête de la comète, en tubes parcourus
+    const d = (((pos - t) % TUBES) + TUBES) % TUBES;         // retard du tube sur la tête
+    const traine = Math.exp(-d / 1.7), c = mix(ROSE, CYAN, 0.5 + 0.5 * Math.sin(s * 0.9));
+    return mix(k(c, 0.03 + 0.97 * traine), BLANC, d < 0.6 ? 0.9 : 0);
+  } },
+  { nom: 'Le compte à rebours', duree: 7, texte: 'La jauge se vide. Dans les dernières secondes, tout s’affole.', rendu: (t, seg, s, p) => {
+    if (s > 6.2) return Math.floor(s * 16) % 2 ? NOIR : BLANC;                // l'éclair final
+    const reste = (1 - s / 6.2) * SEG;
+    const c = p < 0.45 ? mix(CYAN, AMBRE, p / 0.45) : mix(AMBRE, ROSE, (p - 0.45) / 0.4);
+    const clignote = s > 3.6 ? (Math.sin(s * (6 + (s - 3.6) * 9)) > 0 ? 1 : 0.25) : 1;
+    return seg < Math.floor(reste) ? k(c, clignote) : seg < reste ? mix(c, BLANC, 0.7) : NOIR;
+  } },
+  { nom: 'Le noir', duree: 1.6, texte: 'Noir complet. La salle retient son souffle.', rendu: () => NOIR },
+  { nom: 'La révélation', duree: 8, texte: 'Trois éclairs, le blanc jaillit du milieu des tubes, puis fait le tour de la voiture.', rendu: (t, seg, s) => {
+    if (s < 0.6) return Math.floor(s * 16) % 2 ? NOIR : BLANC;
+    if (s < 1.7) return Math.abs(seg - 3.5) <= ((s - 0.6) / 1.1) * 4.5 ? BLANC : NOIR;
+    const u = s - 1.7, D = 3.6, TOURS = 3;
+    if (u < D) {                                                               // le blanc tournoie ; au dernier tour il reste allumé
+      const x = u / D, pos = TOURS * TUBES * (0.55 * x + 0.45 * x * x);
+      if (pos >= (TOURS - 1) * TUBES && t <= pos - (TOURS - 1) * TUBES) return BLANC;
+      const d = (((pos - t) % TUBES) + TUBES) % TUBES;
+      return k(BLANC, Math.max(Math.exp(-d / 1.5), 1 - u / 0.3));
+    }
+    const vague = Math.max(0, Math.sin(s * 0.9 - angle(t) - seg * 0.2)) ** 4;  // plein blanc, un reflet chaud tourne lentement
+    return mix(BLANC, CHAUD, vague * 0.6);
+  } },
+  { nom: 'La fête', duree: 8, texte: 'Les couleurs de la soirée tournent autour de la voiture, en rythme.', rendu: (t, seg, s, p) => {
+    const c = palette(t / TUBES + seg * 0.035 - s * 0.22);
+    const pulse = 0.55 + 0.45 * Math.exp(-((s * 2) % 1) * 3.5);                // deux temps par seconde
+    const etincelle = hasard(t, seg, Math.floor(s * 12)) > 0.94 ? 1 : 0;
+    return k(mix(c, BLANC, etincelle), pulse * (1 - doux((p - 0.9) / 0.1)));   // fondu au noir avant de reboucler
+  } },
+];
+let cumul = 0; for (const sc of SCENES) { sc.debut = cumul; cumul += sc.duree; }
+const DUREE = cumul;
+function sceneA(temps) { for (const sc of SCENES) if (temps < sc.debut + sc.duree) return { sc, s: temps - sc.debut, p: (temps - sc.debut) / sc.duree }; return { sc: SCENES[0], s: 0, p: 0 }; }
+
+/* ───────── Scène ───────── */
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x030304);
+scene.fog = new THREE.Fog(0x030304, 16, 40);
+const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 100);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.enableZoom = false; controls.enablePan = false;
+controls.maxPolarAngle = Math.PI / 2 - 0.04; controls.autoRotate = true; controls.autoRotateSpeed = 0.7;
+if (matchMedia('(pointer: coarse)').matches) { controls.enabled = false; canvas.style.touchAction = 'auto'; }   // au doigt, on laisse défiler la page
+const VUES = { quarts: [[4.7, 2.0, 5.5], [0, 0.6, 0]], face: [[7.4, 1.3, 0.01], [0, 0.7, 0]], dessus: [[0.01, 10.5, 0.5], [0, 0, 0]] };
+function vue(n) { camera.position.set(...VUES[n][0]); controls.target.set(...VUES[n][1]); controls.update(); }
+vue('quarts');
+
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(2, 2, { samples: 4, type: THREE.HalfFloatType }));   // lissage : les tubes sont fins
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.42, 0.55, 0.9);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// le sol : sombre et un peu brillant, il renvoie la lumière des tubes
+const sol = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ color: 0x26262a, roughness: 0.4, metalness: 0.1 }));
+sol.rotation.x = -Math.PI / 2; scene.add(sol);
+scene.add(new THREE.AmbientLight(0xffffff, 0.035));
+
+/* ───────── La voiture : un volume neutre, sans marque ni modèle (4,60 × 1,86 × 1,38 m), l'avant vers +x ───────── */
+const LONG = 4.6, LARG = 1.86;
+const voiture = new THREE.Group(); scene.add(voiture);
+function profil(pts) { const s = new THREE.Shape(); s.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) s.lineTo(pts[i][0], pts[i][1]); s.closePath(); return s; }
+function extruder(pts, largeur, biseau) {
+  const g = new THREE.ExtrudeGeometry(profil(pts), { depth: largeur - 2 * biseau, bevelEnabled: true, bevelThickness: biseau, bevelSize: biseau, bevelSegments: 6, curveSegments: 8 });
+  g.translate(0, 0, -(largeur - 2 * biseau) / 2); return g;
+}
+{
+  const peinture = new THREE.MeshPhysicalMaterial({ color: 0xc4c8ce, roughness: 0.42, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.12 });
+  const vitre = new THREE.MeshPhysicalMaterial({ color: 0x2e333c, roughness: 0.22, metalness: 0.1, clearcoat: 1 });
+  const caisse = [[-2.2, 0.3], [-2.26, 0.62], [-2.2, 0.86], [-1.95, 0.97], [-1.3, 1.0], [0.95, 0.97], [1.75, 0.86], [2.16, 0.72], [2.26, 0.52], [2.2, 0.3], [1.9, 0.26], [-1.9, 0.26]];
+  voiture.add(new THREE.Mesh(extruder(caisse, LARG, 0.14), peinture));
+  const pavillon = [[-1.85, 0.95], [-1.15, 1.33], [-0.25, 1.38], [0.35, 1.33], [1.15, 0.95]];
+  voiture.add(new THREE.Mesh(extruder(pavillon, LARG - 0.34, 0.12), vitre));
+  const toit = new THREE.Mesh(extruder([[-1.1, 1.34], [-0.25, 1.39], [0.3, 1.34], [0.3, 1.3], [-1.1, 1.3]], LARG - 0.62, 0.03), peinture); voiture.add(toit);
+  const pneu = new THREE.MeshStandardMaterial({ color: 0x0b0b0c, roughness: 0.85 }), jante = new THREE.MeshStandardMaterial({ color: 0x3a3c40, roughness: 0.3, metalness: 0.9 });
+  for (const x of [-1.42, 1.42]) for (const z of [-1, 1]) {
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.345, 0.345, 0.26, 40), pneu); r.rotation.x = Math.PI / 2; r.position.set(x, 0.345, z * (LARG / 2 - 0.1)); voiture.add(r);
+    const j = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.27, 10), jante); j.rotation.x = Math.PI / 2; j.position.copy(r.position); voiture.add(j);
+  }
+  const feu = new THREE.MeshStandardMaterial({ color: 0x15161a, roughness: 0.1, metalness: 0.9 });
+  for (const z of [-1, 1]) { const a = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.07, 0.4), feu); a.position.set(2.24, 0.68, z * 0.58); voiture.add(a); }
+  const b = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 1.35), feu); b.position.set(-2.26, 0.8, 0); voiture.add(b);
+}
+
+/* ───────── Les 12 Pix Tube 360 : 1,44 m, debout sur leur pied à trois branches, en couronne ; le n° 1 devant le capot ───────── */
+const tubes = [], H_TUBE = 1.436, PIED = 0.07, ECART = 0.62;
+const etiquettes = new THREE.Group(); etiquettes.visible = false; scene.add(etiquettes);
+function etiquette(n) {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  x.fillStyle = '#ffffff'; x.font = 'bold 76px Helvetica, Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(n, 64, 68);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true, opacity: 0.85 })); s.scale.set(0.3, 0.3, 1); return s;
+}
+const matPied = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.6 });
+for (let n = 1; n <= TUBES; n++) {
+  const a = ((n - 1) / TUBES) * Math.PI * 2, g = new THREE.Group(), segs = [];
+  for (let s = 0; s < SEG; s++) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.0265, 0.0265, H_TUBE / SEG - 0.004, 14), new THREE.MeshBasicMaterial({ color: 0x000000 }));
+    m.position.y = PIED + (s + 0.5) * (H_TUBE / SEG); g.add(m); segs.push(m);
+  }
+  const BRANCHE = 0.2, longueur = Math.hypot(BRANCHE, PIED);
+  for (let b = 0; b < 3; b++) {
+    const ab = a + Math.PI / 6 + b * 2 * Math.PI / 3, br = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, longueur, 8), matPied);
+    br.position.set(Math.cos(ab) * BRANCHE / 2, PIED / 2, Math.sin(ab) * BRANCHE / 2);
+    br.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-Math.cos(ab) * BRANCHE, PIED, -Math.sin(ab) * BRANCHE).normalize()); g.add(br);
+  }
+  const lum = new THREE.PointLight(0xffffff, 0, 7.5, 2); lum.position.y = 1.25; g.add(lum);   // au-dessus du pavillon : le tube éclaire sur toute sa hauteur
+  const x = Math.cos(a) * (LONG / 2 + ECART), z = Math.sin(a) * (LARG / 2 + ECART);
+  g.position.set(x, 0, z); const e = etiquette(n); e.position.set(x * 1.08, 1.72, z * 1.08); etiquettes.add(e);
+  scene.add(g); tubes.push({ segs, lum });
+}
+
+/* ───────── Boucle ───────── */
+const elTemps = document.getElementById('temps'), elMoment = document.getElementById('moment'), elScenes = document.getElementById('scenes'), lecture = document.getElementById('lecture');
+const boutons = SCENES.map((sc) => { const b = document.createElement('button'); b.innerHTML = '<i></i><span></span>'; b.lastChild.textContent = sc.nom; b.title = sc.nom; b.style.flex = sc.duree; b.onclick = () => { temps = sc.debut + 0.001; }; elScenes.appendChild(b); return b; });
+const q = new URLSearchParams(location.search);
+let temps = +(q.get('t') || 0), joue = !q.get('pause'), avant = performance.now(), sceneAffichee = null;
+function appliquer(t) {
+  const ici = sceneA(t);
+  tubes.forEach((tb, n) => {
+    let R = 0, G = 0, B = 0;
+    tb.segs.forEach((m, sg) => { const c = ici.sc.rendu(n, sg, ici.s, ici.p); R += c[0]; G += c[1]; B += c[2]; m.material.color.setRGB(c[0] * 1.3 + 0.012, c[1] * 1.3 + 0.012, c[2] * 1.3 + 0.012); });
+    const fort = Math.max(R, G, B) || 1; tb.lum.color.setRGB(R / fort, G / fort, B / fort); tb.lum.intensity = (Math.max(R, G, B) / SEG) * 1.35;
+  });
+  const dix = Math.floor(t * 10); elTemps.textContent = Math.floor(dix / 600) + ':' + String(Math.floor(dix / 10) % 60).padStart(2, '0') + ',' + (dix % 10);
+  if (sceneAffichee !== ici.sc) { sceneAffichee = ici.sc; elMoment.innerHTML = '<b></b>'; elMoment.firstChild.textContent = ici.sc.nom; elMoment.append(ici.sc.texte); }
+  boutons.forEach((b, i) => { const sc = SCENES[i]; b.classList.toggle('actif', sc === ici.sc); b.firstChild.style.width = (sc === ici.sc ? ici.p * 100 : t > sc.debut ? 100 : 0) + '%'; });
+}
+function taille() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.fov = w / h < 1 ? 70 : 46; camera.updateProjectionMatrix(); }
+addEventListener('resize', taille); taille();
+lecture.onclick = () => { joue = !joue; lecture.textContent = joue ? '❚❚ Pause' : '▶ Lecture'; };
+if (!joue) lecture.textContent = '▶ Lecture';
+document.querySelectorAll('#vues button').forEach((b) => b.onclick = () => { document.querySelectorAll('#vues button').forEach((x) => x.classList.remove('actif')); b.classList.add('actif'); vue(b.dataset.vue); });
+const bTourne = document.getElementById('b-tourne'); bTourne.onclick = () => { controls.autoRotate = !controls.autoRotate; bTourne.classList.toggle('actif', controls.autoRotate); };
+const bNum = document.getElementById('b-numeros'); bNum.onclick = () => { etiquettes.visible = !etiquettes.visible; bNum.classList.toggle('actif', etiquettes.visible); };
+if (q.get('vue') && VUES[q.get('vue')]) vue(q.get('vue'));
+if (q.get('fixe')) { controls.autoRotate = false; bTourne.classList.remove('actif'); }
+if (q.get('nu')) for (const id of ['barre', 'titre', 'chrono']) document.getElementById(id).style.display = 'none';   // image seule, pour les captures
+window.__sim = { aller: (t) => { temps = t; }, SCENES, DUREE };
+
+(function boucle(maintenant) {
+  requestAnimationFrame(boucle);
+  const dt = Math.min(0.1, ((maintenant || avant) - avant) / 1000); avant = maintenant || avant;
+  if (document.hidden) return;
+  if (joue) temps = (temps + dt) % DUREE;
+  controls.update(); appliquer(temps); composer.render();
+})();
+</script>
+</body>
+</html>
