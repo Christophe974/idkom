@@ -180,10 +180,32 @@ const faqs = [
       'Le jeu, la régie, les douze tubes de lumière, les lyres, et l’équipe qui fait tourner l’ensemble. On se branche sur l’écran et la sonorisation de la salle, ou on vient avec les nôtres.',
   },
   {
+    question: 'Que recevons-nous après la soirée ?',
+    answer:
+      'Deux choses, le lendemain matin. La page des statistiques : participation, bonnes réponses, classement complet, détail question par question, imprimable en PDF. Et la chronique : le récit de la soirée, drôle et bienveillant, écrit à partir des vrais prénoms et des vrais chiffres de la partie, à partager avec tous les invités.',
+  },
+  {
     question: 'Vous vous déplacez où ?',
     answer:
       'L’atelier est à Montbéliard. Belfort, Mulhouse, Besançon et toute la Franche-Comté sont à côté ; pour le reste de la France, on en parle.',
   },
+];
+
+// Punch lines : sorties telles quelles du jeu, sur une vraie question de la soirée du 3 déc. 2026
+// (« Party Rock Anthem », 86 bonnes réponses sur 224). Seuls les deux prénoms sont changés.
+const punchlines = [
+  'Thomas en 3,1 s, c’est impressionnant… dommage que ce soit pour la mauvaise réponse !',
+  '64 votes pour « Rock Party Anthem » : vous aviez juste inversé l’ordre, comme une playlist glitchée !',
+  'Julien a pris 29,7 s pour se tromper, c’est de la conviction, ça mérite du respect !',
+];
+
+// Chronique : extraits du vrai rapport d'un séminaire de 36 joueurs (juil. 2026). Prénoms changés,
+// client non nommé.
+const chronique = [
+  'Sur le papier, c’était un séminaire : trois logos, des plénières, un planning millimétré. Et puis les lumières ont baissé, un QR code est apparu, et 36 téléphones se sont levés d’un seul geste.',
+  'Camille C. et Louis L. ont aligné 17 bonnes réponses chacun sur 20 titres. Impossible de les départager au talent, c’est donc la vitesse qui a tranché : 213 points d’écart, soit un refrain fredonné un chouïa trop tard.',
+  'Douze personnes ont pris T’choupi pour « Pepapig », une confusion qui fera date dans l’histoire du dessin animé. Et 9 nostalgiques ont répondu « Saturday Night Fever » sur Stayin’ Alive. L’esprit disco a bon dos.',
+  'Sur « Basique », 17 joueurs ont répondu… « Orelsan ». La question demandait le titre, ils ont donné le chanteur. Simple, basique, mais non.',
 ];
 
 async function getProjects(): Promise<Projet[]> {
@@ -475,6 +497,65 @@ export default async function BlindTestPage() {
           </div>
         </section>
 
+        {/* Les punch lines de l'animateur */}
+        <section id="punchlines" className="py-24 px-6 border-b border-white/5 bg-zinc-900/30 scroll-mt-24">
+          <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div className="mx-auto w-full max-w-md rounded-[2.2rem] border-4 border-zinc-800 bg-[#0b0b10] p-5 shadow-2xl shadow-[#7928ca]/20">
+              <p className="text-[10px] uppercase tracking-[0.25em] text-zinc-500">Télécommande de l&apos;animateur · question 3</p>
+              <p className="text-white font-bold text-lg mb-4">Party Rock Anthem</p>
+              <div className="grid grid-cols-2 gap-3 mb-4">
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                  <p className="text-[10px] uppercase tracking-widest text-zinc-500">⚡ Plus rapide</p>
+                  <p className="text-2xl font-black text-white tabular-nums">3,1 s</p>
+                  <p className="text-xs text-zinc-400">Thomas</p>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                  <p className="text-[10px] uppercase tracking-widest text-zinc-500">🐌 Plus lent</p>
+                  <p className="text-2xl font-black text-white tabular-nums">29,7 s</p>
+                  <p className="text-xs text-zinc-400">Julien</p>
+                </div>
+              </div>
+              <div className="rounded-2xl border-[3px] border-violet-500/50 bg-gradient-to-br from-violet-500/[0.15] to-purple-500/[0.10] p-4 space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-sm tracking-widest uppercase text-violet-100 font-black">🎲 Punchlines</p>
+                  <span className="px-3 py-1.5 rounded-xl text-xs font-black border-2 border-violet-400/60 bg-violet-500/25 text-violet-50">🔄 Régénérer</span>
+                </div>
+                <ul className="space-y-2.5">
+                  {punchlines.map((l, i) => (
+                    <li key={l} className="flex items-start gap-3 rounded-xl bg-violet-500/[0.10] border border-violet-400/30 p-3">
+                      <span className="text-2xl font-black text-violet-300 leading-none shrink-0">{i + 1}</span>
+                      <p className="text-sm sm:text-base leading-snug font-bold text-violet-50">{l}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/10 border border-violet-400/20 text-sm text-violet-200 mb-6">
+                <Icon icon="solar:microphone-3-linear" width={18} />
+                En direct, dans la main de l&apos;animateur
+              </div>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+                Trois vannes toutes prêtes, <span className="gradient-text">après chaque titre</span>
+              </h2>
+              <p className="text-zinc-400 leading-relaxed mb-4">
+                La réponse vient de tomber. Sur son téléphone, l&apos;animateur voit qui a dégainé le plus vite, qui a
+                pris son temps, et quelle mauvaise réponse a piégé la moitié de la salle. Il touche un bouton : trois
+                phrases à lancer au micro, écrites à l&apos;instant avec les prénoms et les chiffres de cette question.
+              </p>
+              <p className="text-zinc-500 leading-relaxed mb-4">
+                Elles charrient sans jamais humilier, c&apos;est la règle du jeu. L&apos;animateur choisit celle qui
+                lui plaît, en demande trois autres si aucune ne lui va, ou garde la sienne. La salle entend ses propres
+                prénoms au micro, et c&apos;est ce qui la fait rire.
+              </p>
+              <p className="text-sm text-zinc-600 leading-relaxed">
+                Ci-contre : les trois phrases sorties du jeu pour une vraie question du 3 décembre 2026, où 64
+                joueurs ont inversé les mots du titre. Seuls les deux prénoms ont été changés.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Personnages */}
         <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
@@ -513,6 +594,112 @@ export default async function BlindTestPage() {
           </div>
         </section>
 
+        {/* Les stats et le rapport */}
+        <section id="rapport" className="py-24 px-6 border-t border-white/5 bg-gradient-to-b from-transparent via-[#7928ca]/5 to-transparent scroll-mt-24">
+          <div className="max-w-7xl mx-auto">
+            <div className="max-w-3xl mx-auto text-center mb-14">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+                Le lendemain matin : <span className="gradient-text">les chiffres, et la chronique</span>
+              </h2>
+              <p className="text-zinc-400 leading-relaxed">
+                La soirée est finie, pas l&apos;histoire. Vous recevez deux choses : la page des statistiques, pour
+                savoir ce qui s&apos;est vraiment passé, et la chronique, pour en rire avec tout le monde.
+              </p>
+            </div>
+
+            <div className="grid lg:grid-cols-12 gap-8 items-start">
+              <figure className="lg:col-span-7">
+                <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/50">
+                  <Image
+                    src="/blind-test/stats-soiree.webp"
+                    alt="Page des statistiques d’un blind test iDkom : 228 joueurs, 20 questions, 96,7 % de participation, 70 % de bonnes réponses, 9,9 secondes de temps moyen, faits marquants et classement complet"
+                    width={1800}
+                    height={1140}
+                    className="w-full h-auto"
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                  />
+                </div>
+                <figcaption className="mt-3 text-sm text-zinc-500">
+                  La page des stats de la manche à 228 joueurs, Cité du Train, 3 décembre 2026. Écran réel, prénoms changés.
+                </figcaption>
+              </figure>
+              <div className="lg:col-span-5">
+                <h3 className="text-xl font-semibold text-white mb-4">Tout ce que la salle a fait, en une page</h3>
+                <ul className="space-y-4 text-sm text-zinc-400">
+                  <li className="flex items-start gap-3"><Icon icon="solar:users-group-rounded-linear" className="text-[#ff2d55] flex-shrink-0 mt-0.5" width={20} /><span><span className="text-white font-medium">Qui a joué.</span> 96,7 % de participation ce soir-là : presque personne n&apos;a posé son téléphone.</span></li>
+                  <li className="flex items-start gap-3"><Icon icon="solar:cup-star-linear" className="text-[#ff2d55] flex-shrink-0 mt-0.5" width={20} /><span><span className="text-white font-medium">Les faits marquants.</span> Le vainqueur, le plus rapide (4,1 secondes en moyenne), la question qui a fait tomber tout le monde.</span></li>
+                  <li className="flex items-start gap-3"><Icon icon="solar:ranking-linear" className="text-[#ff2d55] flex-shrink-0 mt-0.5" width={20} /><span><span className="text-white font-medium">Le classement complet.</span> Score, bonnes réponses et temps moyen de chaque joueur, du premier au dernier.</span></li>
+                  <li className="flex items-start gap-3"><Icon icon="solar:printer-linear" className="text-[#ff2d55] flex-shrink-0 mt-0.5" width={20} /><span><span className="text-white font-medium">Un bouton pour l&apos;imprimer.</span> En PDF pour votre compte rendu, ou affiché à la machine à café.</span></li>
+                </ul>
+                <div className="mt-6 rounded-2xl overflow-hidden border border-white/10">
+                  <Image
+                    src="/blind-test/stats-questions.webp"
+                    alt="Détail par question : pourcentage de bonnes réponses, répartition des votes entre les quatre propositions, joueur le plus rapide et temps moyen"
+                    width={1800}
+                    height={854}
+                    className="w-full h-auto"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                  />
+                </div>
+                <p className="mt-3 text-sm text-zinc-500">
+                  Question par question : 90 % de la salle reconnaît « Eye of the Tiger », 27 % seulement sait
+                  combien de touches compte un piano.
+                </p>
+              </div>
+            </div>
+
+            {/* La chronique */}
+            <div className="mt-20 grid lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-5">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-400/10 border border-amber-400/20 text-sm text-amber-300 mb-6">
+                  <Icon icon="solar:notebook-linear" width={18} />
+                  Le rapport qu&apos;on a envie de lire
+                </div>
+                <h3 className="text-2xl md:text-3xl font-bold text-white mb-5">
+                  La chronique : <span className="gradient-text">votre soirée, racontée avec le sourire</span>
+                </h3>
+                <p className="text-zinc-400 leading-relaxed mb-4">
+                  Un rapport de soirée, d&apos;habitude, personne ne l&apos;ouvre. Celui-ci se lit jusqu&apos;au bout :
+                  une voix off, les duels au sommet, l&apos;exploit de la soirée, et surtout le bêtisier, avec les
+                  plus beaux naufrages collectifs.
+                </p>
+                <p className="text-zinc-500 leading-relaxed mb-4">
+                  Tout y est vrai : chaque prénom, chaque chiffre, chaque mauvaise réponse vient de la partie. Rien
+                  n&apos;est inventé pour faire rire, la salle s&apos;en charge très bien toute seule.
+                </p>
+                <p className="text-zinc-500 leading-relaxed">
+                  Un lien, une page à vos couleurs, à envoyer à tous les invités. C&apos;est ce qu&apos;ils se
+                  renvoient le lundi matin.
+                </p>
+              </div>
+              <div className="lg:col-span-7">
+                <div className="rounded-3xl border border-amber-400/20 bg-gradient-to-b from-[#1a1206] to-black p-6 sm:p-10">
+                  <p className="text-xs uppercase tracking-[0.3em] text-amber-300/80 text-center">La chronique de la soirée</p>
+                  <p className="text-2xl font-bold text-white text-center mt-2 mb-8">Séminaire 2026</p>
+                  <p className="text-xs uppercase tracking-[0.25em] text-amber-300/70 mb-4">📜 La chronique</p>
+                  <div className="space-y-4">
+                    {chronique.map((c) => (
+                      <p key={c} className="text-zinc-300 leading-relaxed">{c}</p>
+                    ))}
+                  </div>
+                  <div className="mt-8 rounded-2xl bg-white/[0.04] border border-white/10 p-5">
+                    <p className="text-xs uppercase tracking-[0.25em] text-amber-300/70 mb-2">🌪 Le moment qu&apos;on n&apos;oubliera pas</p>
+                    <p className="text-xl font-bold text-white">213 points. Sur 14 303.</p>
+                    <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+                      Même talent, même culture musicale, juste un pouce un peu plus rapide. Louis, toute la salle
+                      est de tout cœur avec toi.
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-3 text-sm text-zinc-500">
+                  Extraits de la chronique d&apos;un séminaire de 36 joueurs, juillet 2026. Texte d&apos;origine,
+                  prénoms changés.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Réalisations */}
         {projets.length > 0 && (
           <section className="py-24 px-6 bg-zinc-900/30">
@@ -536,7 +723,7 @@ export default async function BlindTestPage() {
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
                 Questions <span className="gradient-text">fréquentes</span>
               </h2>
-              <p className="text-zinc-400">Kahoot, le nombre de joueurs, les musiques, le matériel : les réponses courtes.</p>
+              <p className="text-zinc-400">Kahoot, le nombre de joueurs, les musiques, le rapport : les réponses courtes.</p>
             </div>
             <div className="space-y-4">
               {faqs.map((faq) => (
