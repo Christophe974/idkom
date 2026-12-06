@@ -127,6 +127,27 @@ export default async function AtelierPage() {
           </div>
         </div>
 
+        {/* Nos machines */}
+        <Link href="/atelier/machines" className="block bg-zinc-900 border border-zinc-800 rounded-2xl p-8 md:p-12 mb-20 group hover:border-[#ff2d55]/30 transition-colors">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+            <div>
+              <span className="text-xs uppercase tracking-widest text-zinc-500 mb-2 block">Fabriqué ici</span>
+              <h3 className="text-3xl font-bold text-white mb-4">Nos machines</h3>
+              <p className="text-zinc-400 max-w-lg">
+                Trois imprimantes 3D, deux lasers, une imprimante couleur et une presse textile.
+                Porte-clés, accessoires de jeu, décors de buffet : une idée le matin, une pièce le soir.
+              </p>
+              <span className="inline-flex items-center gap-2 text-[#ff2d55] text-sm font-medium mt-4 group-hover:gap-3 transition-all">
+                Voir les machines et les pièces
+                <Icon icon="solar:arrow-right-linear" width={16} />
+              </span>
+            </div>
+            <div className="w-32 h-32 rounded-2xl bg-zinc-800 flex items-center justify-center group-hover:bg-[#ff2d55]/10 transition-colors">
+              <Icon icon="solar:settings-minimalistic-linear" className="text-zinc-500 group-hover:text-[#ff2d55] transition-colors" width={56} />
+            </div>
+          </div>
+        </Link>
+
         {/* Values */}
         <div className="mb-20">
           <h2 className="text-3xl font-bold text-white mb-10 text-center">Nos valeurs</h2>

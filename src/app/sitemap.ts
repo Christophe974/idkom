@@ -42,6 +42,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
+      url: `${BASE_URL}/atelier/machines`,
+      lastModified: new Date("2026-12-06"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${BASE_URL}/savoir-faire`,
       lastModified: new Date("2026-02-10"),
       changeFrequency: "monthly",
