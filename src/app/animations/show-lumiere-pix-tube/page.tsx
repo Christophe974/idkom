@@ -293,7 +293,7 @@ export default async function ShowLumierePixTubePage() {
                 Regardez-les <span className="gradient-text">jouer ensemble</span>
               </h2>
               <p className="text-zinc-400 leading-relaxed">
-                Une voiture dans le noir, douze tubes en couronne, quarante-six secondes. Ce que vous voyez ici est
+                Une voiture dans le noir, douze tubes en couronne, cinquante-quatre secondes, la musique à fond. Ce que vous voyez ici est
                 calculé exactement comme ce que reçoivent les vrais tubes : c&apos;est aussi comme ça que l&apos;on vous
                 montre votre show avant le jour J.
               </p>
@@ -308,7 +308,7 @@ export default async function ShowLumierePixTubePage() {
                 />
               </div>
               <p className="mt-4 text-center text-sm text-zinc-500">
-                Simulation 3D, voiture volontairement neutre. Cliquez sur un moment pour y aller ·{' '}
+                Simulation 3D, voiture volontairement neutre. Activez le son, puis cliquez sur un moment pour y aller ·{' '}
                 <a href="/pix-tube/simulation.html" target="_blank" rel="noopener" className="text-[#ff2d55] hover:underline">
                   ouvrir en grand
                 </a>

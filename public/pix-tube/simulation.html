@@ -28,6 +28,8 @@
   .b:hover { border-color: #fff; }
   .b.actif { background: #fff; border-color: #fff; color: #000; }
   #lecture { background: var(--rose); border-color: var(--rose); font-weight: 600; min-width: 86px; }
+  #b-son { border-color: var(--rose); font-weight: 600; }
+  #b-son.actif { background: var(--rose); border-color: var(--rose); color: #fff; }
   #note { margin-left: auto; font-size: 11px; color: rgba(255,255,255,.4); }
   @media (max-width: 640px) { #scenes button { font-size: 0; } #note { display: none; } #titre b { font-size: 12px; } #chrono b { font-size: 18px; } }
 </style>
@@ -42,6 +44,7 @@
   <div id="scenes"></div>
   <div id="ligne">
     <button class="b" id="lecture">❚❚ Pause</button>
+    <button class="b" id="b-son">🔊 Activer le son</button>
     <span id="vues">
       <button class="b actif" data-vue="quarts">Trois quarts</button>
       <button class="b" data-vue="face">Face</button>
@@ -78,17 +81,23 @@ const ecart = (t) => Math.min(t, TUBES - t);                 // tubes entre celu
 const angle = (t) => (2 * Math.PI * t) / TUBES;
 const hasard = (a, b, c) => { const x = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return x - Math.floor(x); };
 const palette = (u) => { const x = ((u % 1) + 1) % 1 * 3; return x < 1 ? mix(ROSE, VIOLET, x) : x < 2 ? mix(VIOLET, CYAN, x - 1) : mix(CYAN, ROSE, x - 2); };
-// battements de cœur qui accélèrent : instants des coups
-const COUPS = []; { let t = 0.4, pas = 1.05; while (t < 7) { COUPS.push(t); t += pas; pas *= 0.9; } }
+/* La conduite suit la bande-son (demo-douze-tubes.mp3, 54,04 s) : les durées des scènes et les coups
+   ci-dessous sont mesurés dans le morceau. Si la musique change, tout se recale ici. */
+// le cœur : la basse du morceau bat toutes les demi-secondes à partir de 0,21 s ; d'abord un coup par seconde, puis deux
+const COUPS = []; for (let t = 0.21; t < 8; t += t < 4 ? 1 : 0.5) COUPS.push(t);
 const depuisCoup = (s) => { let d = 9; for (const c of COUPS) if (c <= s) d = s - c; return d; };
+// la fête : les coups de basse du morceau, en secondes depuis le début de la scène
+const TEMPS_FETE = [0, 0.405, 0.775, 1.125, 1.395, 1.785, 2.105, 2.385, 2.625, 2.875, 3.225, 3.585, 3.865, 4.105, 4.365, 4.725, 5.195, 5.585, 5.845, 6.065, 6.335, 6.585, 6.835, 7.215, 7.605, 7.855];
+const depuisTemps = (s) => { let d = 9; for (const c of TEMPS_FETE) if (c <= s) d = s - c; return d; };
+const BOUM2 = 1.05;                                              // écart entre les deux coups de la signature
 
 const SCENES = [
-  { nom: 'Le cœur', duree: 7, texte: 'Presque noir. Un battement part du capot et court d’un tube à l’autre.', rendu: (t, seg, s, p) => {
+  { nom: 'Le cœur', duree: 8, texte: 'Presque noir. Un battement part du capot et court d’un tube à l’autre.', rendu: (t, seg, s, p) => {
     const dt = depuisCoup(s - ecart(t) * 0.04);
-    const coup = Math.max(Math.exp(-dt * 7), Math.exp(-Math.abs(dt - 0.25) * 12) * 0.55);
+    const coup = Math.max(Math.exp(-dt * 7), Math.exp(-Math.abs(dt - 0.25) * 12) * 0.55);   // le coup, puis son écho un quart de seconde après
     return k(ROSE, (0.025 + (0.3 + 0.6 * p) * coup) * (0.3 + 0.7 * point(seg, 1 + 5 * p, 3 + 3 * p)));
   } },
-  { nom: 'La montée', duree: 7, texte: 'Les douze tubes se remplissent ensemble, de bas en haut.', rendu: (t, seg, s, p) => {
+  { nom: 'La montée', duree: 8, texte: 'Les douze tubes se remplissent ensemble, de bas en haut.', rendu: (t, seg, s, p) => {
     const h = doux(p * 1.08) * (SEG + 0.6) + 0.3 * Math.sin(s * 2.4 + t * 0.9);
     if (seg > h) return k(VIOLET, 0.02);
     const c = mix(CYAN, VIOLET, seg / (SEG - 1));
@@ -100,14 +109,14 @@ const SCENES = [
     const traine = Math.exp(-d / 1.7), c = mix(ROSE, CYAN, 0.5 + 0.5 * Math.sin(s * 0.9));
     return mix(k(c, 0.03 + 0.97 * traine), BLANC, d < 0.6 ? 0.9 : 0);
   } },
-  { nom: 'Le compte à rebours', duree: 7, texte: 'La jauge se vide. Dans les dernières secondes, tout s’affole.', rendu: (t, seg, s, p) => {
-    if (s > 6.2) return Math.floor(s * 16) % 2 ? NOIR : BLANC;                // l'éclair final
-    const reste = (1 - s / 6.2) * SEG;
+  { nom: 'Le compte à rebours', duree: 7.805, texte: 'La jauge se vide. Dans les dernières secondes, tout s’affole.', rendu: (t, seg, s, p) => {
+    if (s > 7.0) return Math.floor(s * 16) % 2 ? NOIR : BLANC;                // l'éclair final
+    const reste = (1 - s / 7.0) * SEG;
     const c = p < 0.45 ? mix(CYAN, AMBRE, p / 0.45) : mix(AMBRE, ROSE, (p - 0.45) / 0.4);
-    const clignote = s > 3.6 ? (Math.sin(s * (6 + (s - 3.6) * 9)) > 0 ? 1 : 0.25) : 1;
+    const clignote = s > 4 ? (Math.sin(s * (6 + (s - 4) * 9)) > 0 ? 1 : 0.25) : 1;   // à 4 s la basse lâche, la musique monte
     return seg < Math.floor(reste) ? k(c, clignote) : seg < reste ? mix(c, BLANC, 0.7) : NOIR;
   } },
-  { nom: 'Le noir', duree: 1.6, texte: 'Noir complet. La salle retient son souffle.', rendu: () => NOIR },
+  { nom: 'Le noir', duree: 1.33, texte: 'Noir complet. La salle retient son souffle.', rendu: () => NOIR },
   { nom: 'La révélation', duree: 8, texte: 'Trois éclairs, le blanc jaillit du milieu des tubes, puis fait le tour de la voiture.', rendu: (t, seg, s) => {
     if (s < 0.6) return Math.floor(s * 16) % 2 ? NOIR : BLANC;
     if (s < 1.7) return Math.abs(seg - 3.5) <= ((s - 0.6) / 1.1) * 4.5 ? BLANC : NOIR;
@@ -123,9 +132,14 @@ const SCENES = [
   } },
   { nom: 'La fête', duree: 8, texte: 'Les couleurs de la soirée tournent autour de la voiture, en rythme.', rendu: (t, seg, s, p) => {
     const c = palette(t / TUBES + seg * 0.035 - s * 0.22);
-    const pulse = 0.55 + 0.45 * Math.exp(-((s * 2) % 1) * 3.5);                // deux temps par seconde
+    const pulse = 0.5 + 0.5 * Math.exp(-depuisTemps(s) * 5);                   // chaque coup de basse relance la lumière
     const etincelle = hasard(t, seg, Math.floor(s * 12)) > 0.94 ? 1 : 0;
-    return k(mix(c, BLANC, etincelle), pulse * (1 - doux((p - 0.9) / 0.1)));   // fondu au noir avant de reboucler
+    return k(mix(c, BLANC, etincelle), pulse);
+  } },
+  { nom: 'La signature', duree: 4.905, texte: 'Deux coups de basse. Tout s’éteint.', rendu: (t, seg, s) => {
+    const a = Math.exp(-s * 3.2), b = s < BOUM2 ? 0 : Math.exp(-(s - BOUM2) * 2.6);   // le premier coup retombe vite, le second meurt lentement
+    const f = Math.max(a, b);
+    return f < 0.012 ? NOIR : k(mix(CHAUD, BLANC, f), f);
   } },
 ];
 let cumul = 0; for (const sc of SCENES) { sc.debut = cumul; cumul += sc.duree; }
@@ -216,7 +230,7 @@ for (let n = 1; n <= TUBES; n++) {
 
 /* ───────── Boucle ───────── */
 const elTemps = document.getElementById('temps'), elMoment = document.getElementById('moment'), elScenes = document.getElementById('scenes'), lecture = document.getElementById('lecture');
-const boutons = SCENES.map((sc) => { const b = document.createElement('button'); b.innerHTML = '<i></i><span></span>'; b.lastChild.textContent = sc.nom; b.title = sc.nom; b.style.flex = sc.duree; b.onclick = () => { temps = sc.debut + 0.001; }; elScenes.appendChild(b); return b; });
+const boutons = SCENES.map((sc) => { const b = document.createElement('button'); b.innerHTML = '<i></i><span></span>'; b.lastChild.textContent = sc.nom; b.title = sc.nom; b.style.flex = sc.duree; b.onclick = () => { aller(sc.debut + 0.001); }; elScenes.appendChild(b); return b; });
 const q = new URLSearchParams(location.search);
 let temps = +(q.get('t') || 0), joue = !q.get('pause'), avant = performance.now(), sceneAffichee = null;
 function appliquer(t) {
@@ -232,7 +246,7 @@ function appliquer(t) {
 }
 function taille() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.fov = w / h < 1 ? 70 : 46; camera.updateProjectionMatrix(); }
 addEventListener('resize', taille); taille();
-lecture.onclick = () => { joue = !joue; lecture.textContent = joue ? '❚❚ Pause' : '▶ Lecture'; };
+lecture.onclick = () => { joue = !joue; lecture.textContent = joue ? '❚❚ Pause' : '▶ Lecture'; accorder(); };
 if (!joue) lecture.textContent = '▶ Lecture';
 document.querySelectorAll('#vues button').forEach((b) => b.onclick = () => { document.querySelectorAll('#vues button').forEach((x) => x.classList.remove('actif')); b.classList.add('actif'); vue(b.dataset.vue); });
 const bTourne = document.getElementById('b-tourne'); bTourne.onclick = () => { controls.autoRotate = !controls.autoRotate; bTourne.classList.toggle('actif', controls.autoRotate); };
@@ -240,16 +254,30 @@ const bNum = document.getElementById('b-numeros'); bNum.onclick = () => { etique
 if (q.get('vue') && VUES[q.get('vue')]) vue(q.get('vue'));
 if (q.get('fixe')) { controls.autoRotate = false; bTourne.classList.remove('actif'); }
 if (q.get('nu')) for (const id of ['barre', 'titre', 'chrono']) document.getElementById(id).style.display = 'none';   // image seule, pour les captures
-window.__sim = { aller: (t) => { temps = t; }, SCENES, DUREE };
 
-let aLecran = true;   // dans une page, on ne calcule rien tant que la simulation n'est pas à l'écran
-new IntersectionObserver(([e]) => { aLecran = e.isIntersecting; }).observe(canvas);
+/* ───────── Le son : coupé au départ (les navigateurs l'exigent). Une fois activé, c'est la musique qui donne l'heure. ───────── */
+const audio = new Audio(); audio.preload = 'none'; audio.src = 'demo-douze-tubes.mp3';
+const bSon = document.getElementById('b-son'); let son = false, aLecran = true;
+function aller(t) { temps = t; if (son) audio.currentTime = Math.min(t, DUREE - 0.05); }
+function accorder() {                                            // la musique ne joue que si le son est demandé, la lecture lancée et la simulation visible
+  const doit = son && joue && aLecran && !document.hidden;
+  if (doit && audio.paused) { if (Math.abs(audio.currentTime - temps) > 0.25) audio.currentTime = Math.min(temps, DUREE - 0.05); audio.play().catch(() => { son = false; bSon.classList.remove('actif'); bSon.textContent = '🔊 Activer le son'; }); }
+  if (!doit && !audio.paused) audio.pause();
+}
+bSon.onclick = () => { son = !son; bSon.classList.toggle('actif', son); bSon.textContent = son ? '🔊 Son activé' : '🔊 Activer le son'; accorder(); };
+audio.addEventListener('ended', () => { audio.currentTime = 0; temps = 0; accorder(); });
+document.addEventListener('visibilitychange', accorder);
+window.__sim = { aller, SCENES, DUREE, audio };
+
+// dans une page, on ne calcule rien (et on ne joue rien) tant que la simulation n'est pas à l'écran
+new IntersectionObserver(([e]) => { aLecran = e.isIntersecting; accorder(); }).observe(canvas);
 
 (function boucle(maintenant) {
   requestAnimationFrame(boucle);
   const dt = Math.min(0.1, ((maintenant || avant) - avant) / 1000); avant = maintenant || avant;
   if (document.hidden || !aLecran) return;
-  if (joue) temps = (temps + dt) % DUREE;
+  if (son && !audio.paused) temps = Math.min(audio.currentTime, DUREE - 0.001);   // la musique donne l'heure
+  else if (joue) temps = (temps + dt) % DUREE;
   controls.update(); appliquer(temps); composer.render();
 })();
 </script>
