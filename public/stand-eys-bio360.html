@@ -629,7 +629,11 @@ function construire() {
 
   // chiffres
   const nCadres = 2 * (nCL + nCP), dev = 2 * (L + W), surf = dev * H_CADRE;
-  const poids = nCadres * 3.07 + (etat.carres ? 4 * 3.1 + 4 * 0.6 : 0) + nCadres * 2 * 0.17 + surf * 0.3 + posSpots.length * 1.5 + points.length * 0.3;
+  const nCar = etat.carres ? 4 : 0, nFaces = (etat.tissu ? 1 : 0) + (etat.tissuInt ? 1 : 0);
+  const m2Tissu = nFaces * ((dev - nCar * CADRE) * H_CADRE + nCar * CADRE * CADRE);   // tissu réellement posé : bandeau et carrés, une ou deux faces
+  // cadres 496 × 992 : 3,07 kg (tarif beMatrix) ; carré 992 × 992 : environ 4,1 kg (estimé) ; connecteur 0,17 kg ; tissu 0,3 kg/m² ; spot 1,5 kg, spot à bras 0,6 kg ; kit 0,3 kg
+  const poids = (nCadres - nCar) * 3.07 + nCar * 4.1 + nCadres * 2 * 0.17 + m2Tissu * 0.3 + posSpots.length * 1.5 + nCar * 0.6 + points.length * 0.3;
+  document.body.dataset.poids = poids.toFixed(1) + ' kg, tissu ' + m2Tissu.toFixed(1) + ' m²';
   const fr = (n, d = 2) => n.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
   document.getElementById('k-dim').textContent = fr(L) + ' × ' + fr(W) + ' m';
   document.getElementById('k-dev').textContent = fr(dev, 1) + ' m';
