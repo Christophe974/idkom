@@ -75,7 +75,7 @@
   <label class="coche"><input type="checkbox" id="c-spots" checked> Spots LED sur la ceinture</label>
   <label class="coche"><input type="checkbox" id="c-cotes" checked> Cotes</label>
   <label class="coche"><input type="checkbox" id="c-gens" checked> Personnages (1,75 m)</label>
-  <label class="coche"><input type="checkbox" id="c-reserve" checked> Réserve 2,5 × 1,5 m, deux écrans</label>
+  <label class="coche"><input type="checkbox" id="c-reserve" checked> Réserve 2,5 × 1,5 m, un écran</label>
   <label class="coche"><input type="checkbox" id="c-machines" checked> Machines et mobilier d'EYS (volumes indicatifs)</label>
   <label class="coche"><input type="checkbox" id="c-volumes"> Comptoir (volume indicatif)</label>
 </div>
@@ -83,7 +83,7 @@
 <div id="tel" aria-label="Téléphone du commercial">
   <h3>Le téléphone du commercial</h3>
   <p>Touchez un contenu : il part sur l'écran.</p>
-  <div class="cible"><button data-cible="2" class="actif">Les deux</button><button data-cible="0">Écran A</button><button data-cible="1">Écran B</button></div>
+  <div class="cible" style="display:none"><button data-cible="2" class="actif">Écran</button></div>
   <div class="grille" id="tel-grille"></div>
   <label class="importer">Importer une photo ou une vidéo<input type="file" id="tel-fichier" accept="image/*,video/*"></label>
   <div class="envoi" id="tel-envoi"></div>
@@ -446,7 +446,7 @@ function construire() {
   [[-1.6, P / 2 + 1.3, 0x2c2f33], [-1.0, P / 2 + 1.6, 0x4a4e53], [0.5, 1.0, 0x2c2f33], [1.1, 1.2, 0x6b7076], [5.6, 0.5, 0x3a3d41], [-5.0, 0.3, 0x4a4e53]]
     .forEach(([x, z, t]) => groupes.gens.add(personnage(x, z, t)));
 
-  // réserve 2,5 × 1,5 m (plan d'EYS), 3,5 m de haut (7 modules), contre un grand côté au milieu : 1,5 m de cadres beMatrix habillés en bas, 50 cm en haut, un écran LED de 2 × 1,5 m centré sur chacune des deux grandes faces
+  // réserve 2,5 × 1,5 m (plan d'EYS), 3,5 m de haut (7 modules), contre un grand côté au milieu : 1,5 m de cadres beMatrix habillés en bas, 50 cm en haut, un écran LED de 2 × 1,5 m centré sur la grande face tournée vers le stand
   groupes.reserve = new THREE.Group(); monde.add(groupes.reserve);
   const RL = 5 * 0.496, RP = 3 * 0.496, EL = 4 * 0.496, RB = 3 * 0.496, RE = 3 * 0.496, RT = 0.496, RH = RB + RE + RT;
   const socle = new THREE.Mesh(new THREE.BoxGeometry(RL, RB, RP), mTissu); socle.position.y = RB / 2; socle.castShadow = true;
@@ -457,11 +457,13 @@ function construire() {
   const mJoint = new THREE.LineBasicMaterial({ color: 0x9aa0a6, transparent: true, opacity: 0.35 });
   for (const s of [1, -1]) {
     const f = new THREE.Group(); f.position.set(0, RB + RE / 2, s * (RP / 2)); f.rotation.y = s === 1 ? 0 : Math.PI; groupes.reserve.add(f);
+    if (s === 1) {   // un seul écran, tourné vers l'intérieur : à l'arrière, le stand a un voisin
     const dalle = new THREE.Mesh(new THREE.BoxGeometry(EL, RE, 0.08), mNoir); dalle.position.z = -0.04; f.add(dalle);
     const img = new THREE.Mesh(new THREE.PlaneGeometry(EL, RE), new THREE.MeshBasicMaterial({ map: ecrans[s === 1 ? 0 : 1].tex })); img.position.z = 0.002; f.add(img);
-    const eAB = etiquette(s === 1 ? 'écran A' : 'écran B', 0.2); eAB.position.set(-EL / 2 + 0.3, RE / 2 + 0.16, 0.05); f.add(eAB);
+    const eAB = etiquette('écran LED', 0.2); eAB.position.set(-EL / 2 + 0.3, RE / 2 + 0.16, 0.05); f.add(eAB);
     for (let k = 1; k < 4; k++) f.add(ligne([[-EL / 2 + k * 0.496, -RE / 2, 0.003], [-EL / 2 + k * 0.496, RE / 2, 0.003]], mJoint));
     for (let k = 1; k < 3; k++) f.add(ligne([[-EL / 2, -RE / 2 + k * 0.496, 0.003], [EL / 2, -RE / 2 + k * 0.496, 0.003]], mJoint));
+    }
     const bas = new THREE.Mesh(new THREE.PlaneGeometry(RL, 0.022), mBlanc); bas.position.set(0, -RE / 2 - RB + 0.075, 0.003); f.add(bas);
   }
   for (const s of [1, -1]) {   // petits côtés de 1,5 m, habillés sur toute la hauteur
@@ -504,16 +506,44 @@ function construire() {
   const piedTv = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.8, 0.08), mNoir); piedTv.position.set(-3.27, 0.9, Z(2.35));
   groupes.machines.add(vitrine, tv, piedTv);
   const eV = etiquette('maquette + écran 55″', 0.22); eV.position.set(-3.27, 2.75, Z(2.5)); groupes.machinesCotes.add(eV);
-  // trois tables rondes et douze chaises
-  for (const [x, z] of [[-3.57, -1.81], [-2.97, 0.71], [4.18, -0.36]]) {
-    cyl(x, z, 0.55, 0.03, mNoir, 0.72); cyl(x, z, 0.04, 0.72, mAlu);
-    for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { gabarit(x + a * 0.62, z + b * 0.62, 0.42, 0.45, 0.42, Math.PI / 4, mBlancMob); }
+  // mobilier choisi par EYS chez Square, formes d'après les fiches produit (dimensions usuelles, non relevées)
+  const mVerre = new THREE.MeshStandardMaterial({ color: 0xcfe3e6, transparent: true, opacity: 0.45, roughness: 0.05, metalness: 0.2 });
+  const mBois = new THREE.MeshStandardMaterial({ color: 0xc79a5b, roughness: 0.7 });
+  const piece = (geo, mat, x, y, z, parent, r) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); if (r) m.rotation.set(...r); m.castShadow = true; parent.add(m); return m; };
+  const chaise = (x, z, angle) => {   // Xyloa : coque blanche, quatre pieds en bois
+    const g = new THREE.Group(); g.position.set(x, 0.02, Z(z)); g.rotation.y = angle; groupes.machines.add(g);
+    piece(new THREE.BoxGeometry(0.44, 0.05, 0.42), mBlancMob, 0, 0.45, 0, g);
+    piece(new THREE.BoxGeometry(0.44, 0.4, 0.05), mBlancMob, 0, 0.65, -0.2, g, [-0.15, 0, 0]);
+    for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) piece(new THREE.CylinderGeometry(0.015, 0.02, 0.44, 8), mBois, a * 0.18, 0.22, b * 0.17, g, [b * -0.12, 0, a * 0.12]);
+  };
+  for (const [x, z] of [[-3.57, -1.81], [-2.97, 0.71], [4.18, -0.36]]) {   // Yota : plateau rond en verre, colonne et pied chromés
+    cyl(x, z, 0.4, 0.012, mVerre, 0.73); cyl(x, z, 0.03, 0.72, mAlu); cyl(x, z, 0.22, 0.03, mAlu);
+    for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) chaise(x + a * 0.5, z + b * 0.5, Math.atan2(-a, -b));
   }
-  // bar de 2,10 m devant la réserve, deux tabourets, deux présentoirs
-  gabarit(0, -0.25, 2.1, 1.1, 0.5, 0, mBlancMob);
+  // bar Vulcana 210 devant la réserve : façades blanches, structure et lisse chromées
+  const bar = new THREE.Group(); bar.position.set(0, 0.02, Z(-0.25)); groupes.machines.add(bar);
+  piece(new THREE.BoxGeometry(2.04, 1.0, 0.03), mBlancMob, 0, 0.52, 0.22, bar);
+  for (const sx of [1, -1]) piece(new THREE.BoxGeometry(0.03, 1.0, 0.5), mBlancMob, sx * 1.02, 0.52, 0, bar);
+  piece(new THREE.BoxGeometry(2.14, 0.03, 0.55), mBlancMob, 0, 1.08, 0, bar);
+  piece(new THREE.BoxGeometry(2.1, 0.03, 0.3), mBlancMob, 0, 0.75, -0.1, bar);
+  piece(new THREE.BoxGeometry(2.1, 0.025, 0.025), mAlu, 0, 0.95, 0.25, bar);
+  for (const bx of [-1.04, 0, 1.04]) piece(new THREE.BoxGeometry(0.03, 1.08, 0.03), mAlu, bx, 0.54, 0.24, bar);
   const eB = etiquette('bar 2,10 m', 0.22); eB.position.set(0, 1.4, Z(-0.25)); groupes.machinesCotes.add(eB);
-  for (const x of [-0.5, 0.5]) { cyl(x, -0.9, 0.17, 0.04, mBlancMob, 0.72); cyl(x, -0.9, 0.025, 0.72, mAlu); }
-  gabarit(-7.33, 0, 0.2, 1.4, 0.3, 0, mBlancMob); gabarit(1.67, 2.8, 0.3, 1.4, 0.2, 0, mBlancMob);
+  for (const x of [-0.5, 0.5]) {   // tabouret Hôtesse : assise et dossier blancs, colonne chromée, piétement à roulettes
+    const g = new THREE.Group(); g.position.set(x, 0.02, Z(-0.9)); g.rotation.y = Math.PI; groupes.machines.add(g);
+    piece(new THREE.CylinderGeometry(0.2, 0.2, 0.06, 24), mBlancMob, 0, 0.72, 0, g);
+    piece(new THREE.BoxGeometry(0.34, 0.2, 0.04), mBlancMob, 0, 1.0, 0.2, g);
+    piece(new THREE.BoxGeometry(0.03, 0.3, 0.02), mNoir, 0, 0.85, 0.21, g);
+    piece(new THREE.CylinderGeometry(0.02, 0.02, 0.66, 10), mAlu, 0, 0.36, 0, g);
+    piece(new THREE.TorusGeometry(0.17, 0.01, 8, 24), mAlu, 0, 0.3, 0, g, [Math.PI / 2, 0, 0]);
+    for (let k = 0; k < 5; k++) piece(new THREE.BoxGeometry(0.28, 0.025, 0.03), mAlu, Math.cos(k * 1.2566) * 0.14, 0.05, Math.sin(k * 1.2566) * 0.14, g, [0, -k * 1.2566, 0]);
+  }
+  for (const [x, z, r] of [[-7.33, 0, Math.PI / 2], [1.67, 2.8, Math.PI]]) {   // présentoir Deniza : cadre tubulaire blanc, quatre cases A4
+    const g = new THREE.Group(); g.position.set(x, 0.02, Z(z)); g.rotation.y = r; groupes.machines.add(g);
+    for (const sx of [1, -1]) piece(new THREE.CylinderGeometry(0.012, 0.012, 1.5, 8), mBlancMob, sx * 0.13, 0.75, 0, g);
+    piece(new THREE.CylinderGeometry(0.012, 0.012, 0.26, 8), mBlancMob, 0, 1.5, 0, g, [0, 0, Math.PI / 2]);
+    for (let k = 0; k < 4; k++) piece(new THREE.BoxGeometry(0.24, 0.3, 0.015), mBlancMob, 0, 0.32 + k * 0.33, 0.04, g, [-0.35, 0, 0]);
+  }
 
   // comptoir, volume indicatif
   groupes.volumes = new THREE.Group(); monde.add(groupes.volumes);
