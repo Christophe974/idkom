@@ -501,13 +501,22 @@ function construire() {
   const hautR = new THREE.Mesh(new THREE.BoxGeometry(RL, RT, RP), mTissu); hautR.position.y = RB + RE + RT / 2; hautR.castShadow = true;
   groupes.reserve.add(socle, corpsR, hautR);
   groupes.reserve.position.set(0, 0, -P / 2 + RP / 2);
+  // logo EYS au-dessus de l'écran, lettres claires sur le bandeau sombre (comme sur leur stand)
+  if (imgLogo.complete && imgLogo.naturalWidth) {
+    const cl = document.createElement('canvas'); cl.width = 1214; cl.height = 392; const gl = cl.getContext('2d'); gl.drawImage(imgLogo, 0, 0, cl.width, cl.height);
+    const d = gl.getImageData(0, 0, cl.width, cl.height), px = d.data;
+    for (let k = 0; k < px.length; k += 4) if (px[k + 3] > 0 && !(px[k] > 150 && px[k + 1] < 110)) { if (px[k] + px[k + 1] + px[k + 2] > 600) px[k + 3] = 0; else { px[k] = px[k + 1] = px[k + 2] = 255; } }   // lettres en blanc, rouge gardé, fond clair effacé
+    gl.putImageData(d, 0, 0);
+    const tl = new THREE.CanvasTexture(cl); tl.colorSpace = THREE.SRGBColorSpace; tl.anisotropy = 8;
+    const hl = 0.34, lg = new THREE.Mesh(new THREE.PlaneGeometry(hl * RATIO_LOGO, hl), new THREE.MeshBasicMaterial({ map: tl, transparent: true }));
+    lg.position.set(0, RB + RE + RT / 2, RP / 2 + 0.02); groupes.reserve.add(lg);
+  }
   const mJoint = new THREE.LineBasicMaterial({ color: 0x9aa0a6, transparent: true, opacity: 0.35 });
   for (const s of [1, -1]) {
     const f = new THREE.Group(); f.position.set(0, RB + RE / 2, s * (RP / 2)); f.rotation.y = s === 1 ? 0 : Math.PI; groupes.reserve.add(f);
     if (s === 1) {   // un seul écran, tourné vers l'intérieur : à l'arrière, le stand a un voisin
     const dalle = new THREE.Mesh(new THREE.BoxGeometry(EL, RE, 0.08), mNoir); dalle.position.z = -0.04; f.add(dalle);
     const img = new THREE.Mesh(new THREE.PlaneGeometry(EL, RE), new THREE.MeshBasicMaterial({ map: ecrans[s === 1 ? 0 : 1].tex })); img.position.z = 0.002; f.add(img);
-    const eAB = etiquette('écran LED', 0.2); eAB.position.set(-EL / 2 + 0.3, RE / 2 + 0.16, 0.05); f.add(eAB);
     for (let k = 1; k < 4; k++) f.add(ligne([[-EL / 2 + k * 0.496, -RE / 2, 0.003], [-EL / 2 + k * 0.496, RE / 2, 0.003]], mJoint));
     for (let k = 1; k < 3; k++) f.add(ligne([[-EL / 2, -RE / 2 + k * 0.496, 0.003], [EL / 2, -RE / 2 + k * 0.496, 0.003]], mJoint));
     }
