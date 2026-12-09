@@ -66,7 +66,7 @@
   <p class="sous">Ceinture de cadres beMatrix suspendue, 50 cm de haut</p>
 
   <h2>Sol du stand</h2>
-  <div><b>6 × 15 m</b> · 90 m², îlot</div>
+  <div><b>6 × 15 m</b> · 90 m²</div>
 
   <h2>Afficher</h2>
   <label class="coche"><input type="checkbox" id="c-tissu" checked> Tissu imprimé, face extérieure</label>
@@ -77,7 +77,7 @@
   <label class="coche"><input type="checkbox" id="c-gens" checked> Personnages (1,75 m)</label>
   <label class="coche"><input type="checkbox" id="c-reserve" checked> Réserve 2,5 × 1,5 m, un écran</label>
   <label class="coche"><input type="checkbox" id="c-machines" checked> Machines et mobilier d'EYS (volumes indicatifs)</label>
-  <label class="coche"><input type="checkbox" id="c-volumes"> Comptoir (volume indicatif)</label>
+  <label class="coche" id="l-carres" style="display:none"><input type="checkbox" id="c-carres"> Cadres carrés 992 × 992 au logo (idée)</label>
 </div>
 
 <div id="tel" aria-label="Téléphone du commercial">
@@ -102,13 +102,14 @@
   <table>
     <tr><td>Ceinture</td><td id="k-dim"></td></tr>
     <tr><td>Développé</td><td id="k-dev"></td></tr>
-    <tr><td>Cadres b62 496 × 2976</td><td id="k-cadres"></td></tr>
+    <tr><td>Cadres b62 496 × 992</td><td id="k-cadres"></td></tr>
+    <tr><td>Connecteurs POM (2 par jonction)</td><td id="k-pom"></td></tr>
     <tr><td>Points d'accroche (1 tous les 3 m)</td><td id="k-points"></td></tr>
     <tr><td>Tissu, une face</td><td id="k-tissu"></td></tr>
     <tr><td>Poids estimé, tout compris</td><td id="k-poids"></td></tr>
     <tr><td>Charge moyenne par point</td><td id="k-charge"></td></tr>
   </table>
-  <p class="note">Maquette de principe, pas un plan d'exécution. Poids : cadres au tarif beMatrix (7,17 kg pièce), le reste estimé. Limite donnée par beMatrix : 85 kg par câble.</p>
+  <p class="note">Maquette de principe, pas un plan d'exécution. Poids : cadres au tarif beMatrix (3,07 kg pièce), le reste estimé. Limite donnée par beMatrix : 85 kg par câble.</p>
 </div>
 
 </div>
@@ -124,12 +125,13 @@ const LONGUEUR = 15;            // m, grand côté du stand
 const MODULE = 2.976;           // m, cadre b62 496 × 2976
 const H_CADRE = 0.496;
 const EP = 0.062;               // profil b62
-const HAUT = 5.0;               // haut de la ceinture
-const BAS = HAUT - H_CADRE;
+let HAUT = 5.0;                 // haut de la ceinture
+let BAS = HAUT - H_CADRE;
+const CADRE = 0.992;            // m, cadre b62 496 × 992 (pas de cadres de 3 m en stock)
 const PLAFOND = 10.5;
 const GRIS = 0x53575A, ROUGE = 0xEA0029;
 
-const etat = { prof: 6, tissu: true, tissuInt: true, spots: true, cotes: true, gens: true, reserve: true, machines: true, volumes: false, visuel: true };
+const etat = { prof: 6, tissu: true, tissuInt: true, spots: true, cotes: true, gens: true, reserve: true, machines: true, carres: false, volumes: false, visuel: true };
 
 // ---------- rendu ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -279,11 +281,11 @@ function ligne(points, mat) {
 }
 
 // un cadre b62 496 × long, centré, dans le plan XY
-function cadre(long) {
+function cadre(long, haut = H_CADRE) {
   const g = new THREE.Group();
   const barre = new THREE.BoxGeometry(long, EP, EP);
-  const montant = new THREE.BoxGeometry(EP, H_CADRE - 2 * EP, EP);
-  for (const y of [H_CADRE / 2 - EP / 2, -H_CADRE / 2 + EP / 2]) { const b = new THREE.Mesh(barre, mAlu); b.position.y = y; g.add(b); }
+  const montant = new THREE.BoxGeometry(EP, haut - 2 * EP, EP);
+  for (const y of [haut / 2 - EP / 2, -haut / 2 + EP / 2]) { const b = new THREE.Mesh(barre, mAlu); b.position.y = y; g.add(b); }
   for (const x of [-long / 2 + EP / 2, long / 2 - EP / 2]) { const m = new THREE.Mesh(montant, mAlu); m.position.x = x; g.add(m); }
   g.traverse(o => { if (o.isMesh) o.castShadow = true; });
   return g;
@@ -358,6 +360,7 @@ function construire() {
   if (monde) { scene.remove(monde); monde.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
   monde = new THREE.Group(); scene.add(monde);
   const P = etat.prof;
+  HAUT = 5.0 - (etat.carres ? 0.248 : 0); BAS = HAUT - H_CADRE;   // carrés centrés sur la ceinture : on la descend de 248 mm pour rester à 5 m
   const nL = Math.round(LONGUEUR / MODULE - 0.05);      // 5 cadres sur 15 m
   const nP = Math.floor(P / MODULE + 0.02);             // 3 sur 9 m, 2 sur 6 m
   const L = nL * MODULE, W = nP * MODULE;
@@ -372,11 +375,18 @@ function construire() {
   // cadres
   const gCadres = new THREE.Group(); monde.add(gCadres);
   const yC = BAS + H_CADRE / 2;
-  for (let i = 0; i < nL; i++) for (const s of [1, -1]) {
-    const c = cadre(MODULE); c.position.set(-L / 2 + MODULE * (i + 0.5), yC, s * (W / 2 - EP / 2)); gCadres.add(c);
+  const nCL = nL * 3, nCP = nP * 3, milieu = (nCL - 1) / 2;   // cadres de 992 : 15 par grand côté, 6 par petit côté
+  for (let i = 0; i < nCL; i++) for (const s of [1, -1]) {
+    const carre = etat.carres && i === milieu;
+    const c = cadre(CADRE, carre ? CADRE : H_CADRE); c.position.set(-L / 2 + CADRE * (i + 0.5), yC, s * (W / 2 - EP / 2)); gCadres.add(c);
+    if (carre) for (const f of [1, -1]) {   // panneau blanc au logo sur les deux faces du cadre carré
+      const pan = new THREE.Mesh(new THREE.PlaneGeometry(CADRE, CADRE), mBlanc); pan.position.set(c.position.x, yC, c.position.z + f * (EP / 2 + 0.012)); pan.rotation.y = f === 1 ? 0 : Math.PI;
+      const lg = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.8 / RATIO_LOGO), mLogo); lg.position.set(c.position.x, yC, c.position.z + f * (EP / 2 + 0.016)); lg.rotation.y = pan.rotation.y;
+      gCadres.add(pan, lg);
+    }
   }
-  for (let j = 0; j < nP; j++) for (const s of [1, -1]) {
-    const c = cadre(MODULE); c.rotation.y = Math.PI / 2; c.position.set(s * (L / 2 - EP / 2), yC, -W / 2 + MODULE * (j + 0.5)); gCadres.add(c);
+  for (let j = 0; j < nCP; j++) for (const s of [1, -1]) {
+    const c = cadre(CADRE); c.rotation.y = Math.PI / 2; c.position.set(s * (L / 2 - EP / 2), yC, -W / 2 + CADRE * (j + 0.5)); gCadres.add(c);
   }
 
   // tissus
@@ -412,7 +422,7 @@ function construire() {
     pose(habillage(W - 2 * EP, [], null), 'gauche', false));
   monde.add(groupes.tissu, groupes.tissuInt);
 
-  // points d'accroche : un par jonction de cadres, soit tous les 2,976 m
+  // points d'accroche : un toutes les trois jonctions de cadres, soit tous les 2,976 m (maximum beMatrix : 3 m)
   const points = [];
   for (let i = 0; i <= nL; i++) for (const s of [1, -1]) points.push([-L / 2 + i * MODULE + (i === 0 ? EP / 2 : i === nL ? -EP / 2 : 0), s * (W / 2 - EP / 2)]);
   for (let j = 1; j < nP; j++) for (const s of [1, -1]) points.push([s * (L / 2 - EP / 2), -W / 2 + j * MODULE]);
@@ -566,18 +576,19 @@ function construire() {
     ligne([[xc - 0.2, BAS, zc], [L / 2, BAS, W / 2]], mCote));
   const e1 = etiquette('15 m'); e1.position.set(0, 0.45, zc);
   const e2 = etiquette(P + ' m'); e2.position.set(xc, 0.45, 0);
-  const e3 = etiquette('haut à 5 m'); e3.position.set(xc, HAUT + 0.35, zc);
-  const e4 = etiquette('4,50 m de passage'); e4.position.set(xc, 2.2, zc);
+  const e3 = etiquette('haut à 5 m'); e3.position.set(xc, 5.35, zc);
+  const e4 = etiquette(etat.carres ? '4,25 m de passage, 4 m sous les carrés' : '4,50 m de passage'); e4.position.set(xc, 2.2, zc);
   const e5 = etiquette('cadres 50 cm', 0.3); e5.position.set(xc, BAS - 0.3, zc);
   groupes.cotes.add(e1, e2, e3, e4, e5);
 
   // chiffres
-  const nCadres = 2 * (nL + nP), dev = 2 * (L + W), surf = dev * H_CADRE;
-  const poids = nCadres * 7.17 + nCadres * 2 * 0.17 + surf * 0.3 + posSpots.length * 1.5 + points.length * 0.3;
+  const nCadres = 2 * (nCL + nCP), dev = 2 * (L + W), surf = dev * H_CADRE;
+  const poids = nCadres * 3.07 + (etat.carres ? 2 * 3.1 : 0) + nCadres * 2 * 0.17 + surf * 0.3 + posSpots.length * 1.5 + points.length * 0.3;
   const fr = (n, d = 2) => n.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
   document.getElementById('k-dim').textContent = fr(L) + ' × ' + fr(W) + ' m';
   document.getElementById('k-dev').textContent = fr(dev, 1) + ' m';
-  document.getElementById('k-cadres').textContent = nCadres;
+  document.getElementById('k-cadres').textContent = etat.carres ? (nCadres - 2) + ' + 2 carrés' : nCadres;
+  document.getElementById('k-pom').textContent = nCadres * 2;
   document.getElementById('k-points').textContent = points.length;
   document.getElementById('k-tissu').textContent = fr(surf, 1) + ' m²';
   document.getElementById('k-poids').textContent = '≈ ' + Math.round(poids / 5) * 5 + ' kg';
@@ -620,7 +631,7 @@ document.querySelectorAll('[data-prof]').forEach(b => b.addEventListener('click'
   vue(document.querySelector('[data-vue].actif')?.dataset.vue || 'troisquarts');
 }));
 document.querySelectorAll('[data-vue]').forEach(b => b.addEventListener('click', () => vue(b.dataset.vue)));
-[['c-tissu', 'tissu'], ['c-tissu-int', 'tissuInt'], ['c-spots', 'spots'], ['c-cotes', 'cotes'], ['c-gens', 'gens'], ['c-reserve', 'reserve'], ['c-machines', 'machines'], ['c-volumes', 'volumes']]
+[['c-tissu', 'tissu'], ['c-tissu-int', 'tissuInt'], ['c-spots', 'spots'], ['c-cotes', 'cotes'], ['c-gens', 'gens'], ['c-reserve', 'reserve'], ['c-machines', 'machines']]
   .forEach(([id, cle]) => { const c = document.getElementById(id); c.checked = etat[cle]; c.addEventListener('change', e => { etat[cle] = e.target.checked; appliquer(); }); });
 
 window.addEventListener('resize', () => {
@@ -647,6 +658,8 @@ document.getElementById('c-visuel').addEventListener('change', e => { etat.visue
 
 construire();
 vue('troisquarts');
+document.getElementById('c-carres').addEventListener('change', e => { etat.carres = e.target.checked; construire(); });
+if (location.hash.includes('carres')) document.getElementById('l-carres').style.display = '';   // idée interne : la case n'apparaît qu'avec #carres dans l'adresse
 window.__maquette = { etat, vue, construire, appliquer, envoyer, ecrans, visuelFace };
 let nImage = 0;
 renderer.setAnimationLoop(() => { const t = performance.now() / 1000; ecrans.forEach(e => peindre(e, t)); if (nImage++ % 45 === 0) peindreVignettes(t); controls.update(); renderer.render(scene, camera); });
