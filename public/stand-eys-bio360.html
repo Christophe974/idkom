@@ -77,7 +77,7 @@
   <label class="coche"><input type="checkbox" id="c-gens" checked> Personnages (1,75 m)</label>
   <label class="coche"><input type="checkbox" id="c-reserve" checked> Réserve 2,5 × 1,5 m, un écran</label>
   <label class="coche"><input type="checkbox" id="c-machines" checked> Machines et mobilier d'EYS (volumes indicatifs)</label>
-  <label class="coche" id="l-carres" style="display:none"><input type="checkbox" id="c-carres"> 4 cadres carrés 992 × 992 au logo, éclairés (idée)</label>
+  <label class="coche" id="l-carres"><input type="checkbox" id="c-carres" checked> 4 cadres carrés 992 × 992 au logo, éclairés</label>
 </div>
 
 <div id="tel" aria-label="Téléphone du commercial">
@@ -131,7 +131,7 @@ const CADRE = 0.992;            // m, cadre b62 496 × 992 (pas de cadres de 3 m
 const PLAFOND = 10.5;
 const GRIS = 0x53575A, ROUGE = 0xEA0029;
 
-const etat = { prof: 6, tissu: true, tissuInt: true, spots: true, cotes: true, gens: true, reserve: true, machines: true, carres: false, volumes: false, visuel: true };
+const etat = { prof: 6, tissu: true, tissuInt: true, spots: true, cotes: true, gens: true, reserve: true, machines: true, carres: true, volumes: false, visuel: true };
 
 // ---------- rendu ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -179,7 +179,7 @@ texLogo.anisotropy = 8;
 const RATIO_LOGO = 1214 / 392;
 
 // ---------- contenus des écrans LED (4 × 3 dalles, 4:3), envoyés depuis le téléphone ----------
-const EW = 1280, EH = 960;
+const EW = 1600, EH = 960;
 const imgLogo = new Image(); imgLogo.src = LOGO;
 function logoSur(g, x, y, h, clair) {   // logo sur cartouche blanc
   const w = h * RATIO_LOGO;
@@ -493,9 +493,9 @@ function construire() {
   [[-1.6, P / 2 + 1.3, 0x2c2f33], [-1.0, P / 2 + 1.6, 0x4a4e53], [0.5, 1.0, 0x2c2f33], [1.1, 1.2, 0x6b7076], [5.6, 0.5, 0x3a3d41], [-5.0, 0.3, 0x4a4e53]]
     .forEach(([x, z, t]) => groupes.gens.add(personnage(x, z, t)));
 
-  // réserve 2,5 × 1,5 m (plan d'EYS), 3,5 m de haut (7 modules), contre un grand côté au milieu : 1,5 m de cadres beMatrix habillés en bas, 50 cm en haut, un écran LED de 2 × 1,5 m centré sur la grande face tournée vers le stand
+  // réserve 2,5 × 1,5 m (plan d'EYS), 3,5 m de haut (7 modules), contre un grand côté au milieu : 1,5 m de cadres beMatrix habillés en bas, 50 cm en haut, un écran LED de 2,5 × 1,5 m sur toute la largeur sur la grande face tournée vers le stand
   groupes.reserve = new THREE.Group(); monde.add(groupes.reserve);
-  const RL = 5 * 0.496, RP = 3 * 0.496, EL = 4 * 0.496, RB = 3 * 0.496, RE = 3 * 0.496, RT = 0.496, RH = RB + RE + RT;
+  const RL = 5 * 0.496, RP = 3 * 0.496, EL = 5 * 0.496, RB = 3 * 0.496, RE = 3 * 0.496, RT = 0.496, RH = RB + RE + RT;
   const socle = new THREE.Mesh(new THREE.BoxGeometry(RL, RB, RP), mTissu); socle.position.y = RB / 2; socle.castShadow = true;
   const corpsR = new THREE.Mesh(new THREE.BoxGeometry(RL, RE, RP), mTissu); corpsR.position.y = RB + RE / 2; corpsR.castShadow = true;
   const hautR = new THREE.Mesh(new THREE.BoxGeometry(RL, RT, RP), mTissu); hautR.position.y = RB + RE + RT / 2; hautR.castShadow = true;
@@ -517,7 +517,7 @@ function construire() {
     if (s === 1) {   // un seul écran, tourné vers l'intérieur : à l'arrière, le stand a un voisin
     const dalle = new THREE.Mesh(new THREE.BoxGeometry(EL, RE, 0.08), mNoir); dalle.position.z = -0.04; f.add(dalle);
     const img = new THREE.Mesh(new THREE.PlaneGeometry(EL, RE), new THREE.MeshBasicMaterial({ map: ecrans[s === 1 ? 0 : 1].tex })); img.position.z = 0.002; f.add(img);
-    for (let k = 1; k < 4; k++) f.add(ligne([[-EL / 2 + k * 0.496, -RE / 2, 0.003], [-EL / 2 + k * 0.496, RE / 2, 0.003]], mJoint));
+    for (let k = 1; k < 5; k++) f.add(ligne([[-EL / 2 + k * 0.496, -RE / 2, 0.003], [-EL / 2 + k * 0.496, RE / 2, 0.003]], mJoint));
     for (let k = 1; k < 3; k++) f.add(ligne([[-EL / 2, -RE / 2 + k * 0.496, 0.003], [EL / 2, -RE / 2 + k * 0.496, 0.003]], mJoint));
     }
     const bas = new THREE.Mesh(new THREE.PlaneGeometry(RL, 0.022), mBlanc); bas.position.set(0, -RE / 2 - RB + 0.075, 0.003); f.add(bas);
@@ -533,7 +533,7 @@ function construire() {
   const eP = etiquette('porte', 0.22); eP.position.set(xP + 0.05, 1.9, 0);
   groupes.reserve.add(ligne(cp, mTrait), poignee, clavier);
   const eR = etiquette('réserve 2,5 × 1,5 m, haut 3,50 m', 0.26); eR.position.set(0, RH + 0.3, 0);
-  const eE = etiquette('écran 2 × 1,5 m', 0.24); eE.position.set(0, RB + RE / 2 - 0.55, RP / 2 + 0.05);
+  const eE = etiquette('écran 2,5 × 1,5 m', 0.24); eE.position.set(0, RB + RE / 2 - 0.55, RP / 2 + 0.05);
   const eS = etiquette('cadres 1,5 m', 0.24); eS.position.set(0, RB / 2, RP / 2 + 0.05);
   groupes.reserveCotes = new THREE.Group(); groupes.reserveCotes.add(eR, eE, eS, eP); groupes.reserve.add(groupes.reserveCotes);
 
@@ -689,10 +689,10 @@ window.addEventListener('resize', () => {
 
 // téléphone du commercial : vignettes, cible, import d'un fichier
 const grille = document.getElementById('tel-grille'), vignettes = [];
-CONTENUS.forEach((c, i) => { const b = document.createElement('button'), cv = document.createElement('canvas'); cv.width = 160; cv.height = 120;
+CONTENUS.forEach((c, i) => { const b = document.createElement('button'), cv = document.createElement('canvas'); cv.width = 160; cv.height = 96;
   const s = document.createElement('span'); s.textContent = c.nom; b.append(cv, s); b.classList.toggle('on', i === 0); b.addEventListener('click', () => envoyer(i)); grille.append(b); vignettes.push(cv); });
 const tampon = document.createElement('canvas'); tampon.width = EW; tampon.height = EH;
-function peindreVignettes(t) { CONTENUS.forEach((c, i) => { const g = tampon.getContext('2d'); g.globalAlpha = 1; c.dessin(g, t); vignettes[i].getContext('2d').drawImage(tampon, 0, 0, 160, 120); }); }
+function peindreVignettes(t) { CONTENUS.forEach((c, i) => { const g = tampon.getContext('2d'); g.globalAlpha = 1; c.dessin(g, t); vignettes[i].getContext('2d').drawImage(tampon, 0, 0, 160, 96); }); }
 document.querySelectorAll('[data-cible]').forEach(b => b.addEventListener('click', () => document.querySelectorAll('[data-cible]').forEach(x => x.classList.toggle('actif', x === b))));
 document.getElementById('tel-fichier').addEventListener('change', (ev) => {
   const f = ev.target.files[0]; if (!f) return; const url = URL.createObjectURL(f);
@@ -707,8 +707,6 @@ document.getElementById('c-visuel').addEventListener('change', e => { etat.visue
 construire();
 vue('troisquarts');
 document.getElementById('c-carres').addEventListener('change', e => { etat.carres = e.target.checked; construire(); });
-const voirCarres = () => { if (!location.hash.includes('carres')) return; document.getElementById('l-carres').style.display = ''; document.getElementById('c-carres').checked = true; etat.carres = true; construire(); };
-voirCarres(); window.addEventListener('hashchange', voirCarres);   // idée interne : la case n'apparaît qu'avec #carres dans l'adresse
 window.__maquette = { etat, vue, construire, appliquer, envoyer, ecrans, visuelFace };
 let nImage = 0;
 renderer.setAnimationLoop(() => { const t = performance.now() / 1000; ecrans.forEach(e => peindre(e, t)); if (nImage++ % 45 === 0) peindreVignettes(t); controls.update(); renderer.render(scene, camera); });
