@@ -443,15 +443,16 @@ function construire() {
 
   // personnages
   groupes.gens = new THREE.Group(); monde.add(groupes.gens);
-  [[-2.6, P / 2 + 1.3, 0x2c2f33], [-2.0, P / 2 + 1.6, 0x4a4e53], [2.9, 1.9, 0x2c2f33], [3.5, 2.1, 0x6b7076], [5.0, 0.4, 0x3a3d41], [-2.3, -0.4, 0x4a4e53]]
+  [[-1.6, P / 2 + 1.3, 0x2c2f33], [-1.0, P / 2 + 1.6, 0x4a4e53], [0.5, 1.0, 0x2c2f33], [1.1, 1.2, 0x6b7076], [5.6, 0.5, 0x3a3d41], [-5.0, 0.3, 0x4a4e53]]
     .forEach(([x, z, t]) => groupes.gens.add(personnage(x, z, t)));
 
-  // réserve 2,5 × 1,5 m (plan d'EYS), 2,5 m de haut, contre un grand côté au milieu : 1 m de cadres beMatrix habillés en bas, un écran LED de 2 × 1,5 m centré sur chacune des deux grandes faces
+  // réserve 2,5 × 1,5 m (plan d'EYS), 3,5 m de haut (7 modules), contre un grand côté au milieu : 1,5 m de cadres beMatrix habillés en bas, 50 cm en haut, un écran LED de 2 × 1,5 m centré sur chacune des deux grandes faces
   groupes.reserve = new THREE.Group(); monde.add(groupes.reserve);
-  const RL = 5 * 0.496, RP = 3 * 0.496, EL = 4 * 0.496, RB = 2 * 0.496, RE = 3 * 0.496, RH = RB + RE;
+  const RL = 5 * 0.496, RP = 3 * 0.496, EL = 4 * 0.496, RB = 3 * 0.496, RE = 3 * 0.496, RT = 0.496, RH = RB + RE + RT;
   const socle = new THREE.Mesh(new THREE.BoxGeometry(RL, RB, RP), mTissu); socle.position.y = RB / 2; socle.castShadow = true;
   const corpsR = new THREE.Mesh(new THREE.BoxGeometry(RL, RE, RP), mTissu); corpsR.position.y = RB + RE / 2; corpsR.castShadow = true;
-  groupes.reserve.add(socle, corpsR);
+  const hautR = new THREE.Mesh(new THREE.BoxGeometry(RL, RT, RP), mTissu); hautR.position.y = RB + RE + RT / 2; hautR.castShadow = true;
+  groupes.reserve.add(socle, corpsR, hautR);
   groupes.reserve.position.set(0, 0, -P / 2 + RP / 2);
   const mJoint = new THREE.LineBasicMaterial({ color: 0x9aa0a6, transparent: true, opacity: 0.35 });
   for (const s of [1, -1]) {
@@ -468,38 +469,51 @@ function construire() {
   }
   // porte beMatrix sur le petit côté gris : cadre de porte 992 × 2480, poignée et clavier à code
   const xP = RL / 2 + 0.012, mTrait = new THREE.LineBasicMaterial({ color: 0xd9dcdf });
-  const cp = [[xP, 0.02, -0.496], [xP, RH - 0.06, -0.496], [xP, RH - 0.06, 0.496], [xP, 0.02, 0.496], [xP, 0.02, -0.496]];
+  const cp = [[xP, 0.02, -0.496], [xP, 2.48, -0.496], [xP, 2.48, 0.496], [xP, 0.02, 0.496], [xP, 0.02, -0.496]];
   const poignee = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.14), mAlu); poignee.position.set(xP + 0.03, 1.05, 0.36);
   const clavier = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.12, 0.07), mNoir); clavier.position.set(xP + 0.01, 1.25, 0.36);
   const eP = etiquette('porte', 0.22); eP.position.set(xP + 0.05, 1.9, 0);
   groupes.reserve.add(ligne(cp, mTrait), poignee, clavier);
-  const eR = etiquette('réserve 2,5 × 1,5 m, haut 2,50 m', 0.26); eR.position.set(0, RH + 0.3, 0);
+  const eR = etiquette('réserve 2,5 × 1,5 m, haut 3,50 m', 0.26); eR.position.set(0, RH + 0.3, 0);
   const eE = etiquette('écran 2 × 1,5 m', 0.24); eE.position.set(0, RB + RE / 2 - 0.55, RP / 2 + 0.05);
-  const eS = etiquette('cadres 1 m', 0.24); eS.position.set(0, RB / 2, RP / 2 + 0.05);
+  const eS = etiquette('cadres 1,5 m', 0.24); eS.position.set(0, RB / 2, RP / 2 + 0.05);
   groupes.reserveCotes = new THREE.Group(); groupes.reserveCotes.add(eR, eE, eS, eP); groupes.reserve.add(groupes.reserveCotes);
 
-  // machines et mobilier d'EYS, d'après leur plan du 8 déc. 2026 : volumes indicatifs, pas les vraies machines
+  // machines et mobilier d'EYS, positions relevées sur leur plan « BIO360 Montaj 2 » : volumes indicatifs, pas les vraies machines
   groupes.machines = new THREE.Group(); monde.add(groupes.machines);
   groupes.machinesCotes = new THREE.Group(); groupes.machines.add(groupes.machinesCotes);
-  const zf = d => P / 2 - d, zb = d => -P / 2 + d;
-  const gabarit = (x, z, l, h, p, r = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(l, h, p), mGabarit); m.position.set(x, h / 2 + 0.02, z); m.rotation.y = r; m.castShadow = true; groupes.machines.add(m); return m; };
-  gabarit(3.6, zb(1.0), 1.1, 2.6, 1.1);
-  const eM = etiquette('machine la plus haute : 2,60 m', 0.24); eM.position.set(3.6, 2.95, zb(1.0)); groupes.machinesCotes.add(eM);
-  [[6.3, zb(1.1), 0], [4.6, zf(1.1), 0.5], [6.2, zf(1.1), 0.5], [-6.3, zb(1.1), 0], [-6.1, zf(1.1), 0]].forEach(([x, z, r]) => gabarit(x, z, 1.3, 1.5, 0.9, r));
-  const eA = etiquette('autres machines : environ 1,50 m', 0.22); eA.position.set(5.4, 1.85, zf(1.1)); groupes.machinesCotes.add(eA);
-  // socle de la maquette du composteur et écran 55 pouces derrière
-  const socleM = gabarit(-3.2, zf(0.45), 1.5, 1.0, 0.6); socleM.material = mTissu;
-  const vitrine = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.5, 0.5), new THREE.MeshStandardMaterial({ color: 0xdfe8ee, transparent: true, opacity: 0.3, roughness: 0.1 })); vitrine.position.set(-3.2, 1.27, zf(0.45));
-  const tv = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.69, 0.05), mNoir); tv.position.set(-3.2, 1.75, zf(0.95));
-  const piedTv = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.4, 0.08), mNoir); piedTv.position.set(-3.2, 0.7, zf(0.95));
+  const dz = (P - 6) / 2;   // le plan d'EYS est en 6 m de profondeur
+  const Z = z => z < 0 ? z - dz : z + dz;
+  const gabarit = (x, z, l, h, p, r = 0, mat = mGabarit) => { const m = new THREE.Mesh(new THREE.BoxGeometry(l, h, p), mat); m.position.set(x, h / 2 + 0.02, Z(z)); m.rotation.y = r; m.castShadow = true; groupes.machines.add(m); return m; };
+  const cyl = (x, z, r, h, mat, y = 0) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 32), mat); m.position.set(x, y + h / 2 + 0.02, Z(z)); m.castShadow = true; groupes.machines.add(m); return m; };
+  const mBlancMob = new THREE.MeshStandardMaterial({ color: 0xf2f2f0, roughness: 0.7 });
+  // ligne de broyeurs contre le grand côté arrière, avec la machine la plus haute (2,60 m)
+  gabarit(3.22, -2.36, 2.7, 1.5, 0.9); gabarit(3.5, -2.36, 0.5, 2.6, 0.5);
+  const eM = etiquette('machine la plus haute : 2,60 m', 0.24); eM.position.set(3.5, 2.95, Z(-2.36)); groupes.machinesCotes.add(eM);
+  // deux podiums ronds rouges aux angles arrière
+  for (const [x, z] of [[-6.68, -2.19], [6.69, -1.76]]) { cyl(x, z, 0.78, 0.12, mRouge); gabarit(x, z, 0.9, 1.5, 0.9, 0.6); }
+  // deux machines jumelles à l'angle avant gauche, trois séparateurs en biais à l'avant droit, deux pompes à l'avant
+  gabarit(-6.67, 2.19, 1.5, 1.5, 1.45);
+  for (const [x, z] of [[2.62, 1.92], [4.33, 1.92], [6.36, 1.79]]) gabarit(x, z, 2.4, 1.5, 0.8, -0.85);
+  for (const x of [-0.96, -0.14]) gabarit(x, 2.4, 0.6, 1.4, 0.6);
+  const eA = etiquette('autres machines : environ 1,50 m', 0.22); eA.position.set(4.4, 1.9, Z(1.92)); groupes.machinesCotes.add(eA);
+  // socle de la maquette du composteur (1,5 m de large) et écran 55 pouces derrière
+  gabarit(-3.27, 2.7, 1.5, 1.2, 0.5, 0, mTissu);
+  const vitrine = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.5, 0.45), new THREE.MeshStandardMaterial({ color: 0xdfe8ee, transparent: true, opacity: 0.3, roughness: 0.1 })); vitrine.position.set(-3.27, 1.47, Z(2.7));
+  const tv = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.69, 0.05), mNoir); tv.position.set(-3.27, 2.12, Z(2.35));
+  const piedTv = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.8, 0.08), mNoir); piedTv.position.set(-3.27, 0.9, Z(2.35));
   groupes.machines.add(vitrine, tv, piedTv);
-  const eV = etiquette('maquette + écran 55″', 0.22); eV.position.set(-3.2, 2.35, zf(0.7)); groupes.machinesCotes.add(eV);
-  // trois tables rondes
-  [[-3.6, zb(1.6)], [-3.0, 0.5], [4.4, -0.2]].forEach(([x, z]) => {
-    const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.03, 32), mNoir); pl.position.set(x, 0.75, z);
-    const pd = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.73, 12), mAlu); pd.position.set(x, 0.385, z);
-    groupes.machines.add(pl, pd);
-  });
+  const eV = etiquette('maquette + écran 55″', 0.22); eV.position.set(-3.27, 2.75, Z(2.5)); groupes.machinesCotes.add(eV);
+  // trois tables rondes et douze chaises
+  for (const [x, z] of [[-3.57, -1.81], [-2.97, 0.71], [4.18, -0.36]]) {
+    cyl(x, z, 0.55, 0.03, mNoir, 0.72); cyl(x, z, 0.04, 0.72, mAlu);
+    for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { gabarit(x + a * 0.62, z + b * 0.62, 0.42, 0.45, 0.42, Math.PI / 4, mBlancMob); }
+  }
+  // bar de 2,10 m devant la réserve, deux tabourets, deux présentoirs
+  gabarit(0, -0.25, 2.1, 1.1, 0.5, 0, mBlancMob);
+  const eB = etiquette('bar 2,10 m', 0.22); eB.position.set(0, 1.4, Z(-0.25)); groupes.machinesCotes.add(eB);
+  for (const x of [-0.5, 0.5]) { cyl(x, -0.9, 0.17, 0.04, mBlancMob, 0.72); cyl(x, -0.9, 0.025, 0.72, mAlu); }
+  gabarit(-7.33, 0, 0.2, 1.4, 0.3, 0, mBlancMob); gabarit(1.67, 2.8, 0.3, 1.4, 0.2, 0, mBlancMob);
 
   // comptoir, volume indicatif
   groupes.volumes = new THREE.Group(); monde.add(groupes.volumes);
