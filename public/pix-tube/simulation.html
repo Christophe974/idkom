@@ -81,7 +81,7 @@ const ecart = (t) => Math.min(t, TUBES - t);                 // tubes entre celu
 const angle = (t) => (2 * Math.PI * t) / TUBES;
 const hasard = (a, b, c) => { const x = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return x - Math.floor(x); };
 const palette = (u) => { const x = ((u % 1) + 1) % 1 * 3; return x < 1 ? mix(ROSE, VIOLET, x) : x < 2 ? mix(VIOLET, CYAN, x - 1) : mix(CYAN, ROSE, x - 2); };
-/* La conduite suit la bande-son (demo-douze-tubes.mp3, 54,04 s) : les durées des scènes et les coups
+/* La conduite suit la bande-son (demo-douze-tubes-voix.mp3, 54,04 s, musique + voix off) : les durées des scènes et les coups
    ci-dessous sont mesurés dans le morceau. Si la musique change, tout se recale ici. */
 // le cœur : la basse du morceau bat toutes les demi-secondes à partir de 0,21 s ; d'abord un coup par seconde, puis deux
 const COUPS = []; for (let t = 0.21; t < 8; t += t < 4 ? 1 : 0.5) COUPS.push(t);
@@ -256,7 +256,7 @@ if (q.get('fixe')) { controls.autoRotate = false; bTourne.classList.remove('acti
 if (q.get('nu')) for (const id of ['barre', 'titre', 'chrono']) document.getElementById(id).style.display = 'none';   // image seule, pour les captures
 
 /* ───────── Le son : coupé au départ (les navigateurs l'exigent). Une fois activé, c'est la musique qui donne l'heure. ───────── */
-const audio = new Audio(); audio.preload = 'none'; audio.src = 'demo-douze-tubes.mp3';
+const audio = new Audio(); audio.preload = 'none'; audio.src = 'demo-douze-tubes-voix.mp3';
 const bSon = document.getElementById('b-son'); let son = false, aLecran = true;
 function aller(t) { temps = t; if (son) audio.currentTime = Math.min(t, DUREE - 0.05); }
 function accorder() {                                            // la musique ne joue que si le son est demandé, la lecture lancée et la simulation visible
