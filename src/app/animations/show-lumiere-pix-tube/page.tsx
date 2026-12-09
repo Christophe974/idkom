@@ -293,7 +293,7 @@ export default async function ShowLumierePixTubePage() {
                 Regardez-les <span className="gradient-text">jouer ensemble</span>
               </h2>
               <p className="text-zinc-400 leading-relaxed">
-                Une voiture dans le noir, douze tubes en couronne, cinquante-quatre secondes, la musique à fond. Ce que vous voyez ici est
+                Une voiture dans le noir, douze tubes en couronne, un écran géant, cinquante-quatre secondes, la musique à fond : lumière, image, son et voix tombent ensemble. Ce que vous voyez ici est
                 calculé exactement comme ce que reçoivent les vrais tubes : c&apos;est aussi comme ça que l&apos;on vous
                 montre votre show avant le jour J.
               </p>

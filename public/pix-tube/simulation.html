@@ -37,7 +37,7 @@
 <body>
 <canvas id="scene"></canvas>
 <div id="titre"><b>12 Pix Tube 360</b>Une seule conduite · simulation</div>
-<div id="chrono"><b id="temps">0:00,0</b><span>96 points de lumière · 30 images/s</span></div>
+<div id="chrono"><b id="temps">0:00,0</b><span>96 points de lumière · écran géant calé · 30 images/s</span></div>
 
 <div id="barre">
   <div id="moment"></div>
@@ -81,7 +81,7 @@ const ecart = (t) => Math.min(t, TUBES - t);                 // tubes entre celu
 const angle = (t) => (2 * Math.PI * t) / TUBES;
 const hasard = (a, b, c) => { const x = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return x - Math.floor(x); };
 const palette = (u) => { const x = ((u % 1) + 1) % 1 * 3; return x < 1 ? mix(ROSE, VIOLET, x) : x < 2 ? mix(VIOLET, CYAN, x - 1) : mix(CYAN, ROSE, x - 2); };
-/* La conduite suit la bande-son (demo-douze-tubes-voix.mp3, 54,04 s, musique + voix off) : les durées des scènes et les coups
+/* La conduite suit la bande-son (demo-douze-tubes-v3.mp3, 54,04 s, musique + voix off) : les durées des scènes et les coups
    ci-dessous sont mesurés dans le morceau. Si la musique change, tout se recale ici. */
 // le cœur : la basse du morceau bat toutes les demi-secondes à partir de 0,21 s ; d'abord un coup par seconde, puis deux
 const COUPS = []; for (let t = 0.21; t < 8; t += t < 4 ? 1 : 0.5) COUPS.push(t);
@@ -136,7 +136,7 @@ const SCENES = [
     const etincelle = hasard(t, seg, Math.floor(s * 12)) > 0.94 ? 1 : 0;
     return k(mix(c, BLANC, etincelle), pulse);
   } },
-  { nom: 'La signature', duree: 4.905, texte: 'Deux coups de basse. Tout s’éteint.', rendu: (t, seg, s) => {
+  { nom: 'La signature', duree: 4.905, texte: 'Deux coups de basse. Les tubes s’éteignent, la signature reste à l’écran.', rendu: (t, seg, s) => {
     const a = Math.exp(-s * 3.2), b = s < BOUM2 ? 0 : Math.exp(-(s - BOUM2) * 2.6);   // le premier coup retombe vite, le second meurt lentement
     const f = Math.max(a, b);
     return f < 0.012 ? NOIR : k(mix(CHAUD, BLANC, f), f);
@@ -160,7 +160,7 @@ const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.enableZoom = false; controls.enablePan = false;
 controls.maxPolarAngle = Math.PI / 2 - 0.04; controls.autoRotate = true; controls.autoRotateSpeed = 0.7;
 if (matchMedia('(pointer: coarse)').matches) { controls.enabled = false; canvas.style.touchAction = 'auto'; }   // au doigt, on laisse défiler la page
-const VUES = { quarts: [[4.7, 2.0, 5.5], [0, 0.6, 0]], face: [[7.4, 1.3, 0.01], [0, 0.7, 0]], dessus: [[0.01, 10.5, 0.5], [0, 0, 0]] };
+const VUES = { quarts: [[4.6, 2.1, 7.6], [0, 1.5, -1.2]], face: [[0.4, 1.5, 8.8], [0, 1.25, 0]], dessus: [[0.01, 10.5, 0.5], [0, 0, 0]] };
 function vue(n) { camera.position.set(...VUES[n][0]); controls.target.set(...VUES[n][1]); controls.update(); }
 vue('quarts');
 
@@ -228,6 +228,109 @@ for (let n = 1; n <= TUBES; n++) {
   scene.add(g); tubes.push({ segs, lum });
 }
 
+/* ───────── L'écran géant, derrière la voiture : ses images sont calculées sur la même horloge que les tubes.
+   En salle, c'est une vidéo ; ici tout est dessiné à la volée, pour montrer que lumière, image et son tombent ensemble. ───────── */
+const EW = 640, EH = 360, ecranCanvas = document.createElement('canvas'); ecranCanvas.width = EW; ecranCanvas.height = EH;
+const ex = ecranCanvas.getContext('2d');
+const css = (c, a = 1) => `rgba(${Math.round(borne(c[0]) * 255)},${Math.round(borne(c[1]) * 255)},${Math.round(borne(c[2]) * 255)},${borne(a)})`;
+// le logo iDkom en petits pixels : on dessine le vrai tracé (lettres en vert, O en rouge), puis on relève un point tous les 5 pixels
+const LOGO = (() => {
+  const c = document.createElement('canvas'); c.width = EW; c.height = EH; const x = c.getContext('2d', { willReadFrequently: true });
+  const E = 2.15, tx = (EW - 245.3 * E) / 2 - 18.8 * E, ty = (EH - 53.2 * E) / 2 - 115.2 * E; x.setTransform(E, 0, 0, E, tx, ty);
+  x.fillStyle = '#00ff00';
+  x.fillRect(18.8, 120.2, 13.6, 43.5);
+  x.fill(new Path2D('M251.2 120.2L251 120.4L235.4 139.4L219.7 120.4L219.6 120.2L206.6 120.2L206.6 163.7L219.7 163.7L219.7 138.5L235.4 157.4L251 138.5L251 163.7L264.1 163.7L264.1 120.2Z'));
+  x.fill(new Path2D('M89.6,134.5c0-9.5-8.7-14.4-16.7-14.4h-32.2v43.5h32.2c8,0,16.7-3.9,16.7-14.4v-14.7h0ZM53.9,134.7v-3.8h17.8c.2,0,.4,0,.6,0,2.1.3,3.9,1.8,4.4,3.8.1.5.2,1,.2,1.5v11.3c0,.5,0,1-.2,1.5-.6,2-2.3,3.5-4.4,3.8-.2,0-.4,0-.6,0h-17.8v-18.1h0Z'), 'evenodd');
+  x.fill(new Path2D('M124.6,141.8l.8-.9,18.4-20.7h-15.9l-17.8,20.1v-20.1h-.2v-.4h-13.2v43.5h.2v.4h13.2v-20.3l17.6,19.9h15.9l-18.4-20.7-.7-.7h0Z'));
+  x.fillStyle = '#ff0000';
+  x.fill(new Path2D('M172.1,115.2c-15.3,0-27.8,11.9-27.8,26.6s12.4,26.6,27.8,26.6,27.8-11.9,27.8-26.6-12.4-26.6-27.8-26.6ZM184.4,154.2h-24.7v-24.7h24.7v24.7Z'), 'evenodd');
+  const d = x.getImageData(0, 0, EW, EH).data, P = [], ox = tx + 172.1 * E, oy = ty + 141.8 * E, R = 27.8 * E;
+  for (let py = 2; py < EH; py += 5) for (let px = 2; px < EW; px += 5) {
+    const i = (py * EW + px) * 4; if (d[i + 3] < 128) continue;
+    const c = d[i] > 128 ? mix(ROSE, VIOLET, 0.5 + ((px - ox) + (py - oy)) / (2.6 * R)) : BLANC;   // le O : rose en haut à gauche, violet en bas à droite
+    P.push({ x: px, y: py, c, a: hasard(px, py, 1), r: hasard(px, py, 2) });
+  }
+  return P;
+})();
+function dessinerEcran(ici) {
+  const { sc, s, p } = ici, i = SCENES.indexOf(sc), cx = EW / 2, cy = EH / 2;
+  ex.globalCompositeOperation = 'source-over'; ex.fillStyle = '#000'; ex.fillRect(0, 0, EW, EH);
+  ex.globalCompositeOperation = 'lighter';
+  const plein = (c, a) => { ex.fillStyle = css(c, a); ex.fillRect(0, 0, EW, EH); };
+  if (i === 0) {                                                 // le cœur : une ligne de vie, un halo et des ondes à chaque battement
+    const coup = Math.exp(-depuisCoup(s) * 6), f = 0.25 + 0.75 * p;
+    const g = ex.createRadialGradient(cx, cy, 0, cx, cy, 60 + 220 * coup * f); g.addColorStop(0, css(ROSE, 0.05 + 0.55 * coup * f)); g.addColorStop(1, 'rgba(0,0,0,0)'); ex.fillStyle = g; ex.fillRect(0, 0, EW, EH);
+    for (const c of COUPS) { const d = s - c; if (d > 0 && d < 1.6) { ex.strokeStyle = css(ROSE, (1 - d / 1.6) * 0.7 * f); ex.lineWidth = 2; ex.beginPath(); ex.arc(cx, cy, 20 + d * 190, 0, 6.2832); ex.stroke(); } }
+    ex.strokeStyle = css(mix(ROSE, BLANC, coup * 0.6), 0.9); ex.lineWidth = 2.5; ex.beginPath();
+    for (let x = 0; x <= EW; x += 4) { const u = (x - cx) / 46; ex[x ? 'lineTo' : 'moveTo'](x, cy - Math.exp(-u * u) * Math.sin(u * 3.2) * 120 * coup * f); } ex.stroke();
+    return [...ROSE, 0.12 + 0.6 * coup * f];
+  }
+  if (i === 1) {                                                 // la montée : des colonnes qui grimpent, des étincelles qui filent vers le haut
+    const N = 40, l = EW / N;
+    for (let b = 0; b < N; b++) {
+      const h = borne(doux(p * 1.1) * (0.5 + 0.5 * hasard(b, 1, 2)) + 0.05 * Math.sin(s * 5 + b)) * EH;
+      const g = ex.createLinearGradient(0, EH, 0, EH - h - 1); g.addColorStop(0, css(CYAN, 0.25 + 0.6 * p)); g.addColorStop(1, css(VIOLET, 0.95)); ex.fillStyle = g; ex.fillRect(b * l + 1, EH - h, l - 2, h);
+      ex.fillStyle = css(BLANC, 0.9); ex.fillRect(b * l + 1, EH - h - 3, l - 2, 3);
+    }
+    for (let k = 0; k < 70; k++) { const y = (((hasard(k, 3, 4) - s * (0.12 + 0.35 * hasard(k, 5, 6)) * (0.5 + p)) % 1) + 1) % 1; ex.fillStyle = css(BLANC, 0.15 + 0.5 * p); ex.fillRect(hasard(k, 7, 8) * EW, y * EH, 2, 6 + 14 * p); }
+    return [...mix(CYAN, VIOLET, 0.5), 0.2 + 0.7 * p];
+  }
+  if (i === 2) {                                                 // le tour de piste : un tunnel qui fonce, de plus en plus vite
+    const ph = (5 * s + 0.75 * s * s) / 10, c = mix(ROSE, CYAN, 0.5 + 0.5 * Math.sin(s * 0.9));
+    for (let k = 0; k < 9; k++) { const u = (k / 9 + ph * 0.35) % 1, r = u * u * EW * 0.75; ex.strokeStyle = css(c, 0.15 + 0.75 * u); ex.lineWidth = 1 + 5 * u; ex.strokeRect(cx - r, cy - r * 0.5625, 2 * r, 2 * r * 0.5625); }
+    for (let k = 0; k < 150; k++) {
+      const a = hasard(k, 9, 1) * 6.2832, u = (hasard(k, 2, 9) + ph * (0.5 + hasard(k, 4, 4))) % 1, d0 = u * u * EW * 0.7, d1 = d0 * (1.06 + 0.02 * s * (1 + u));
+      ex.strokeStyle = css(mix(c, BLANC, 0.6), 0.2 + 0.8 * u); ex.lineWidth = 1 + 2 * u; ex.beginPath(); ex.moveTo(cx + Math.cos(a) * d0, cy + Math.sin(a) * d0); ex.lineTo(cx + Math.cos(a) * d1, cy + Math.sin(a) * d1); ex.stroke();
+    }
+    return [...c, 0.6];
+  }
+  if (i === 3) {                                                 // le compte à rebours : la jauge se vide, puis 3, 2, 1 avec la voix
+    if (s > 7.0) { if (Math.floor(s * 16) % 2) return [1, 1, 1, 0]; plein(BLANC, 1); return [1, 1, 1, 1.5]; }
+    const c = p < 0.45 ? mix(CYAN, AMBRE, p / 0.45) : mix(AMBRE, ROSE, (p - 0.45) / 0.4), cl = s > 4 ? (Math.sin(s * (6 + (s - 4) * 9)) > 0 ? 1 : 0.35) : 1;
+    ex.lineWidth = 16; ex.strokeStyle = css(c, 0.18); ex.beginPath(); ex.arc(cx, cy, 135, 0, 6.2832); ex.stroke();
+    ex.strokeStyle = css(c, cl); ex.beginPath(); ex.arc(cx, cy, 135, -Math.PI / 2, -Math.PI / 2 + (1 - s / 7.0) * 6.2832); ex.stroke();
+    for (let k = 0; k < 60; k++) { const a = (k / 60) * 6.2832 + s * 0.6, r0 = 160, r1 = k % 5 ? 168 : 180; ex.strokeStyle = css(c, 0.5); ex.lineWidth = 2; ex.beginPath(); ex.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); ex.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); ex.stroke(); }
+    const n = s >= 6.5 ? 1 : s >= 5.5 ? 2 : s >= 4.5 ? 3 : 0; ex.textAlign = 'center'; ex.textBaseline = 'middle';
+    if (n) { const d = s - (7.5 - n), pop = 1 + 0.7 * Math.exp(-d * 9); ex.font = `900 ${Math.round(170 * pop)}px Helvetica, Arial, sans-serif`; ex.fillStyle = css(BLANC, 1 - d * 0.35); ex.fillText(n, cx, cy + 8); }
+    else { ex.font = '700 64px Helvetica, Arial, sans-serif'; ex.fillStyle = css(c, 0.9); ex.fillText((7.0 - s).toFixed(1).replace('.', ','), cx, cy + 4); }
+    return [...c, 0.5 * cl + (n ? 0.5 * Math.exp(-(s - (7.5 - n)) * 6) : 0)];
+  }
+  if (i === 4) return [0, 0, 0, 0];                              // le noir
+  if (i === 5) {                                                 // la révélation : éclairs, le blanc s'ouvre, puis des rayons et des ondes de choc
+    if (s < 0.6) { if (Math.floor(s * 16) % 2) return [1, 1, 1, 0]; plein(BLANC, 1); return [1, 1, 1, 1.5]; }
+    if (s < 1.7) { const h = ((s - 0.6) / 1.1) * EH; ex.fillStyle = '#fff'; ex.fillRect(0, cy - h / 2, EW, h); return [1, 1, 1, 1.5 * h / EH]; }
+    const u = s - 1.7, blanc = Math.exp(-u * 0.9); plein(BLANC, blanc * 0.9);
+    for (let k = 0; k < 24; k++) { const a = (k / 24) * 6.2832 + s * 0.35, b = a + 0.13; ex.fillStyle = css(k % 2 ? CHAUD : BLANC, 0.1 + 0.3 * (1 - blanc)); ex.beginPath(); ex.moveTo(cx, cy); ex.lineTo(cx + Math.cos(a) * 800, cy + Math.sin(a) * 800); ex.lineTo(cx + Math.cos(b) * 800, cy + Math.sin(b) * 800); ex.fill(); }
+    for (let k = 0; k < 3; k++) { const d = (u * 0.5 + k / 3) % 1; ex.strokeStyle = css(BLANC, (1 - d) * 0.7); ex.lineWidth = 3; ex.beginPath(); ex.arc(cx, cy, d * EW * 0.7, 0, 6.2832); ex.stroke(); }
+    const g = ex.createRadialGradient(cx, cy, 0, cx, cy, 170); g.addColorStop(0, css(CHAUD, 0.9)); g.addColorStop(1, 'rgba(0,0,0,0)'); ex.fillStyle = g; ex.fillRect(0, 0, EW, EH);
+    return [1, 0.93, 0.83, 0.8 + 0.7 * blanc];
+  }
+  if (i === 6) {                                                 // la fête : une mosaïque qui change à chaque coup de basse
+    const n = TEMPS_FETE.filter((c) => c <= s).length, pulse = Math.exp(-depuisTemps(s) * 5), C = 16, R = 9, w = EW / C, h = EH / R;
+    for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) { const v = hasard(x, y, n); if (v < 0.42) continue; ex.fillStyle = css(v > 0.93 ? BLANC : palette(x / C + y * 0.06 - s * 0.22 + v), (0.25 + 0.75 * pulse) * (v > 0.8 ? 1 : 0.6)); ex.fillRect(x * w + 2, y * h + 2, w - 4, h - 4); }
+    ex.strokeStyle = css(BLANC, pulse * 0.8); ex.lineWidth = 6; ex.beginPath(); ex.arc(cx, cy, 30 + (1 - pulse) * 260, 0, 6.2832); ex.stroke();
+    return [...palette(-s * 0.22), 0.5 + 0.7 * pulse];
+  }
+  // la signature : au premier coup les pixels jaillissent, au second ils forment le logo ; ils tombent juste avant de reboucler
+  const vol = doux(s / BOUM2), fin = doux((s - 4.1) / 0.75), e1 = Math.exp(-s * 6), e2 = s >= BOUM2 ? Math.exp(-(s - BOUM2) * 3.5) : 0;
+  plein(BLANC, e1 * 0.8 + e2 * 0.35);
+  for (const q of LOGO) {
+    const dep = 1 - vol, ang = q.a * 6.2832 + dep * 3, ray = dep * (110 + 420 * q.r);
+    const X = q.x + Math.cos(ang) * ray, Y = q.y + Math.sin(ang) * ray * 0.6 + fin * fin * (160 + 320 * q.r);
+    ex.fillStyle = css(mix(q.c, BLANC, e2 + dep * 0.6), (0.35 + 0.65 * vol) * (0.75 + 0.25 * Math.sin(s * 9 + q.r * 40)) * (1 - fin));
+    ex.fillRect(X - 2, Y - 2, 4, 4);
+  }
+  return [0.95, 0.6, 0.85, (0.3 * vol + e1 + 0.6 * e2) * (1 - fin)];
+}
+const ecranTex = new THREE.CanvasTexture(ecranCanvas); ecranTex.colorSpace = THREE.SRGBColorSpace;
+const L_ECRAN = 7.2, H_ECRAN = L_ECRAN * 9 / 16, Z_ECRAN = -3.5;
+{
+  const e = new THREE.Mesh(new THREE.PlaneGeometry(L_ECRAN, H_ECRAN), new THREE.MeshBasicMaterial({ map: ecranTex, color: 0xd8d8d8 })); e.position.set(0, 0.5 + H_ECRAN / 2, Z_ECRAN); scene.add(e);
+  const cadre = new THREE.Mesh(new THREE.BoxGeometry(L_ECRAN + 0.16, H_ECRAN + 0.16, 0.1), new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.8 })); cadre.position.set(0, 0.5 + H_ECRAN / 2, Z_ECRAN - 0.06); scene.add(cadre);
+  for (const x of [-1, 1]) { const pied = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.5, 0.08), matPied); pied.position.set(x * (L_ECRAN / 2 - 0.4), 0.25, Z_ECRAN - 0.06); scene.add(pied); }
+}
+const lumEcran = new THREE.PointLight(0xffffff, 0, 16, 1.6); lumEcran.position.set(0, 2.3, Z_ECRAN + 1.1); scene.add(lumEcran);   // l'écran éclaire la scène
+
 /* ───────── Boucle ───────── */
 const elTemps = document.getElementById('temps'), elMoment = document.getElementById('moment'), elScenes = document.getElementById('scenes'), lecture = document.getElementById('lecture');
 const boutons = SCENES.map((sc) => { const b = document.createElement('button'); b.innerHTML = '<i></i><span></span>'; b.lastChild.textContent = sc.nom; b.title = sc.nom; b.style.flex = sc.duree; b.onclick = () => { aller(sc.debut + 0.001); }; elScenes.appendChild(b); return b; });
@@ -240,6 +343,7 @@ function appliquer(t) {
     tb.segs.forEach((m, sg) => { const c = ici.sc.rendu(n, sg, ici.s, ici.p); R += c[0]; G += c[1]; B += c[2]; m.material.color.setRGB(c[0] * 1.3 + 0.012, c[1] * 1.3 + 0.012, c[2] * 1.3 + 0.012); });
     const fort = Math.max(R, G, B) || 1; tb.lum.color.setRGB(R / fort, G / fort, B / fort); tb.lum.intensity = (Math.max(R, G, B) / SEG) * 1.35;
   });
+  const le = dessinerEcran(ici); ecranTex.needsUpdate = true; lumEcran.color.setRGB(le[0], le[1], le[2]); lumEcran.intensity = le[3] * 7;
   const dix = Math.floor(t * 10); elTemps.textContent = Math.floor(dix / 600) + ':' + String(Math.floor(dix / 10) % 60).padStart(2, '0') + ',' + (dix % 10);
   if (sceneAffichee !== ici.sc) { sceneAffichee = ici.sc; elMoment.innerHTML = '<b></b>'; elMoment.firstChild.textContent = ici.sc.nom; elMoment.append(ici.sc.texte); }
   boutons.forEach((b, i) => { const sc = SCENES[i]; b.classList.toggle('actif', sc === ici.sc); b.firstChild.style.width = (sc === ici.sc ? ici.p * 100 : t > sc.debut ? 100 : 0) + '%'; });
@@ -256,8 +360,8 @@ if (q.get('fixe')) { controls.autoRotate = false; bTourne.classList.remove('acti
 if (q.get('nu')) for (const id of ['barre', 'titre', 'chrono']) document.getElementById(id).style.display = 'none';   // image seule, pour les captures
 
 /* ───────── Le son : coupé au départ (les navigateurs l'exigent). Une fois activé, c'est la musique qui donne l'heure. ───────── */
-const audio = new Audio(); audio.preload = 'none'; audio.src = 'demo-douze-tubes-voix.mp3';
-const bSon = document.getElementById('b-son'); let son = false, aLecran = true;
+const audio = new Audio(); audio.preload = 'none'; audio.src = 'demo-douze-tubes-v3.mp3';
+const bSon = document.getElementById('b-son'); let son = false, aLecran = true, azAvant = 0;
 function aller(t) { temps = t; if (son) audio.currentTime = Math.min(t, DUREE - 0.05); }
 function accorder() {                                            // la musique ne joue que si le son est demandé, la lecture lancée et la simulation visible
   const doit = son && joue && aLecran && !document.hidden;
@@ -278,6 +382,7 @@ new IntersectionObserver(([e]) => { aLecran = e.isIntersecting; accorder(); }).o
   if (document.hidden || !aLecran) return;
   if (son && !audio.paused) temps = Math.min(audio.currentTime, DUREE - 0.001);   // la musique donne l'heure
   else if (joue) temps = (temps + dt) % DUREE;
+  if (controls.autoRotate) { const az = controls.getAzimuthalAngle(); if (Math.abs(az) > 1.1 && Math.abs(az) > Math.abs(azAvant)) controls.autoRotateSpeed = -controls.autoRotateSpeed; azAvant = az; }   // la caméra balance devant l'écran, sans passer derrière
   controls.update(); appliquer(temps); composer.render();
 })();
 </script>
