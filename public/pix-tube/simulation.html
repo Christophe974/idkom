@@ -30,6 +30,15 @@
   #lecture { background: var(--rose); border-color: var(--rose); font-weight: 600; min-width: 86px; }
   #b-son { border-color: var(--rose); font-weight: 600; }
   #b-son.actif { background: var(--rose); border-color: var(--rose); color: #fff; }
+  #depart { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); display: flex; gap: 10px; z-index: 5; }
+  #depart button { display: flex; align-items: center; gap: 9px; background: rgba(0,0,0,.55); color: #fff; border: 2px solid var(--rose); border-radius: 999px; padding: 7px 18px 7px 7px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; backdrop-filter: blur(6px); }
+  #depart button i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; background: var(--rose); display: grid; place-items: center; font-size: 14px; }
+  #depart button.fait { background: var(--rose); }
+  #depart button.fait i { background: #fff; color: var(--rose); }
+  #depart button.appel { animation: appel 1.2s ease-in-out infinite; }
+  @keyframes appel { 50% { box-shadow: 0 0 0 9px rgba(255,45,85,.28); } }
+  @media (max-width: 900px) { #titre, #chrono span { display: none; } #depart { left: 12px; transform: none; } #depart button { font-size: 13px; padding: 6px 13px 6px 6px; } }
+  @media (max-width: 480px) { #chrono { display: none; } #depart { right: 12px; } #depart button { flex: 1; justify-content: flex-start; } }
   #note { margin-left: auto; font-size: 11px; color: rgba(255,255,255,.4); }
   @media (max-width: 640px) { #scenes button { font-size: 0; } #note { display: none; } #titre b { font-size: 12px; } #chrono b { font-size: 18px; } }
 </style>
@@ -38,6 +47,8 @@
 <canvas id="scene"></canvas>
 <div id="titre"><b>12 Pix Tube 360</b>Une seule conduite · simulation</div>
 <div id="chrono"><b id="temps">0:00,0</b><span>96 points de lumière · écran géant calé · 30 images/s</span></div>
+
+<div id="depart"><button id="d-son" class="appel"><i>1</i>Activer le son</button><button id="d-show"><i>2</i>Démarrer le show</button></div>
 
 <div id="barre">
   <div id="moment"></div>
@@ -81,7 +92,7 @@ const ecart = (t) => Math.min(t, TUBES - t);                 // tubes entre celu
 const angle = (t) => (2 * Math.PI * t) / TUBES;
 const hasard = (a, b, c) => { const x = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return x - Math.floor(x); };
 const palette = (u) => { const x = ((u % 1) + 1) % 1 * 3; return x < 1 ? mix(ROSE, VIOLET, x) : x < 2 ? mix(VIOLET, CYAN, x - 1) : mix(CYAN, ROSE, x - 2); };
-/* La conduite suit la bande-son (demo-douze-tubes-v5.mp3, 54,04 s, musique + voix off) : les durées des scènes et les coups
+/* La conduite suit la bande-son (demo-douze-tubes-v6.mp3, 54,04 s, musique + voix off) : les durées des scènes et les coups
    ci-dessous sont mesurés dans le morceau. Si la musique change, tout se recale ici. */
 // le cœur : la basse du morceau bat toutes les demi-secondes à partir de 0,21 s ; d'abord un coup par seconde, puis deux
 const COUPS = []; for (let t = 0.21; t < 8; t += t < 4 ? 1 : 0.5) COUPS.push(t);
@@ -357,18 +368,21 @@ const bTourne = document.getElementById('b-tourne'); bTourne.onclick = () => { c
 const bNum = document.getElementById('b-numeros'); bNum.onclick = () => { etiquettes.visible = !etiquettes.visible; bNum.classList.toggle('actif', etiquettes.visible); };
 if (q.get('vue') && VUES[q.get('vue')]) vue(q.get('vue'));
 if (q.get('fixe')) { controls.autoRotate = false; bTourne.classList.remove('actif'); }
-if (q.get('nu')) for (const id of ['barre', 'titre', 'chrono']) document.getElementById(id).style.display = 'none';   // image seule, pour les captures
+if (q.get('nu')) for (const id of ['barre', 'titre', 'chrono', 'depart']) document.getElementById(id).style.display = 'none';   // image seule, pour les captures
 
 /* ───────── Le son : coupé au départ (les navigateurs l'exigent). Une fois activé, c'est la musique qui donne l'heure. ───────── */
-const audio = new Audio(); audio.preload = 'none'; audio.src = 'demo-douze-tubes-v5.mp3';
+const audio = new Audio(); audio.preload = 'none'; audio.src = 'demo-douze-tubes-v6.mp3';
 const bSon = document.getElementById('b-son'); let son = false, aLecran = true, azAvant = 0;
 function aller(t) { temps = t; if (son) audio.currentTime = Math.min(t, DUREE - 0.05); }
 function accorder() {                                            // la musique ne joue que si le son est demandé, la lecture lancée et la simulation visible
   const doit = son && joue && aLecran && !document.hidden;
-  if (doit && audio.paused) { if (Math.abs(audio.currentTime - temps) > 0.25) audio.currentTime = Math.min(temps, DUREE - 0.05); audio.play().catch(() => { son = false; bSon.classList.remove('actif'); bSon.textContent = '🔊 Activer le son'; }); }
+  if (doit && audio.paused) { if (Math.abs(audio.currentTime - temps) > 0.25) audio.currentTime = Math.min(temps, DUREE - 0.05); audio.play().catch(() => { son = false; majSon(); }); }
   if (!doit && !audio.paused) audio.pause();
 }
-bSon.onclick = () => { son = !son; bSon.classList.toggle('actif', son); bSon.textContent = son ? '🔊 Son activé' : '🔊 Activer le son'; accorder(); };
+const dSon = document.getElementById('d-son'), dShow = document.getElementById('d-show');
+function majSon() { bSon.classList.toggle('actif', son); bSon.textContent = son ? '🔊 Son activé' : '🔊 Activer le son'; dSon.classList.toggle('fait', son); dSon.classList.toggle('appel', !son); dShow.classList.toggle('appel', son); dSon.lastChild.textContent = son ? 'Son activé' : 'Activer le son'; }
+bSon.onclick = dSon.onclick = () => { son = !son; majSon(); accorder(); };
+dShow.onclick = () => { joue = true; lecture.textContent = '❚❚ Pause'; dShow.classList.remove('appel'); aller(0); if (son) audio.currentTime = 0; accorder(); };   // le show repart du début, son et lumière ensemble
 audio.addEventListener('ended', () => { audio.currentTime = 0; temps = 0; accorder(); });
 document.addEventListener('visibilitychange', accorder);
 window.__sim = { aller, SCENES, DUREE, audio };

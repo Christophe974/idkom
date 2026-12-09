@@ -308,7 +308,7 @@ export default async function ShowLumierePixTubePage() {
                 />
               </div>
               <p className="mt-4 text-center text-sm text-zinc-500">
-                Simulation 3D, voiture volontairement neutre. Activez le son, puis cliquez sur un moment pour y aller ·{' '}
+                Simulation 3D, voiture volontairement neutre. En haut de la démo : 1, activez le son, 2, démarrez le show. Vous pouvez aussi cliquer sur un moment pour y aller ·{' '}
                 <a href="/pix-tube/simulation.html" target="_blank" rel="noopener" className="text-[#ff2d55] hover:underline">
                   ouvrir en grand
                 </a>
