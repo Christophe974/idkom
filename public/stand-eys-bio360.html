@@ -659,7 +659,8 @@ document.getElementById('c-visuel').addEventListener('change', e => { etat.visue
 construire();
 vue('troisquarts');
 document.getElementById('c-carres').addEventListener('change', e => { etat.carres = e.target.checked; construire(); });
-if (location.hash.includes('carres')) document.getElementById('l-carres').style.display = '';   // idée interne : la case n'apparaît qu'avec #carres dans l'adresse
+const voirCarres = () => { if (!location.hash.includes('carres')) return; document.getElementById('l-carres').style.display = ''; document.getElementById('c-carres').checked = true; etat.carres = true; construire(); };
+voirCarres(); window.addEventListener('hashchange', voirCarres);   // idée interne : la case n'apparaît qu'avec #carres dans l'adresse
 window.__maquette = { etat, vue, construire, appliquer, envoyer, ecrans, visuelFace };
 let nImage = 0;
 renderer.setAnimationLoop(() => { const t = performance.now() / 1000; ecrans.forEach(e => peindre(e, t)); if (nImage++ % 45 === 0) peindreVignettes(t); controls.update(); renderer.render(scene, camera); });
