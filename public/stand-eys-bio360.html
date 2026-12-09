@@ -77,7 +77,7 @@
   <label class="coche"><input type="checkbox" id="c-gens" checked> Personnages (1,75 m)</label>
   <label class="coche"><input type="checkbox" id="c-reserve" checked> Réserve 2,5 × 1,5 m, un écran</label>
   <label class="coche"><input type="checkbox" id="c-machines" checked> Machines et mobilier d'EYS (volumes indicatifs)</label>
-  <label class="coche" id="l-carres" style="display:none"><input type="checkbox" id="c-carres"> Cadres carrés 992 × 992 au logo (idée)</label>
+  <label class="coche" id="l-carres" style="display:none"><input type="checkbox" id="c-carres"> 4 cadres carrés 992 × 992 au logo, éclairés (idée)</label>
 </div>
 
 <div id="tel" aria-label="Téléphone du commercial">
@@ -318,7 +318,8 @@ function picto(g, i, x, y, r) {   // pictos au trait blanc, un par étape
   if (i === 4) { g.beginPath(); g.moveTo(-r * 0.8, r * 0.45); g.lineTo(-r * 0.15, -r * 0.4); g.lineTo(r * 0.25, r * 0.05); g.lineTo(r * 0.45, -r * 0.15); g.lineTo(r * 0.8, r * 0.45); g.closePath(); g.stroke(); }
   g.restore();
 }
-function visuelFace(long, genre, langue) {   // genre : 'grand' ou 'petit' ; langue : 'fr' ou 'en'
+const VERIF = [];
+function visuelFace(long, genre, langue, trous = []) {   // genre : 'grand' ou 'petit' ; langue : 'fr' ou 'en'
   const T = TXT[langue], ETAPES = T.etapes;
   const cv = document.createElement('canvas'); cv.width = Math.round(long * PXM); cv.height = Math.round(H_CADRE * PXM);
   const g = cv.getContext('2d'), w = cv.width, h = cv.height;
@@ -326,7 +327,30 @@ function visuelFace(long, genre, langue) {   // genre : 'grand' ou 'petit' ; lan
   const logo = (x, larg) => { g.fillStyle = '#f6f6f4'; g.fillRect(x, 0, larg, h); const hl = h * 0.62, wl = hl * RATIO_LOGO; if (imgLogo.complete && imgLogo.naturalWidth) g.drawImage(imgLogo, x + (larg - wl) / 2, (h - hl) / 2, wl, hl); };
   const rouge = (x, larg, t) => { g.fillStyle = '#EA0029'; g.fillRect(x, 0, larg, h); if (t) { g.fillStyle = '#fff'; g.font = '700 ' + h * 0.5 + 'px Helvetica, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, x + larg / 2, h * 0.53); } };
   g.textBaseline = 'middle';
-  if (genre === 'petit') {
+  if (trous.length) {   // des cadres carrés au logo coupent la bannière : le texte se range dans les zones libres, jamais sous un carré
+    const demi = CADRE * PXM / 2, segs = []; let a = 0;
+    [...trous].sort((p, q) => p - q).forEach(o => { const c = w / 2 + o * PXM; segs.push([a, c - demi]); a = c + demi; }); segs.push([a, w]);
+    const rw = h * 0.16; rouge(0, rw); rouge(w - rw, rw);
+    const ecrire = (t, graisse, taille, coul, x, y, max) => {
+      let sz = taille; g.font = graisse + ' ' + sz + 'px Helvetica, Arial';
+      while (g.measureText(t).width > max && sz > 12) { sz -= 2; g.font = graisse + ' ' + sz + 'px Helvetica, Arial'; }
+      g.fillStyle = coul; g.textAlign = 'left'; g.fillText(t, x, y);
+      VERIF.push({ t, x0: x, x1: x + g.measureText(t).width, w, trous: trous.map(o => [w / 2 + o * PXM - demi, w / 2 + o * PXM + demi]) });
+    };
+    const debut = sg => sg[0] + h * 0.45 + (sg[0] === 0 ? rw : 0), fin = sg => sg[1] - h * 0.35 - (sg[1] === w ? rw : 0);
+    const bloc = (sg, T2) => { ecrire(T2.titre, '700', h * 0.33, '#fff', debut(sg), h * 0.4, fin(sg) - debut(sg)); ecrire(T2.sous, '400', h * 0.19, '#d5d8db', debut(sg), h * 0.73, fin(sg) - debut(sg)); };
+    if (genre === 'grand') {
+      bloc(segs[0], T); bloc(segs[2], TXT[langue === 'fr' ? 'en' : 'fr']);
+      const x0 = debut(segs[1]), x1 = segs[1][1] - h * 0.1, pas = (x1 - x0) / ETAPES.length, r = h * 0.3;
+      ETAPES.forEach((n, i) => { const cx = x0 + pas * i + r, ax = cx + pas - r - h * 0.3;
+        g.fillStyle = 'rgba(255,255,255,.1)'; g.beginPath(); g.arc(cx, h / 2, r, 0, 7); g.fill(); g.strokeStyle = '#EA0029'; g.lineWidth = h * 0.025; g.beginPath(); g.arc(cx, h / 2, r, 0, 7); g.stroke(); picto(g, i, cx, h / 2, r);
+        ecrire(n, '600', h * 0.24, '#fff', cx + r + h * 0.14, h * 0.53, ax - h * 0.2 - (cx + r + h * 0.14));
+        if (i < ETAPES.length - 1) { g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = h * 0.03; g.beginPath(); g.moveTo(ax - h * 0.1, h * 0.38); g.lineTo(ax + h * 0.04, h / 2); g.lineTo(ax - h * 0.1, h * 0.62); g.stroke(); } });
+    } else {
+      const [grandS, petitS] = segs[0][1] - segs[0][0] > segs[1][1] - segs[1][0] ? segs : [segs[1], segs[0]];
+      bloc(grandS, T); ecrire('e-y-s.com', '600', h * 0.28, '#fff', debut(petitS), h * 0.53, fin(petitS) - debut(petitS));
+    }
+  } else if (genre === 'petit') {
     logo(0, w * 0.46); rouge(w * 0.46, h * 0.16);
     g.fillStyle = '#fff'; g.textAlign = 'left'; g.font = '600 ' + h * 0.3 + 'px Helvetica, Arial'; g.fillText(T.titre, w * 0.46 + h * 0.5, h * 0.4);
     g.fillStyle = '#d5d8db'; g.font = '400 ' + h * 0.2 + 'px Helvetica, Arial'; g.fillText('e-y-s.com', w * 0.46 + h * 0.5, h * 0.72);
@@ -359,7 +383,7 @@ function personnage(x, z, teinte) {
 function construire() {
   if (monde) { scene.remove(monde); monde.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
   monde = new THREE.Group(); scene.add(monde);
-  const P = etat.prof;
+  const P = etat.prof; VERIF.length = 0;
   HAUT = 5.0 - (etat.carres ? 0.248 : 0); BAS = HAUT - H_CADRE;   // carrés centrés sur la ceinture : on la descend de 248 mm pour rester à 5 m
   const nL = Math.round(LONGUEUR / MODULE - 0.05);      // 5 cadres sur 15 m
   const nP = Math.floor(P / MODULE + 0.02);             // 3 sur 9 m, 2 sur 6 m
@@ -375,18 +399,30 @@ function construire() {
   // cadres
   const gCadres = new THREE.Group(); monde.add(gCadres);
   const yC = BAS + H_CADRE / 2;
-  const nCL = nL * 3, nCP = nP * 3, milieu = (nCL - 1) / 2;   // cadres de 992 : 15 par grand côté, 6 par petit côté
-  for (let i = 0; i < nCL; i++) for (const s of [1, -1]) {
-    const carre = etat.carres && i === milieu;
-    const c = cadre(CADRE, carre ? CADRE : H_CADRE); c.position.set(-L / 2 + CADRE * (i + 0.5), yC, s * (W / 2 - EP / 2)); gCadres.add(c);
-    if (carre) for (const f of [1, -1]) {   // panneau blanc au logo sur les deux faces du cadre carré
-      const pan = new THREE.Mesh(new THREE.PlaneGeometry(CADRE, CADRE), mBlanc); pan.position.set(c.position.x, yC, c.position.z + f * (EP / 2 + 0.012)); pan.rotation.y = f === 1 ? 0 : Math.PI;
-      const lg = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.8 / RATIO_LOGO), mLogo); lg.position.set(c.position.x, yC, c.position.z + f * (EP / 2 + 0.016)); lg.rotation.y = pan.rotation.y;
-      gCadres.add(pan, lg);
+  const nCL = nL * 3, nCP = nP * 3;   // cadres de 992 : 15 par grand côté, 6 par petit côté
+  // carrés 992 × 992 au logo : 2 sur le grand côté avant (pas celui de la réserve), 1 sur chaque petit côté
+  const iCarres = [3, nCL - 4], jCarre = nCP / 2, xCarre = (nCL / 2 - 3.5) * CADRE, zCarre = (jCarre + 0.5) * CADRE - W / 2;
+  const unCadre = (carre, dehors) => {
+    const c = cadre(CADRE, carre ? CADRE : H_CADRE);
+    if (!carre) return c;
+    for (const f of [1, -1]) {   // panneau blanc au logo sur les deux faces
+      const pan = new THREE.Mesh(new THREE.PlaneGeometry(CADRE, CADRE), mBlanc); pan.position.z = f * (EP / 2 + 0.012); pan.rotation.y = f === 1 ? 0 : Math.PI;
+      const lg = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.8 / RATIO_LOGO), mLogo); lg.position.z = f * (EP / 2 + 0.016); lg.rotation.y = pan.rotation.y;
+      c.add(pan, lg);
     }
+    // spot à bras posé sur le dessus du cadre, côté allée, qui éclaire le logo
+    const bras = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.42), mNoir); bras.position.set(0, CADRE / 2 + 0.03, dehors * 0.21);
+    const pied = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.05), mNoir); pied.position.set(0, CADRE / 2 + 0.02, 0);
+    const tete = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.035, 0.07), mNoir); tete.position.set(0, CADRE / 2 + 0.02, dehors * 0.42); tete.rotation.x = dehors * 0.5;
+    const led = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.008, 0.05), new THREE.MeshBasicMaterial({ color: 0xfff6e0 })); led.position.set(0, CADRE / 2 - 0.002, dehors * 0.41); led.rotation.x = dehors * 0.5;
+    c.add(bras, pied, tete, led);
+    return c;
+  };
+  for (let i = 0; i < nCL; i++) for (const s of [1, -1]) {
+    const c = unCadre(etat.carres && s === 1 && iCarres.includes(i), 1); c.position.set(-L / 2 + CADRE * (i + 0.5), yC, s * (W / 2 - EP / 2)); gCadres.add(c);
   }
   for (let j = 0; j < nCP; j++) for (const s of [1, -1]) {
-    const c = cadre(CADRE); c.rotation.y = Math.PI / 2; c.position.set(s * (L / 2 - EP / 2), yC, -W / 2 + CADRE * (j + 0.5)); gCadres.add(c);
+    const c = unCadre(etat.carres && j === jCarre, s); c.rotation.y = Math.PI / 2; c.position.set(s * (L / 2 - EP / 2), yC, -W / 2 + CADRE * (j + 0.5)); gCadres.add(c);
   }
 
   // tissus
@@ -400,21 +436,22 @@ function construire() {
   };
   groupes.tissu = new THREE.Group(); groupes.tissuInt = new THREE.Group();
   const cL = [-L / 2 + 2.2, L / 2 - 2.2];
+  const tA = etat.carres ? [-xCarre, xCarre] : [], tZ = k => etat.carres ? [k * zCarre] : [];   // position des carrés le long de chaque face
   if (etat.visuel) groupes.tissu.add(
-    pose(visuelFace(L, 'grand', 'fr'), 'avant', true),
+    pose(visuelFace(L, 'grand', 'fr', tA), 'avant', true),
     pose(visuelFace(L, 'grand', 'en'), 'arriere', true),
-    pose(visuelFace(W, 'petit', 'en'), 'droite', true),
-    pose(visuelFace(W, 'petit', 'fr'), 'gauche', true));
+    pose(visuelFace(W, 'petit', 'en', tZ(-1)), 'droite', true),
+    pose(visuelFace(W, 'petit', 'fr', tZ(1)), 'gauche', true));
   else groupes.tissu.add(
     pose(habillage(L, cL, L / 2 - 0.35), 'avant', true),
     pose(habillage(L, cL, -L / 2 + 0.35), 'arriere', true),
     pose(habillage(W, [0], -W / 2 + 0.35), 'droite', true),
     pose(habillage(W, [0], W / 2 - 0.35), 'gauche', true));
   if (etat.visuel) groupes.tissuInt.add(   // à l'intérieur, la langue est inversée : on voit toujours les deux
-    pose(visuelFace(L - 2 * EP, 'grand', 'en'), 'avant', false),
+    pose(visuelFace(L - 2 * EP, 'grand', 'en', tA), 'avant', false),
     pose(visuelFace(L - 2 * EP, 'grand', 'fr'), 'arriere', false),
-    pose(visuelFace(W - 2 * EP, 'petit', 'fr'), 'droite', false),
-    pose(visuelFace(W - 2 * EP, 'petit', 'en'), 'gauche', false));
+    pose(visuelFace(W - 2 * EP, 'petit', 'fr', tZ(1)), 'droite', false),
+    pose(visuelFace(W - 2 * EP, 'petit', 'en', tZ(-1)), 'gauche', false));
   else groupes.tissuInt.add(
     pose(habillage(L - 2 * EP, [0], null), 'avant', false),
     pose(habillage(L - 2 * EP, [0], null), 'arriere', false),
@@ -439,7 +476,7 @@ function construire() {
   groupes.spots = new THREE.Group(); monde.add(groupes.spots);
   const posSpots = [];
   for (let i = 0; i < nL; i++) for (const s of [1, -1]) posSpots.push([-L / 2 + MODULE * (i + 0.5), s * (W / 2 - EP - 0.06), 0, -s]);
-  for (const s of [1, -1]) posSpots.push([s * (L / 2 - EP - 0.06), 0, -s, 0]);
+  for (const s of [1, -1]) posSpots.push([s * (L / 2 - EP - 0.06), etat.carres ? -0.5 : 0, -s, 0]);
   const mLentille = new THREE.MeshBasicMaterial({ color: 0xfff6e0 });
   const gSpot = new THREE.CylinderGeometry(0.08, 0.11, 0.2, 16);
   for (const [x, z, dx, dz] of posSpots) {
@@ -583,11 +620,13 @@ function construire() {
 
   // chiffres
   const nCadres = 2 * (nCL + nCP), dev = 2 * (L + W), surf = dev * H_CADRE;
-  const poids = nCadres * 3.07 + (etat.carres ? 2 * 3.1 : 0) + nCadres * 2 * 0.17 + surf * 0.3 + posSpots.length * 1.5 + points.length * 0.3;
+  const poids = nCadres * 3.07 + (etat.carres ? 4 * 3.1 + 4 * 0.6 : 0) + nCadres * 2 * 0.17 + surf * 0.3 + posSpots.length * 1.5 + points.length * 0.3;
   const fr = (n, d = 2) => n.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
   document.getElementById('k-dim').textContent = fr(L) + ' × ' + fr(W) + ' m';
   document.getElementById('k-dev').textContent = fr(dev, 1) + ' m';
-  document.getElementById('k-cadres').textContent = etat.carres ? (nCadres - 2) + ' + 2 carrés' : nCadres;
+  document.getElementById('k-cadres').textContent = etat.carres ? (nCadres - 4) + ' + 4 carrés' : nCadres;
+  const pb = VERIF.filter(v => v.x0 < 0 || v.x1 > v.w || v.trous.some(([a, b]) => v.x0 < b && v.x1 > a)).map(v => v.t);
+  document.body.dataset.verif = VERIF.length + ' textes, ' + (pb.length ? 'COUPÉS : ' + pb.join(' | ') : 'aucun sous un carré');
   document.getElementById('k-pom').textContent = nCadres * 2;
   document.getElementById('k-points').textContent = points.length;
   document.getElementById('k-tissu').textContent = fr(surf, 1) + ' m²';
