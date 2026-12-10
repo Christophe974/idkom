@@ -74,9 +74,7 @@
   <label class="coche"><input type="checkbox" id="c-spots" checked> Spots LED sur la ceinture</label>
   <label class="coche"><input type="checkbox" id="c-cotes" checked> Cotes</label>
   <label class="coche"><input type="checkbox" id="c-gens" checked> Personnages (1,75 m)</label>
-  <label class="coche"><input type="checkbox" id="c-reserve" checked> Réserve 2,5 × 1,5 m, deux écrans</label>
   <label class="coche"><input type="checkbox" id="c-machines" checked> Machines et mobilier d'EYS (volumes indicatifs)</label>
-  <label class="coche" id="l-carres"><input type="checkbox" id="c-carres" checked> 6 logos EYS éclairés sur la ceinture</label>
 </div>
 
 <div id="tel" aria-label="Téléphone du commercial">
@@ -493,10 +491,13 @@ function construire() {
   }
   // porte beMatrix sur le petit côté gris : cadre de porte 992 × 2480, poignée et clavier à code
   const xP = RL / 2 + 0.012, mTrait = new THREE.LineBasicMaterial({ color: 0xd9dcdf });
-  const cp = [[xP, 0.02, -0.496], [xP, 2.48, -0.496], [xP, 2.48, 0.496], [xP, 0.02, 0.496], [xP, 0.02, -0.496]];
-  const poignee = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.14), mAlu); poignee.position.set(xP + 0.03, 1.05, 0.36);
-  const clavier = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.12, 0.07), mNoir); clavier.position.set(xP + 0.01, 1.25, 0.36);
-  const eP = etiquette('porte', 0.22); eP.position.set(xP + 0.05, 1.9, 0);
+  // petit côté de 1,5 m = porte de 992 côté stand + un cadre de 496 : la porte n'est pas centrée
+  const zP0 = RP / 2 - 0.992, zP1 = RP / 2;
+  const cp = [[xP, 0.02, zP0], [xP, 2.48, zP0], [xP, 2.48, zP1], [xP, 0.02, zP1], [xP, 0.02, zP0]];
+  groupes.reserve.add(ligne([[xP, 0.02, zP0], [xP, RH, zP0]], mTrait));   // joint du cadre de 496
+  const poignee = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.14), mAlu); poignee.position.set(xP + 0.03, 1.05, zP1 - 0.14);
+  const clavier = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.12, 0.07), mNoir); clavier.position.set(xP + 0.01, 1.25, zP1 - 0.14);
+  const eP = etiquette('porte', 0.22); eP.position.set(xP + 0.05, 1.9, (zP0 + zP1) / 2);
   groupes.reserve.add(ligne(cp, mTrait), poignee, clavier);
   const eR = etiquette('réserve 2,5 × 1,5 m, haut 3,50 m', 0.26); eR.position.set(0, RH + 0.3, 0);
   const eE = etiquette('écran 2,5 × 1,5 m', 0.24); eE.position.set(0, RB + RE / 2 - 0.55, RP / 2 + 0.05);
@@ -637,7 +638,7 @@ document.querySelectorAll('[data-prof]').forEach(b => b.addEventListener('click'
   vue(document.querySelector('[data-vue].actif')?.dataset.vue || 'troisquarts');
 }));
 document.querySelectorAll('[data-vue]').forEach(b => b.addEventListener('click', () => vue(b.dataset.vue)));
-[['c-tissu', 'tissu'], ['c-tissu-int', 'tissuInt'], ['c-spots', 'spots'], ['c-cotes', 'cotes'], ['c-gens', 'gens'], ['c-reserve', 'reserve'], ['c-machines', 'machines']]
+[['c-tissu', 'tissu'], ['c-tissu-int', 'tissuInt'], ['c-spots', 'spots'], ['c-cotes', 'cotes'], ['c-gens', 'gens'], ['c-machines', 'machines']]
   .forEach(([id, cle]) => { const c = document.getElementById(id); c.checked = etat[cle]; c.addEventListener('change', e => { etat[cle] = e.target.checked; appliquer(); }); });
 
 window.addEventListener('resize', () => {
@@ -663,7 +664,6 @@ imgLogo.onload = () => { peindreVignettes(0); construire(); };
 
 construire();
 vue('troisquarts');
-document.getElementById('c-carres').addEventListener('change', e => { etat.carres = e.target.checked; construire(); });
 window.__maquette = { etat, vue, construire, appliquer, envoyer, ecrans, visuelFace };
 let nImage = 0;
 renderer.setAnimationLoop(() => { const t = performance.now() / 1000; ecrans.forEach(e => peindre(e, t)); if (nImage++ % 45 === 0) peindreVignettes(t); controls.update(); renderer.render(scene, camera); });
