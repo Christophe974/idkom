@@ -71,6 +71,7 @@
   <h2>Show</h2>
   <label class="coche"><input type="checkbox" id="c-tissu" checked> Grey fabric, outer side</label>
   <label class="coche"><input type="checkbox" id="c-tissu-int"> Grey fabric, inner side</label>
+  <label class="coche"><input type="checkbox" id="c-tissu-res" checked> Storage room fabric</label>
   <label class="coche"><input type="checkbox" id="c-spots" checked> LED spotlights on the frame</label>
   <label class="coche"><input type="checkbox" id="c-cotes" checked> Dimensions</label>
   <label class="coche"><input type="checkbox" id="c-gens" checked> People (1.75 m)</label>
@@ -114,7 +115,7 @@ const CADRE = 0.992;            // m, cadre b62 496 × 992 (pas de cadres de 3 m
 const PLAFOND = 10.5;
 const GRIS = 0x53575A, ROUGE = 0xEA0029;
 
-const etat = { prof: 6, tissu: true, tissuInt: true, spots: true, cotes: true, gens: true, reserve: true, machines: true, carres: true, volumes: false, visuel: true };
+const etat = { prof: 6, tissu: true, tissuInt: true, tissuReserve: true, spots: true, cotes: true, gens: true, reserve: true, machines: true, carres: true, volumes: false, visuel: true };
 
 // ---------- rendu ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -498,7 +499,7 @@ function construire() {
   const socle = new THREE.Mesh(new THREE.BoxGeometry(RL, RB, RP), mTissu); socle.position.y = RB / 2; socle.castShadow = true;
   const corpsR = new THREE.Mesh(new THREE.BoxGeometry(RL, RE, RP), mTissu); corpsR.position.y = RB + RE / 2; corpsR.castShadow = true;
   const hautR = new THREE.Mesh(new THREE.BoxGeometry(RL, RT, RP), mTissu); hautR.position.y = RB + RE + RT / 2; hautR.castShadow = true;
-  groupes.reserve.add(socle, corpsR, hautR);
+  groupes.reserveTissu = new THREE.Group(); groupes.reserve.add(groupes.reserveTissu); groupes.reserveTissu.add(socle, corpsR, hautR);
   groupes.reserve.position.set(0, 0, -P / 2 + RP / 2);
   // logo EYS au-dessus de l'écran, lettres claires sur le bandeau sombre (comme sur leur stand)
   if (imgLogo.complete && imgLogo.naturalWidth) {
@@ -508,7 +509,7 @@ function construire() {
     gl.putImageData(d, 0, 0);
     const tl = new THREE.CanvasTexture(cl); tl.colorSpace = THREE.SRGBColorSpace; tl.anisotropy = 8;
     const hl = 0.5, lg = new THREE.Mesh(new THREE.PlaneGeometry(hl * RATIO_LOGO, hl), new THREE.MeshBasicMaterial({ map: tl, transparent: true }));
-    lg.position.set(0, 0.992 + 0.496, RP / 2 + 0.02); const lg2 = lg.clone(); lg2.position.set(0, RB + RE + RT / 2, -RP / 2 - 0.02); lg2.rotation.y = Math.PI; groupes.reserve.add(lg, lg2);
+    lg.position.set(0, 0.992 + 0.496, RP / 2 + 0.02); const lg2 = lg.clone(); lg2.position.set(0, RB + RE + RT / 2, -RP / 2 - 0.02); lg2.rotation.y = Math.PI; groupes.reserveTissu.add(lg, lg2);
     // petits côtés de la réserve : logo, activité et site, comme sur le stand précédent d'EYS
     const cc = document.createElement('canvas'); cc.width = 1200; cc.height = 900; const gc = cc.getContext('2d');
     gc.drawImage(cl, 250, 40, 700, 700 / RATIO_LOGO); gc.fillStyle = '#ffffff'; gc.textAlign = 'center';
@@ -519,13 +520,14 @@ function construire() {
     const tc = new THREE.CanvasTexture(cc); tc.colorSpace = THREE.SRGBColorSpace; tc.anisotropy = 8;
     for (const sc of [1, -1]) {   // côté porte : dans le mètre au-dessus de la porte ; autre côté : plus grand, à hauteur de regard
       const hc = sc === 1 ? 0.9 : 1.05, pc = new THREE.Mesh(new THREE.PlaneGeometry(hc * 4 / 3, hc), new THREE.MeshBasicMaterial({ map: tc, transparent: true }));
-      pc.rotation.y = sc * Math.PI / 2; pc.position.set(sc * (RL / 2 + 0.02), sc === 1 ? 2.48 + 0.496 : 2.25, 0); groupes.reserve.add(pc);
+      pc.rotation.y = sc * Math.PI / 2; pc.position.set(sc * (RL / 2 + 0.02), sc === 1 ? 2.48 + 0.496 : 2.25, 0); groupes.reserveTissu.add(pc);
     }
   }
   const mJoint = new THREE.LineBasicMaterial({ color: 0x9aa0a6, transparent: true, opacity: 0.35 });
   // joints des cadres de la réserve : cachés en vue complète, affichés quand on décoche le tissu (comme pour la ceinture)
   groupes.reserveCadres = new THREE.Group(); groupes.reserve.add(groupes.reserveCadres);
   const mCadreR = new THREE.LineBasicMaterial({ color: 0xd9dcdf });
+  { const v = new THREE.Mesh(new THREE.BoxGeometry(RL, RH, RP), new THREE.MeshBasicMaterial({ color: 0xbfc5cc, transparent: true, opacity: 0.1, depthWrite: false })); v.position.y = RH / 2; groupes.reserveCadres.add(v); }   // volume à peine visible derrière les cadres
   for (const s of [1, -1]) {
     // côté bar (s = 1) : l'écran est en haut, de 2 m à 3,5 m, au-dessus du bar ; côté voisin : écran de 1 m à 2,50 m
     const yc = s === 1 ? RH - RE / 2 : RB + RE / 2, y0 = -yc, y1 = RH - yc;
@@ -545,7 +547,7 @@ function construire() {
     for (const k of [1, 2]) fc.add(ligne([[-RL / 2 + k * 0.992, r0, 0.004], [-RL / 2 + k * 0.992, r1, 0.004]], mCadreR));
   }
   for (const s of [1, -1]) {   // petits côtés de 1,5 m, habillés sur toute la hauteur
-    const c = new THREE.Mesh(new THREE.BoxGeometry(0.01, RH, RP), mTissu); c.position.set(s * (RL / 2 + 0.005), RH / 2, 0); groupes.reserve.add(c);
+    const c = new THREE.Mesh(new THREE.BoxGeometry(0.01, RH, RP), mTissu); c.position.set(s * (RL / 2 + 0.005), RH / 2, 0); groupes.reserveTissu.add(c);
   }
   // porte beMatrix sur le petit côté gris : cadre de porte 992 × 2480, poignée et clavier à code
   const xP = RL / 2 + 0.012, mTrait = new THREE.LineBasicMaterial({ color: 0xd9dcdf });
@@ -665,7 +667,8 @@ function construire() {
 
 function appliquer() {
   groupes.tissu.visible = etat.tissu;
-  groupes.reserveCadres.visible = !etat.tissu;
+  groupes.reserveTissu.visible = etat.tissuReserve;
+  groupes.reserveCadres.visible = !etat.tissuReserve;
   groupes.tissuInt.visible = etat.tissuInt;
   groupes.spots.visible = etat.spots;
   groupes.cotes.visible = etat.cotes;
@@ -699,7 +702,7 @@ document.querySelectorAll('[data-prof]').forEach(b => b.addEventListener('click'
   vue(document.querySelector('[data-vue].actif')?.dataset.vue || 'troisquarts');
 }));
 document.querySelectorAll('[data-vue]').forEach(b => b.addEventListener('click', () => vue(b.dataset.vue)));
-[['c-tissu', 'tissu'], ['c-tissu-int', 'tissuInt'], ['c-spots', 'spots'], ['c-cotes', 'cotes'], ['c-gens', 'gens'], ['c-machines', 'machines']]
+[['c-tissu', 'tissu'], ['c-tissu-int', 'tissuInt'], ['c-tissu-res', 'tissuReserve'], ['c-spots', 'spots'], ['c-cotes', 'cotes'], ['c-gens', 'gens'], ['c-machines', 'machines']]
   .forEach(([id, cle]) => { const c = document.getElementById(id); c.checked = etat[cle]; c.addEventListener('change', e => { etat[cle] = e.target.checked; appliquer(); }); });
 
 window.addEventListener('resize', () => {
