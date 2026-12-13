@@ -455,20 +455,34 @@ function construire() {
     gAccroche.add(k, o, ligne([[x, HAUT + 0.12, z], [x, PLAFOND, z]], mCable));
   }
 
-  // spots LED, fixés en bas de la ceinture, côté intérieur
+  // spots LED à bras, fixés sur le rebord supérieur des cadres, côté intérieur (comme les lampes à bras beMatrix)
   groupes.spots = new THREE.Group(); monde.add(groupes.spots);
   const posSpots = [];
-  for (let i = 0; i < nL; i++) for (const s of [1, -1]) posSpots.push([-L / 2 + MODULE * (i + 0.5), s * (W / 2 - EP - 0.06), 0, -s]);
-  for (const s of [1, -1]) posSpots.push([s * (L / 2 - EP - 0.06), etat.carres ? -0.5 : 0, -s, 0]);
+  for (let i = 0; i < nL; i++) for (const s of [1, -1]) posSpots.push([-L / 2 + MODULE * (i + 0.5), s * (W / 2 - EP / 2), 0, -s]);
+  for (const s of [1, -1]) posSpots.push([s * (L / 2 - EP / 2), 0, -s, 0]);
   const mLentille = new THREE.MeshBasicMaterial({ color: 0xfff6e0 });
   const gSpot = new THREE.CylinderGeometry(0.08, 0.11, 0.2, 16);
   for (const [x, z, dx, dz] of posSpots) {
-    const corps = new THREE.Mesh(gSpot, mNoir); corps.position.set(x, BAS + 0.1, z); corps.rotation.set(dz * 0.5, 0, -dx * 0.5);
-    const feu = new THREE.SpotLight(0xfff1dc, 13, 14, 0.7, 0.75, 1.4);
-    feu.position.set(x, BAS + 0.05, z); feu.target.position.set(x + dx * 2.4, 0, z + dz * 2.4);
+    const B = 0.45, xs = x + dx * B, zs = z + dz * B, ys = HAUT + 0.05;   // bras de 45 cm vers l'intérieur, tête au bout
+    const pied = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.05, 0.06), mNoir); pied.position.set(x, HAUT + 0.025, z);
+    const bras = new THREE.Mesh(new THREE.BoxGeometry(dx ? B : 0.02, 0.02, dz ? B : 0.02), mNoir); bras.position.set(x + dx * B / 2, HAUT + 0.045, z + dz * B / 2);
+    const corps = new THREE.Mesh(gSpot, mNoir); corps.position.set(xs, ys - 0.06, zs); corps.rotation.set(dz * 0.5, 0, -dx * 0.5);
+    const feu = new THREE.SpotLight(0xfff1dc, 16, 16, 0.7, 0.75, 1.4);
+    feu.position.set(xs, ys - 0.15, zs); feu.target.position.set(xs + dx * 2.0, 0, zs + dz * 2.0);
     // lentille allumée ; pas de faisceau dessiné dans l'air (sans brume, on ne le voit pas en vrai)
-    const lentille = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 8), mLentille); lentille.position.set(x + dx * 0.05, BAS, z + dz * 0.05);
-    groupes.spots.add(corps, feu, feu.target, lentille);
+    const lentille = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 8), mLentille); lentille.position.set(xs + dx * 0.05, ys - 0.16, zs + dz * 0.05);
+    groupes.spots.add(pied, bras, corps, feu, feu.target, lentille);
+  }
+
+  // bandeau LED sous les cadres, sur tout le pourtour, au ras de la face extérieure (profilé alu + ruban LED continu)
+  const mBandeau = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const mHalo = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.22 });
+  for (const s of [1, -1]) {
+    const a = new THREE.Mesh(new THREE.BoxGeometry(L, 0.022, 0.022), mBandeau); a.position.set(0, BAS - 0.011, s * (W / 2 - 0.011));
+    const ah = new THREE.Mesh(new THREE.BoxGeometry(L + 0.03, 0.05, 0.05), mHalo); ah.position.copy(a.position);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.022, W), mBandeau); b.position.set(s * (L / 2 - 0.011), BAS - 0.011, 0);
+    const bh = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, W + 0.03), mHalo); bh.position.copy(b.position);
+    monde.add(a, ah, b, bh);
   }
 
   // personnages
