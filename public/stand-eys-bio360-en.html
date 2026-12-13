@@ -395,7 +395,7 @@ function construire() {
       if (milieu) { const lg = new THREE.Mesh(new THREE.PlaneGeometry(L_LOGO, L_LOGO / RATIO_LOGO), mLogo); lg.position.z = f * (EP / 2 + 0.016); lg.rotation.y = pan.rotation.y; c.add(lg); }
     }
     if (milieu) return c;   // les spots à bras sont sur les deux cadres de part et d'autre
-    // spot à bras posé sur le dessus du cadre, côté allée, qui éclaire le logo
+    // lampe à bras SAM Plus beMatrix posée sur le dessus du cadre, côté allée, qui éclaire le logo
     const bras = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.42), mNoir); bras.position.set(0, CADRE / 2 + 0.03, dehors * 0.21);
     const pied = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.05), mNoir); pied.position.set(0, CADRE / 2 + 0.02, 0);
     const tete = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.035, 0.07), mNoir); tete.position.set(0, CADRE / 2 + 0.02, dehors * 0.42); tete.rotation.x = dehors * 0.5;
@@ -417,7 +417,7 @@ function construire() {
       const lg = new THREE.Mesh(new THREE.PlaneGeometry(L_LOGO, L_LOGO / RATIO_LOGO), mLogo); lg.position.z = f * (EP / 2 + 0.016); lg.rotation.y = pan.rotation.y;
       p.add(pan, lg);
     }
-    for (const x of [-CADRE, CADRE]) {   // deux spots à bras, côté allée
+    for (const x of [-CADRE, CADRE]) {   // deux lampes à bras SAM Plus, côté allée
       const bras = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.42), mNoir); bras.position.set(x, CADRE / 2 + 0.03, s * 0.21);
       const pied = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.05), mNoir); pied.position.set(x, CADRE / 2 + 0.02, 0);
       const tete = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.035, 0.07), mNoir); tete.position.set(x, CADRE / 2 + 0.02, s * 0.42); tete.rotation.x = s * 0.5;
@@ -455,10 +455,10 @@ function construire() {
     gAccroche.add(k, o, ligne([[x, HAUT + 0.12, z], [x, PLAFOND, z]], mCable));
   }
 
-  // éclairage principal : 12 BIG Light beMatrix sur le rebord supérieur des cadres, côté intérieur (les lampes à bras SAM restent pour les logos)
+  // éclairage principal : 10 BIG Light beMatrix (un set de 10 : 4 par grand côté, 1 par petit côté) sur le rebord supérieur des cadres, côté intérieur (les lampes à bras SAM restent pour les logos)
   groupes.spots = new THREE.Group(); monde.add(groupes.spots);
   const posSpots = [];
-  for (let i = 0; i < nL; i++) for (const s of [1, -1]) posSpots.push([-L / 2 + MODULE * (i + 0.5), s * (W / 2 - EP / 2), 0, -s]);
+  for (let i = 0; i < 4; i++) for (const s of [1, -1]) posSpots.push([-L / 2 + L * (i + 0.5) / 4, s * (W / 2 - EP / 2), 0, -s]);   // 4 par grand côté
   for (const s of [1, -1]) posSpots.push([s * (L / 2 - EP / 2), 0, -s, 0]);
   const mLentille = new THREE.MeshBasicMaterial({ color: 0xfff6e0 });
   const gSpot = new THREE.CylinderGeometry(0.08, 0.11, 0.2, 16);
