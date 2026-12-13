@@ -383,16 +383,18 @@ function construire() {
   const gCadres = new THREE.Group(); monde.add(gCadres);
   const yC = BAS + H_CADRE / 2;
   const nCL = nL * 3, nCP = nP * 3;   // cadres de 992 : 15 par grand côté, 6 par petit côté
-  // carrés 992 × 992 au logo : 2 sur le grand côté avant (pas celui de la réserve), 1 sur chaque petit côté
+  // panneaux blancs au logo, larges de 3 cadres (2,976 m) : 2 par grand côté, 1 par petit côté ; logo de 2,20 m de large (demande d'EYS : au moins 2 m)
+  const L_LOGO = 2.2;
   const iCarres = [3, nCL - 4], jCarre = nCP / 2, xCarre = (nCL / 2 - 3.5) * CADRE, zCarre = (jCarre + 0.5) * CADRE - W / 2;
-  const unCadre = (carre, dehors) => {
+  const unCadre = (carre, dehors, milieu) => {   // carre : le cadre porte le panneau blanc ; milieu : c'est celui du centre, qui porte le logo
     const c = cadre(CADRE, carre ? CADRE : H_CADRE);
     if (!carre) return c;
     for (const f of [1, -1]) {   // panneau blanc au logo sur les deux faces
       const pan = new THREE.Mesh(new THREE.PlaneGeometry(CADRE, CADRE), mBlanc); pan.position.z = f * (EP / 2 + 0.012); pan.rotation.y = f === 1 ? 0 : Math.PI;
-      const lg = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.8 / RATIO_LOGO), mLogo); lg.position.z = f * (EP / 2 + 0.016); lg.rotation.y = pan.rotation.y;
-      c.add(pan, lg);
+      c.add(pan);
+      if (milieu) { const lg = new THREE.Mesh(new THREE.PlaneGeometry(L_LOGO, L_LOGO / RATIO_LOGO), mLogo); lg.position.z = f * (EP / 2 + 0.016); lg.rotation.y = pan.rotation.y; c.add(lg); }
     }
+    if (milieu) return c;   // les spots à bras sont sur les deux cadres de part et d'autre
     // spot à bras posé sur le dessus du cadre, côté allée, qui éclaire le logo
     const bras = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.42), mNoir); bras.position.set(0, CADRE / 2 + 0.03, dehors * 0.21);
     const pied = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.05), mNoir); pied.position.set(0, CADRE / 2 + 0.02, 0);
@@ -402,10 +404,10 @@ function construire() {
     return c;
   };
   for (let i = 0; i < nCL; i++) for (const s of [1, -1]) {
-    const c = unCadre(etat.carres && iCarres.includes(i), s); c.position.set(-L / 2 + CADRE * (i + 0.5), yC, s * (W / 2 - EP / 2)); gCadres.add(c);
+    const c = unCadre(etat.carres && iCarres.some(k => Math.abs(k - i) <= 1), s, iCarres.includes(i)); c.position.set(-L / 2 + CADRE * (i + 0.5), yC, s * (W / 2 - EP / 2)); gCadres.add(c);
   }
   for (let j = 0; j < nCP; j++) for (const s of [1, -1]) {
-    const c = unCadre(etat.carres && j === jCarre, s); c.rotation.y = Math.PI / 2; c.position.set(s * (L / 2 - EP / 2), yC, -W / 2 + CADRE * (j + 0.5)); gCadres.add(c);
+    const c = unCadre(etat.carres && Math.abs(j - jCarre) <= 1, s, j === jCarre); c.rotation.y = Math.PI / 2; c.position.set(s * (L / 2 - EP / 2), yC, -W / 2 + CADRE * (j + 0.5)); gCadres.add(c);
   }
 
   // tissus
@@ -595,7 +597,7 @@ function construire() {
   groupes.cotes.add(e1, e2, e3, e4, e5);
 
   // poids estimé (plus affiché) : cadre 992 × 992 environ 4,1 kg (estimé), connecteur 0,17 kg, tissu 0,3 kg/m², spot 1,5 kg, spot à bras 0,6 kg, kit 0,3 kg
-  const nCadres = 2 * (nCL + nCP), dev = 2 * (L + W), nLogos = etat.carres ? 6 : 0;
+  const nCadres = 2 * (nCL + nCP), dev = 2 * (L + W), nLogos = etat.carres ? 12 : 0;   // 2 spots à bras par logo
   const m2Tissu = 2 * dev * H_CADRE;
   const poids = nCadres * 4.1 + nCadres * 2 * 0.17 + m2Tissu * 0.3 + posSpots.length * 1.5 + nLogos * 0.6 + points.length * 0.3;
   document.body.dataset.poids = nCadres + ' cadres, ' + poids.toFixed(1) + ' kg, tissu ' + m2Tissu.toFixed(1) + ' m², ' + points.length + ' points';
