@@ -448,12 +448,16 @@ function construire() {
   for (let i = 0; i <= nL; i++) for (const s of [1, -1]) points.push([-L / 2 + i * MODULE + (i === 0 ? EP / 2 : i === nL ? -EP / 2 : 0), s * (W / 2 - EP / 2)]);
   for (let j = 1; j < nP; j++) for (const s of [1, -1]) points.push([s * (L / 2 - EP / 2), -W / 2 + j * MODULE]);
   const gAccroche = new THREE.Group(); monde.add(gAccroche);
-  const gKit = new THREE.CylinderGeometry(0.018, 0.018, 0.09, 10);
-  const gOeil = new THREE.TorusGeometry(0.022, 0.006, 8, 16);
+  // kit de suspension sécurisé beMatrix 901 50 81, d'après la photo du fabricant : embout dans le trou D30 du cadre, collerette, bague moletée et œil M10 ; maillon rapide puis câble 901 50 80
+  const gCol = new THREE.CylinderGeometry(0.03, 0.03, 0.006, 16), gBague = new THREE.CylinderGeometry(0.024, 0.024, 0.036, 16), gTige = new THREE.CylinderGeometry(0.009, 0.009, 0.02, 8);
+  const gOeil = new THREE.TorusGeometry(0.02, 0.0065, 8, 18), gMaillon = new THREE.TorusGeometry(0.014, 0.004, 6, 12);
   for (const [x, z] of points) {
-    const k = new THREE.Mesh(gKit, mAlu); k.position.set(x, HAUT + 0.045, z);
-    const o = new THREE.Mesh(gOeil, mAlu); o.position.set(x, HAUT + 0.11, z);
-    gAccroche.add(k, o, ligne([[x, HAUT + 0.12, z], [x, PLAFOND, z]], mCable));
+    const col = new THREE.Mesh(gCol, mAlu); col.position.set(x, HAUT + 0.003, z);
+    const bague = new THREE.Mesh(gBague, mAlu); bague.position.set(x, HAUT + 0.024, z);
+    const tige = new THREE.Mesh(gTige, mAlu); tige.position.set(x, HAUT + 0.052, z);
+    const o = new THREE.Mesh(gOeil, mAlu); o.position.set(x, HAUT + 0.082, z);
+    const ma = new THREE.Mesh(gMaillon, mAlu); ma.position.set(x, HAUT + 0.112, z); ma.rotation.y = Math.PI / 2; ma.scale.y = 1.6;
+    gAccroche.add(col, bague, tige, o, ma, ligne([[x, HAUT + 0.13, z], [x, PLAFOND, z]], mCable));
   }
 
   // éclairage principal : 10 BIG Light beMatrix (un set de 10 : 4 par grand côté, 1 par petit côté) sur le rebord supérieur des cadres, côté intérieur (les lampes à bras SAM restent pour les logos)
