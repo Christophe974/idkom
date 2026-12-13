@@ -492,7 +492,7 @@ function construire() {
   [[-1.6, P / 2 + 1.3, 0x2c2f33], [-1.0, P / 2 + 1.6, 0x4a4e53], [0.5, 1.0, 0x2c2f33], [1.1, 1.2, 0x6b7076], [5.6, 0.5, 0x3a3d41], [-5.0, 0.3, 0x4a4e53]]
     .forEach(([x, z, t]) => groupes.gens.add(personnage(x, z, t)));
 
-  // réserve 2,5 × 1,5 m (plan d'EYS), 3,5 m de haut (7 modules), contre un grand côté au milieu : 1 m de cadres beMatrix habillés en bas (cadre 992 × 2480 couché), un écran LED de 2,5 × 1,5 m de 1 m à 2,50 m sur chaque grande face, 1 m de cadres au-dessus (2 cadres 992 × 992 + 1 cadre 496 × 992)
+  // réserve 2,5 × 1,5 m (plan d'EYS), 3,5 m de haut (7 modules), contre un grand côté au milieu : 1 m de cadres beMatrix habillés en bas (cadre 992 × 2480 couché), côté voisin un écran LED de 2,5 × 1,5 m de 1 m à 2,50 m avec 1 m de cadres au-dessus (2 cadres 992 × 992 + 1 cadre 496 × 992) ; côté bar cette rangée passe sous l'écran, qui va de 2 m à 3,5 m
   groupes.reserve = new THREE.Group(); monde.add(groupes.reserve);
   const RL = 5 * 0.496, RP = 3 * 0.496, EL = 5 * 0.496, RB = 2 * 0.496, RE = 3 * 0.496, RT = 2 * 0.496, RH = RB + RE + RT;
   const socle = new THREE.Mesh(new THREE.BoxGeometry(RL, RB, RP), mTissu); socle.position.y = RB / 2; socle.castShadow = true;
@@ -508,7 +508,7 @@ function construire() {
     gl.putImageData(d, 0, 0);
     const tl = new THREE.CanvasTexture(cl); tl.colorSpace = THREE.SRGBColorSpace; tl.anisotropy = 8;
     const hl = 0.5, lg = new THREE.Mesh(new THREE.PlaneGeometry(hl * RATIO_LOGO, hl), new THREE.MeshBasicMaterial({ map: tl, transparent: true }));
-    lg.position.set(0, RB + RE + RT / 2, RP / 2 + 0.02); const lg2 = lg.clone(); lg2.position.z = -RP / 2 - 0.02; lg2.rotation.y = Math.PI; groupes.reserve.add(lg, lg2);
+    lg.position.set(0, 0.992 + 0.496, RP / 2 + 0.02); const lg2 = lg.clone(); lg2.position.set(0, RB + RE + RT / 2, -RP / 2 - 0.02); lg2.rotation.y = Math.PI; groupes.reserve.add(lg, lg2);
     // petits côtés de la réserve : logo, activité et site, comme sur le stand précédent d'EYS
     const cc = document.createElement('canvas'); cc.width = 1200; cc.height = 900; const gc = cc.getContext('2d');
     gc.drawImage(cl, 250, 40, 700, 700 / RATIO_LOGO); gc.fillStyle = '#ffffff'; gc.textAlign = 'center';
@@ -523,20 +523,26 @@ function construire() {
     }
   }
   const mJoint = new THREE.LineBasicMaterial({ color: 0x9aa0a6, transparent: true, opacity: 0.35 });
+  // joints des cadres de la réserve : cachés en vue complète, affichés quand on décoche le tissu (comme pour la ceinture)
+  groupes.reserveCadres = new THREE.Group(); groupes.reserve.add(groupes.reserveCadres);
+  const mCadreR = new THREE.LineBasicMaterial({ color: 0xd9dcdf });
   for (const s of [1, -1]) {
-    const f = new THREE.Group(); f.position.set(0, RB + RE / 2, s * (RP / 2)); f.rotation.y = s === 1 ? 0 : Math.PI; groupes.reserve.add(f);
+    // côté bar (s = 1) : l'écran est en haut, de 2 m à 3,5 m, au-dessus du bar ; côté voisin : écran de 1 m à 2,50 m
+    const yc = s === 1 ? RH - RE / 2 : RB + RE / 2, y0 = -yc, y1 = RH - yc;
+    const f = new THREE.Group(); f.position.set(0, yc, s * (RP / 2)); f.rotation.y = s === 1 ? 0 : Math.PI; groupes.reserve.add(f);
+    const fc = new THREE.Group(); fc.position.copy(f.position); fc.rotation.copy(f.rotation); groupes.reserveCadres.add(fc);
     {   // deux écrans, un par grande face, qui diffusent le même contenu
     const dalle = new THREE.Mesh(new THREE.BoxGeometry(EL, RE, 0.08), mNoir); dalle.position.z = -0.04; f.add(dalle);
     const img = new THREE.Mesh(new THREE.PlaneGeometry(EL, RE), new THREE.MeshBasicMaterial({ map: ecrans[s === 1 ? 0 : 1].tex })); img.position.z = 0.002; f.add(img);
     for (let k = 1; k < 5; k++) f.add(ligne([[-EL / 2 + k * 0.496, -RE / 2, 0.003], [-EL / 2 + k * 0.496, RE / 2, 0.003]], mJoint));
     for (let k = 1; k < 3; k++) f.add(ligne([[-EL / 2, -RE / 2 + k * 0.496, 0.003], [EL / 2, -RE / 2 + k * 0.496, 0.003]], mJoint));
     }
-    const bas = new THREE.Mesh(new THREE.PlaneGeometry(RL, 0.022), mBlanc); bas.position.set(0, -RE / 2 - RB + 0.075, 0.003); f.add(bas);
-    // cadres de la grande face : un 992 × 2480 couché sous l'écran ; au-dessus, deux 992 × 992 et un 496 × 992 debout
-    const mCadreR = new THREE.LineBasicMaterial({ color: 0xd9dcdf });
-    f.add(ligne([[-RL / 2, -RE / 2 - RB + 0.004, 0.004], [RL / 2, -RE / 2 - RB + 0.004, 0.004], [RL / 2, RE / 2 + RT, 0.004], [-RL / 2, RE / 2 + RT, 0.004], [-RL / 2, -RE / 2 - RB + 0.004, 0.004]], mCadreR));
-    f.add(ligne([[-RL / 2, -RE / 2, 0.004], [RL / 2, -RE / 2, 0.004]], mCadreR), ligne([[-RL / 2, RE / 2, 0.004], [RL / 2, RE / 2, 0.004]], mCadreR));
-    for (const k of [1, 2]) f.add(ligne([[-RL / 2 + k * 0.992, RE / 2, 0.004], [-RL / 2 + k * 0.992, RE / 2 + RT, 0.004]], mCadreR));
+    const bas = new THREE.Mesh(new THREE.PlaneGeometry(RL, 0.022), mBlanc); bas.position.set(0, y0 + 0.075, 0.003); f.add(bas);
+    // cadres : un 992 × 2480 couché au sol, et une rangée de deux 992 × 992 + un 496 × 992 debout (sous l'écran côté bar, au-dessus de l'écran côté voisin)
+    fc.add(ligne([[-RL / 2, y0 + 0.004, 0.004], [RL / 2, y0 + 0.004, 0.004], [RL / 2, y1, 0.004], [-RL / 2, y1, 0.004], [-RL / 2, y0 + 0.004, 0.004]], mCadreR));
+    fc.add(ligne([[-RL / 2, y0 + 0.992, 0.004], [RL / 2, y0 + 0.992, 0.004]], mCadreR), ligne([[-RL / 2, -RE / 2, 0.004], [RL / 2, -RE / 2, 0.004]], mCadreR), ligne([[-RL / 2, RE / 2, 0.004], [RL / 2, RE / 2, 0.004]], mCadreR));
+    const r0 = s === 1 ? y0 + 0.992 : RE / 2, r1 = s === 1 ? -RE / 2 : y1;
+    for (const k of [1, 2]) fc.add(ligne([[-RL / 2 + k * 0.992, r0, 0.004], [-RL / 2 + k * 0.992, r1, 0.004]], mCadreR));
   }
   for (const s of [1, -1]) {   // petits côtés de 1,5 m, habillés sur toute la hauteur
     const c = new THREE.Mesh(new THREE.BoxGeometry(0.01, RH, RP), mTissu); c.position.set(s * (RL / 2 + 0.005), RH / 2, 0); groupes.reserve.add(c);
@@ -547,15 +553,15 @@ function construire() {
   const zP0 = RP / 2 - 0.992, zP1 = RP / 2;
   const cp = [[xP, 0.02, zP0], [xP, 2.48, zP0], [xP, 2.48, zP1], [xP, 0.02, zP1], [xP, 0.02, zP0]];
   // petits côtés : colonne de 992 (porte ou cadre 992 × 2480, puis un 992 × 992) et colonne de 496 (cadre 496 × 2480 puis 496 × 992)
-  for (const xs of [xP, -xP]) groupes.reserve.add(ligne([[xs, 0.02, zP0], [xs, RH, zP0]], mTrait), ligne([[xs, 2.48, -RP / 2], [xs, 2.48, RP / 2]], mTrait),
+  for (const xs of [xP, -xP]) groupes.reserveCadres.add(ligne([[xs, 0.02, zP0], [xs, RH, zP0]], mTrait), ligne([[xs, 2.48, -RP / 2], [xs, 2.48, RP / 2]], mTrait),
     ligne([[xs, 0.02, -RP / 2], [xs, RH, -RP / 2], [xs, RH, RP / 2], [xs, 0.02, RP / 2]], mTrait));
   const poignee = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.14), mAlu); poignee.position.set(xP + 0.03, 1.05, zP1 - 0.14);
   const clavier = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.12, 0.07), mNoir); clavier.position.set(xP + 0.01, 1.25, zP1 - 0.14);
   const eP = etiquette('porte', 0.22); eP.position.set(xP + 0.05, 1.9, (zP0 + zP1) / 2);
   groupes.reserve.add(ligne(cp, mTrait), poignee, clavier);
   const eR = etiquette('réserve 2,5 × 1,5 m, haut 3,50 m', 0.26); eR.position.set(0, RH + 0.3, 0);
-  const eE = etiquette('écran 2,5 × 1,5 m', 0.24); eE.position.set(0, RB + RE / 2 - 0.55, RP / 2 + 0.05);
-  const eS = etiquette('cadres 1 m', 0.24); eS.position.set(0, RB / 2, RP / 2 + 0.05);
+  const eE = etiquette('écran 2,5 × 1,5 m', 0.24); eE.position.set(0, RH - RE / 2 - 0.55, RP / 2 + 0.05);
+  const eS = etiquette('cadres 2 m', 0.24); eS.position.set(0, 1.25, RP / 2 + 0.05);
   groupes.reserveCotes = new THREE.Group(); groupes.reserveCotes.add(eR, eE, eS, eP); groupes.reserve.add(groupes.reserveCotes);
 
   // machines et mobilier d'EYS, positions relevées sur leur plan « BIO360 Montaj 2 » : volumes indicatifs, pas les vraies machines
@@ -659,6 +665,7 @@ function construire() {
 
 function appliquer() {
   groupes.tissu.visible = etat.tissu;
+  groupes.reserveCadres.visible = !etat.tissu;
   groupes.tissuInt.visible = etat.tissuInt;
   groupes.spots.visible = etat.spots;
   groupes.cotes.visible = etat.cotes;
