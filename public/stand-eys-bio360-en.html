@@ -509,7 +509,7 @@ function construire() {
     gl.putImageData(d, 0, 0);
     const tl = new THREE.CanvasTexture(cl); tl.colorSpace = THREE.SRGBColorSpace; tl.anisotropy = 8;
     const hl = 0.5, lg = new THREE.Mesh(new THREE.PlaneGeometry(hl * RATIO_LOGO, hl), new THREE.MeshBasicMaterial({ map: tl, transparent: true }));
-    lg.position.set(0, 0.992 + 0.496, RP / 2 + 0.02); const lg2 = lg.clone(); lg2.position.set(0, RB + RE + RT / 2, -RP / 2 - 0.02); lg2.rotation.y = Math.PI; groupes.reserveTissu.add(lg, lg2);
+    lg.position.set(0, 0.992 + 0.496, RP / 2 + 0.02); const lg2 = lg.clone(); lg2.position.set(0, 0.992 + 0.496, -RP / 2 - 0.02); lg2.rotation.y = Math.PI; groupes.reserveTissu.add(lg, lg2);
     // petits côtés de la réserve : logo, activité et site, comme sur le stand précédent d'EYS
     const cc = document.createElement('canvas'); cc.width = 1200; cc.height = 900; const gc = cc.getContext('2d');
     gc.drawImage(cl, 250, 40, 700, 700 / RATIO_LOGO); gc.fillStyle = '#ffffff'; gc.textAlign = 'center';
@@ -529,8 +529,8 @@ function construire() {
   const mCadreR = new THREE.LineBasicMaterial({ color: 0xd9dcdf });
   { const v = new THREE.Mesh(new THREE.BoxGeometry(RL, RH, RP), new THREE.MeshBasicMaterial({ color: 0xbfc5cc, transparent: true, opacity: 0.1, depthWrite: false })); v.position.y = RH / 2; groupes.reserveCadres.add(v); }   // volume à peine visible derrière les cadres
   for (const s of [1, -1]) {
-    // côté bar (s = 1) : l'écran est en haut, de 2 m à 3,5 m, au-dessus du bar ; côté voisin : écran de 1 m à 2,50 m
-    const yc = s === 1 ? RH - RE / 2 : RB + RE / 2, y0 = -yc, y1 = RH - yc;
+    // sur les deux grandes faces, l'écran est en haut, de 2 m à 3,5 m (au-dessus du bar côté stand)
+    const yc = RH - RE / 2, y0 = -yc, y1 = RH - yc;
     const f = new THREE.Group(); f.position.set(0, yc, s * (RP / 2)); f.rotation.y = s === 1 ? 0 : Math.PI; groupes.reserve.add(f);
     const fc = new THREE.Group(); fc.position.copy(f.position); fc.rotation.copy(f.rotation); groupes.reserveCadres.add(fc);
     {   // deux écrans, un par grande face, qui diffusent le même contenu
@@ -543,7 +543,7 @@ function construire() {
     // cadres : un 992 × 2480 couché au sol, et une rangée de deux 992 × 992 + un 496 × 992 debout (sous l'écran côté bar, au-dessus de l'écran côté voisin)
     fc.add(ligne([[-RL / 2, y0 + 0.004, 0.004], [RL / 2, y0 + 0.004, 0.004], [RL / 2, y1, 0.004], [-RL / 2, y1, 0.004], [-RL / 2, y0 + 0.004, 0.004]], mCadreR));
     fc.add(ligne([[-RL / 2, y0 + 0.992, 0.004], [RL / 2, y0 + 0.992, 0.004]], mCadreR), ligne([[-RL / 2, -RE / 2, 0.004], [RL / 2, -RE / 2, 0.004]], mCadreR), ligne([[-RL / 2, RE / 2, 0.004], [RL / 2, RE / 2, 0.004]], mCadreR));
-    const r0 = s === 1 ? y0 + 0.992 : RE / 2, r1 = s === 1 ? -RE / 2 : y1;
+    const r0 = y0 + 0.992, r1 = -RE / 2;
     for (const k of [1, 2]) fc.add(ligne([[-RL / 2 + k * 0.992, r0, 0.004], [-RL / 2 + k * 0.992, r1, 0.004]], mCadreR));
   }
   for (const s of [1, -1]) {   // petits côtés de 1,5 m, habillés sur toute la hauteur
@@ -689,6 +689,7 @@ function vue(nom) {
     dessous:     [[-5.5, 1.65, P / 2 - 1.2], [3.5, 4.3, -P / 2 + 0.8]],
     face:        [[0, 2.4, P / 2 + 19], [0, 2.7, 0]],
     dessus:      [[0, 27, 0.01], [0, 0, 0]],
+    arriere:     [[5, 2.4, -P / 2 - 8], [0, 2.4, 0]],   // sans bouton : sert au contrôle de la face côté voisin
   }[nom];
   camera.position.set(...v[0]); controls.target.set(...v[1]); controls.update();
   document.querySelectorAll('[data-vue]').forEach(b => b.classList.toggle('actif', b.dataset.vue === nom));
