@@ -520,16 +520,23 @@ function construire() {
     for (let k = 1; k < 3; k++) f.add(ligne([[-EL / 2, -RE / 2 + k * 0.496, 0.003], [EL / 2, -RE / 2 + k * 0.496, 0.003]], mJoint));
     }
     const bas = new THREE.Mesh(new THREE.PlaneGeometry(RL, 0.022), mBlanc); bas.position.set(0, -RE / 2 - RB + 0.075, 0.003); f.add(bas);
+    // cadres de la grande face : un 992 × 2480 couché sous l'écran ; au-dessus, deux 992 × 992 et un 496 × 992 debout
+    const mCadreR = new THREE.LineBasicMaterial({ color: 0xd9dcdf });
+    f.add(ligne([[-RL / 2, -RE / 2 - RB + 0.004, 0.004], [RL / 2, -RE / 2 - RB + 0.004, 0.004], [RL / 2, RE / 2 + RT, 0.004], [-RL / 2, RE / 2 + RT, 0.004], [-RL / 2, -RE / 2 - RB + 0.004, 0.004]], mCadreR));
+    f.add(ligne([[-RL / 2, -RE / 2, 0.004], [RL / 2, -RE / 2, 0.004]], mCadreR), ligne([[-RL / 2, RE / 2, 0.004], [RL / 2, RE / 2, 0.004]], mCadreR));
+    for (const k of [1, 2]) f.add(ligne([[-RL / 2 + k * 0.992, RE / 2, 0.004], [-RL / 2 + k * 0.992, RE / 2 + RT, 0.004]], mCadreR));
   }
   for (const s of [1, -1]) {   // petits côtés de 1,5 m, habillés sur toute la hauteur
-    const c = new THREE.Mesh(new THREE.BoxGeometry(0.01, RH, RP), s === 1 ? mTissu : mRouge); c.position.set(s * (RL / 2 + 0.005), RH / 2, 0); groupes.reserve.add(c);
+    const c = new THREE.Mesh(new THREE.BoxGeometry(0.01, RH, RP), mTissu); c.position.set(s * (RL / 2 + 0.005), RH / 2, 0); groupes.reserve.add(c);
   }
   // porte beMatrix sur le petit côté gris : cadre de porte 992 × 2480, poignée et clavier à code
   const xP = RL / 2 + 0.012, mTrait = new THREE.LineBasicMaterial({ color: 0xd9dcdf });
   // petit côté de 1,5 m = porte de 992 côté stand + un cadre de 496 : la porte n'est pas centrée
   const zP0 = RP / 2 - 0.992, zP1 = RP / 2;
   const cp = [[xP, 0.02, zP0], [xP, 2.48, zP0], [xP, 2.48, zP1], [xP, 0.02, zP1], [xP, 0.02, zP0]];
-  groupes.reserve.add(ligne([[xP, 0.02, zP0], [xP, RH, zP0]], mTrait));   // joint du cadre de 496
+  // petits côtés : colonne de 992 (porte ou cadre 992 × 2480, puis un 992 × 992) et colonne de 496 (cadre 496 × 2480 puis 496 × 992)
+  for (const xs of [xP, -xP]) groupes.reserve.add(ligne([[xs, 0.02, zP0], [xs, RH, zP0]], mTrait), ligne([[xs, 2.48, -RP / 2], [xs, 2.48, RP / 2]], mTrait),
+    ligne([[xs, 0.02, -RP / 2], [xs, RH, -RP / 2], [xs, RH, RP / 2], [xs, 0.02, RP / 2]], mTrait));
   const poignee = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.14), mAlu); poignee.position.set(xP + 0.03, 1.05, zP1 - 0.14);
   const clavier = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.12, 0.07), mNoir); clavier.position.set(xP + 0.01, 1.25, zP1 - 0.14);
   const eP = etiquette('porte', 0.22); eP.position.set(xP + 0.05, 1.9, (zP0 + zP1) / 2);
