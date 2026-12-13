@@ -509,6 +509,18 @@ function construire() {
     const tl = new THREE.CanvasTexture(cl); tl.colorSpace = THREE.SRGBColorSpace; tl.anisotropy = 8;
     const hl = 0.5, lg = new THREE.Mesh(new THREE.PlaneGeometry(hl * RATIO_LOGO, hl), new THREE.MeshBasicMaterial({ map: tl, transparent: true }));
     lg.position.set(0, RB + RE + RT / 2, RP / 2 + 0.02); const lg2 = lg.clone(); lg2.position.z = -RP / 2 - 0.02; lg2.rotation.y = Math.PI; groupes.reserve.add(lg, lg2);
+    // petits côtés de la réserve : logo, activité et site, comme sur le stand précédent d'EYS
+    const cc = document.createElement('canvas'); cc.width = 1200; cc.height = 900; const gc = cc.getContext('2d');
+    gc.drawImage(cl, 250, 40, 700, 700 / RATIO_LOGO); gc.fillStyle = '#ffffff'; gc.textAlign = 'center';
+    gc.font = '58px Helvetica Neue, Arial, sans-serif'; gc.fillText('Votre partenaire unique pour la', 600, 400);
+    gc.font = 'bold 62px Helvetica Neue, Arial, sans-serif'; gc.fillText('gestion des effluents d’élevage', 600, 490);
+    gc.fillStyle = '#e4002b'; gc.fillRect(520, 560, 160, 8); gc.fillStyle = '#ffffff';
+    gc.font = 'bold 78px Helvetica Neue, Arial, sans-serif'; gc.fillText('e-y-s.com', 600, 700);
+    const tc = new THREE.CanvasTexture(cc); tc.colorSpace = THREE.SRGBColorSpace; tc.anisotropy = 8;
+    for (const sc of [1, -1]) {   // côté porte : dans le mètre au-dessus de la porte ; autre côté : plus grand, à hauteur de regard
+      const hc = sc === 1 ? 0.9 : 1.05, pc = new THREE.Mesh(new THREE.PlaneGeometry(hc * 4 / 3, hc), new THREE.MeshBasicMaterial({ map: tc, transparent: true }));
+      pc.rotation.y = sc * Math.PI / 2; pc.position.set(sc * (RL / 2 + 0.02), sc === 1 ? 2.48 + 0.496 : 2.25, 0); groupes.reserve.add(pc);
+    }
   }
   const mJoint = new THREE.LineBasicMaterial({ color: 0x9aa0a6, transparent: true, opacity: 0.35 });
   for (const s of [1, -1]) {
