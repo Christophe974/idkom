@@ -443,10 +443,11 @@ function construire() {
   groupes.tissuInt.add(pose(uni(L - 2 * EP), 'avant', false), pose(uni(L - 2 * EP), 'arriere', false), pose(uni(W - 2 * EP), 'droite', false), pose(uni(W - 2 * EP), 'gauche', false));
   monde.add(groupes.tissu, groupes.tissuInt);
 
-  // points d'accroche : un toutes les trois jonctions de cadres, soit tous les 2,976 m (maximum beMatrix : 3 m)
-  const points = [];
-  for (let i = 0; i <= nL; i++) for (const s of [1, -1]) points.push([-L / 2 + i * MODULE + (i === 0 ? EP / 2 : i === nL ? -EP / 2 : 0), s * (W / 2 - EP / 2)]);
-  for (let j = 1; j < nP; j++) for (const s of [1, -1]) points.push([s * (L / 2 - EP / 2), -W / 2 + j * MODULE]);
+  // points d'accroche : 22, validés par le bureau technique beMatrix le 14 déc. 2026
+  // deux points par angle, un sur chaque côté à 248 mm de l'angle (maximum beMatrix : 279 mm), puis 6 points répartis par grand côté et 1 au milieu de chaque petit côté
+  const points = [], D_ANGLE = 0.248;
+  for (let i = 0; i < 8; i++) for (const s of [1, -1]) points.push([-L / 2 + D_ANGLE + i * (L - 2 * D_ANGLE) / 7, s * (W / 2 - EP / 2)]);
+  for (const z of [-W / 2 + D_ANGLE, 0, W / 2 - D_ANGLE]) for (const s of [1, -1]) points.push([s * (L / 2 - EP / 2), z]);
   const gAccroche = new THREE.Group(); monde.add(gAccroche);
   // kit de suspension sécurisé beMatrix 901 50 81, d'après la photo du fabricant : embout dans le trou D30 du cadre, collerette, bague moletée et œil M10 ; maillon rapide puis câble 901 50 80
   const gCol = new THREE.CylinderGeometry(0.03, 0.03, 0.006, 16), gBague = new THREE.CylinderGeometry(0.024, 0.024, 0.036, 16), gTige = new THREE.CylinderGeometry(0.009, 0.009, 0.02, 8);
