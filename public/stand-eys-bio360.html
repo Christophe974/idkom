@@ -482,16 +482,6 @@ function construire() {
     groupes.spots.add(pied, bras, tete, feu, feu.target);
   }
 
-  // bandeau LED sous les cadres, sur tout le pourtour, au ras de la face extérieure (profilé alu + ruban LED continu)
-  const mBandeau = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const mHalo = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.22 });
-  for (const s of [1, -1]) {
-    const a = new THREE.Mesh(new THREE.BoxGeometry(L, 0.022, 0.022), mBandeau); a.position.set(0, BAS - 0.011, s * (W / 2 - 0.011));
-    const ah = new THREE.Mesh(new THREE.BoxGeometry(L + 0.03, 0.05, 0.05), mHalo); ah.position.copy(a.position);
-    const b = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.022, W), mBandeau); b.position.set(s * (L / 2 - 0.011), BAS - 0.011, 0);
-    const bh = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, W + 0.03), mHalo); bh.position.copy(b.position);
-    monde.add(a, ah, b, bh);
-  }
 
   // personnages
   groupes.gens = new THREE.Group(); monde.add(groupes.gens);
