@@ -444,9 +444,9 @@ function construire() {
   monde.add(groupes.tissu, groupes.tissuInt);
 
   // points d'accroche : 22, validés par le bureau technique beMatrix le 14 déc. 2026
-  // deux points par angle, un sur chaque côté à 248 mm de l'angle (maximum beMatrix : 279 mm), puis 6 points répartis par grand côté et 1 au milieu de chaque petit côté
+  // d'après le schéma beMatrix : deux points par angle, un sur chaque côté à 248 mm de l'angle (maximum 279 mm), puis sur chaque grand côté un point au milieu d'un cadre sur deux (cadres 3, 5, 7, 9, 11, 13) et 1 au milieu de chaque petit côté
   const points = [], D_ANGLE = 0.248;
-  for (let i = 0; i < 8; i++) for (const s of [1, -1]) points.push([-L / 2 + D_ANGLE + i * (L - 2 * D_ANGLE) / 7, s * (W / 2 - EP / 2)]);
+  for (const x of [D_ANGLE, 2.5 * CADRE, 4.5 * CADRE, 6.5 * CADRE, 8.5 * CADRE, 10.5 * CADRE, 12.5 * CADRE, L - D_ANGLE]) for (const s of [1, -1]) points.push([-L / 2 + x, s * (W / 2 - EP / 2)]);
   for (const z of [-W / 2 + D_ANGLE, 0, W / 2 - D_ANGLE]) for (const s of [1, -1]) points.push([s * (L / 2 - EP / 2), z]);
   const gAccroche = new THREE.Group(); monde.add(gAccroche);
   // kit de suspension sécurisé beMatrix 901 50 81, d'après la photo du fabricant : embout dans le trou D30 du cadre, collerette, bague moletée et œil M10 ; maillon rapide puis câble 901 50 80
