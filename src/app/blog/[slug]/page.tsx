@@ -21,12 +21,38 @@ export async function generateMetadata({ params }: PageProps) {
   try {
     // notrack=true : évite de compter 2 vues par chargement (metadata + render).
     const article = await getBlogArticleBySlug(slug, { notrack: true });
+    const url = `https://www.idkom.fr/blog/${slug}`;
+    const shareTitle = article.meta_title || article.title;
+    const description = article.meta_description || article.excerpt;
+    const img = article.featured_image;
+    // Sans ce bloc, WhatsApp, LinkedIn et Facebook reprennent le titre, la description,
+    // l'adresse et l'image de la page d'accueil (openGraph du layout racine).
+    const images = img?.url
+      ? [{ url: img.url, width: img.width, height: img.height, alt: img.alt || article.title }]
+      : undefined;
     return {
       // Titre simple : le template racine ajoute « | iDkom » (évite le double « | iDkom »).
       // Priorité au meta_title CMS s'il est renseigné.
-      title: pageTitle(article.meta_title || article.title),
-      description: article.meta_description || article.excerpt,
-      alternates: { canonical: `https://www.idkom.fr/blog/${slug}` },
+      title: pageTitle(shareTitle),
+      description,
+      alternates: { canonical: url },
+      openGraph: {
+        title: shareTitle,
+        description,
+        url,
+        siteName: 'iDkom',
+        locale: 'fr_FR',
+        type: 'article',
+        publishedTime: article.published_at || undefined,
+        authors: article.author_name ? [article.author_name] : undefined,
+        ...(images ? { images } : {}),
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: shareTitle,
+        description,
+        ...(images ? { images: images.map((i) => i.url) } : {}),
+      },
     };
   } catch {
     return {
