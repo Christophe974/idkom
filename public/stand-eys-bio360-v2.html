@@ -487,7 +487,7 @@ function construire() {
 
   // personnages
   groupes.gens = new THREE.Group(); monde.add(groupes.gens);
-  [[-1.6, P / 2 + 1.3, 0x2c2f33], [-1.0, P / 2 + 1.6, 0x4a4e53], [0.5, 1.0, 0x2c2f33], [1.1, 1.2, 0x6b7076], [5.6, 0.5, 0x3a3d41], [-5.0, 0.3, 0x4a4e53]]
+  [[-1.6, P / 2 + 1.3, 0x2c2f33], [-1.0, P / 2 + 1.6, 0x4a4e53], [0.2, 2.0, 0x2c2f33], [0.8, 2.25, 0x6b7076], [5.6, 0.5, 0x3a3d41], [-5.0, 0.3, 0x4a4e53]]
     .forEach(([x, z, t]) => groupes.gens.add(personnage(x, z, t)));
 
   // réserve 2,5 × 1,5 m (plan d'EYS), 3,5 m de haut (7 modules), contre un grand côté au milieu : 1 m de cadres beMatrix habillés en bas (cadre 992 × 2480 couché), côté voisin un écran LED de 2,5 × 1,5 m de 1 m à 2,50 m avec 1 m de cadres au-dessus (2 cadres 992 × 992 + 1 cadre 496 × 992) ; côté bar cette rangée passe sous l'écran, qui va de 2 m à 3,5 m
