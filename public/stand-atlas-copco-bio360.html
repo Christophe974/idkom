@@ -122,13 +122,14 @@ function barre(g, w, h, d, x, y, z) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), alu);
   m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; g.add(m);
 }
-// Un cadre : deux montants, deux traverses, des traverses intermédiaires tous les 496.
+// Un cadre de 992 × 2480 d'un seul tenant : deux montants, une traverse en haut, une en bas.
 function cadre(cx, cz, enX, largeur = M) {
   const g = new THREE.Group();
   const p = 0.031, E = 0.05;   // un peu moins profond que le vrai profil, pour ne jamais affleurer sous la toile
   barre(g, p, H, E, -largeur / 2 + p / 2, H / 2, 0);
   barre(g, p, H, E, largeur / 2 - p / 2, H / 2, 0);
-  for (let i = 0; i <= 5; i++) barre(g, largeur - 2 * p, i === 0 || i === 5 ? p : 0.02, E, 0, i === 0 ? p / 2 : i === 5 ? H - p / 2 : i * 0.496, 0);
+  barre(g, largeur - 2 * p, p, E, 0, p / 2, 0);
+  barre(g, largeur - 2 * p, p, E, 0, H - p / 2, 0);
   g.position.set(cx, 0, cz);
   if (enX) g.rotation.y = Math.PI / 2;
   structure.add(g);
