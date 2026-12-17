@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Stand F52 · Atlas Copco / Lewa · BIO360 Europe 2027</title>
+<style>
+  /* Plein écran 3D : la scène occupe tout, les vues flottent en bas, le cartouche en haut à gauche */
+  :root {
+    --bg: #d6d7db; --card: rgba(255,255,255,.9); --ink: #1d1d22; --mut: #66666e; --line: rgba(20,20,30,.1);
+    --acc: #ff2d55; --on: #1d1d22; --onInk: #ffffff;
+    --f-ui: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  body { background: var(--bg); color: var(--ink); font: 14px/1.4 var(--f-ui); }
+  #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .top { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); display: flex; gap: 10px; align-items: flex-start; pointer-events: none; }
+  .card { background: var(--card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; pointer-events: auto; min-width: 0; }
+  .card b { display: block; font-size: 15px; }
+  .card span { color: var(--mut); font-size: 12px; }
+  .legend { margin-left: auto; max-width: 290px; font-size: 12px; }
+  .legend ul { margin: 6px 0 0; padding-left: 18px; }
+  .legend li::marker { color: var(--acc); }
+  .note { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(66px + env(safe-area-inset-bottom, 0px)); max-width: min(520px, calc(100% - 32px)); text-align: center; font-size: 13px; border-left: 3px solid var(--acc); display: none; }
+  .note.on { display: block; }
+  .views { position: fixed; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .views button, .views label { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--card); backdrop-filter: blur(10px); color: var(--ink); padding: 8px 13px; border-radius: 999px; cursor: pointer; user-select: none; }
+  .views button.on { background: var(--on); color: var(--onInk); border-color: var(--on); }
+  .views button:focus-visible, .views label:focus-within { outline: 2px solid var(--acc); outline-offset: 2px; }
+  .views label input { margin: 0 6px 0 0; accent-color: var(--acc); vertical-align: -1px; }
+  .sep { width: 1px; background: var(--line); margin: 4px 2px; }
+  @media (max-width: 720px) { .legend { display: none; } .views button, .views label { padding: 7px 10px; font-size: 12px; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/stand-eys/three.module.js",
+  "three/addons/controls/OrbitControls.js": "/stand-eys/OrbitControls.js"
+} }
+</script>
+</head>
+<body>
+<canvas id="c" aria-label="Maquette 3D du stand F52, à faire tourner à la souris ou au doigt"></canvas>
+
+<div class="top">
+  <div class="card">
+    <b>Stand F52 · Atlas Copco / Lewa</b>
+    <span>BIO360 Europe 2027 · Nantes · 9 × 3 m, 27 m² · hauteur 2,48 m</span>
+  </div>
+  <div class="card legend">
+    <b>Ce que montre la maquette</b>
+    <ul>
+      <li>Trois parois habillées de tissu imprimé, une toile par paroi, sans montant visible.</li>
+      <li>Mur du fond de 6,94 m d'un seul tenant.</li>
+      <li>Réserve de 2 × 1 m, porte à code.</li>
+      <li>Les visuels sont des emplacements : vos créations les remplacent.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card note" id="note">Arrière du stand : il n'est pas habillé. De ce côté, la structure en aluminium reste visible.</div>
+
+<div class="views" id="views">
+  <button data-v="allee" class="on">Depuis l'allée</button>
+  <button data-v="gauche">Côté réserve</button>
+  <button data-v="dessus">Vue de dessus</button>
+  <button data-v="arriere">Arrière du stand</button>
+  <span class="sep"></span>
+  <label><input type="checkbox" id="k-cotes" checked>Cotes</label>
+  <label><input type="checkbox" id="k-perso" checked>Personnage</label>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// Tout est en mètres, y vers le haut, l'allée du côté des z positifs.
+// Cotes tirées de la nomenclature beMatrix : cadres de 992 × 2480, profil de 62.
+const M = 0.992, H = 2.48, E = 0.062;
+const XG = -4.433, XD = 4.433;        // axes des retours gauche et droit
+const ZF = -1.488;                    // axe du mur du fond
+const ZA = 1.519;                     // bout des retours, côté allée
+const ZR = -0.434;                    // axe de la façade de la réserve
+const XP = -2.449;                    // axe de la porte de la réserve
+
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xd6d7db);
+scene.fog = new THREE.Fog(0xd6d7db, 22, 60);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI / 2 - 0.02;
+controls.minDistance = 2.5; controls.maxDistance = 28;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9a9aa6, 1.5));
+const soleil = new THREE.DirectionalLight(0xffffff, 1.5);
+soleil.position.set(3, 9, 7);
+soleil.castShadow = true;
+soleil.shadow.mapSize.set(2048, 2048);
+Object.assign(soleil.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 30 });
+soleil.shadow.bias = -0.0005;
+scene.add(soleil);
+
+// --- Sol du hall et moquette du stand
+const hall = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), new THREE.MeshStandardMaterial({ color: 0xc3c4c9, roughness: 1 }));
+hall.rotation.x = -Math.PI / 2; hall.receiveShadow = true; scene.add(hall);
+const moquette = new THREE.Mesh(new THREE.BoxGeometry(8.928, 0.012, ZA - (ZF - E / 2)), new THREE.MeshStandardMaterial({ color: 0x3a3d45, roughness: 1 }));
+moquette.position.set(0, 0.006, (ZA + ZF - E / 2) / 2); moquette.receiveShadow = true; scene.add(moquette);
+
+// --- Cadres en aluminium (ce qu'on voit là où il n'y a pas de tissu)
+const alu = new THREE.MeshStandardMaterial({ color: 0xd6d8dc, metalness: 0.15, roughness: 0.5 });
+const structure = new THREE.Group(); scene.add(structure);
+function barre(g, w, h, d, x, y, z) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), alu);
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; g.add(m);
+}
+// Un cadre : deux montants, deux traverses, des traverses intermédiaires tous les 496.
+function cadre(cx, cz, enX, largeur = M) {
+  const g = new THREE.Group();
+  const p = 0.031;
+  barre(g, p, H, E, -largeur / 2 + p / 2, H / 2, 0);
+  barre(g, p, H, E, largeur / 2 - p / 2, H / 2, 0);
+  for (let i = 0; i <= 5; i++) barre(g, largeur - 2 * p, i === 0 || i === 5 ? p : 0.02, E, 0, i === 0 ? p / 2 : i === 5 ? H - p / 2 : i * 0.496, 0);
+  g.position.set(cx, 0, cz);
+  if (enX) g.rotation.y = Math.PI / 2;
+  structure.add(g);
+}
+for (let i = 0; i < 9; i++) cadre(-3.968 + i * M, ZF, false);            // mur du fond
+for (const z of [-0.961, 0.031, 1.023]) { cadre(XG, z, true); cadre(XD, z, true); }  // retours
+cadre(-3.906, ZR, false); cadre(-2.914, ZR, false);                        // façade de la réserve
+cadre(XP, -0.961, true);                                                   // huisserie de la porte
+
+// --- Tissus : une toile par paroi, posée sur la face intérieure
+function toile(titre, sous, w, teinte) {
+  const cv = document.createElement("canvas");
+  cv.width = Math.round(512 * w / H * 2); cv.height = 1024;
+  const c = cv.getContext("2d");
+  const g = c.createLinearGradient(0, 0, cv.width, cv.height);
+  g.addColorStop(0, teinte[0]); g.addColorStop(1, teinte[1]);
+  c.fillStyle = g; c.fillRect(0, 0, cv.width, cv.height);
+  // grands aplats obliques, pour qu'on lise bien que le visuel court d'un bout à l'autre
+  c.globalAlpha = 0.16; c.fillStyle = "#ffffff";
+  for (let i = -2; i < 8; i++) { c.beginPath(); const x = i * cv.width / 5; c.moveTo(x, cv.height); c.lineTo(x + cv.width / 3, 0); c.lineTo(x + cv.width / 3 + cv.width / 12, 0); c.lineTo(x + cv.width / 12, cv.height); c.fill(); }
+  c.globalAlpha = 1; c.fillStyle = "#ffffff"; c.textAlign = "center"; c.textBaseline = "middle";
+  const t = Math.min(170, cv.width / (titre.length * 0.62));
+  c.font = `700 ${t}px -apple-system, Helvetica, Arial, sans-serif`; c.fillText(titre, cv.width / 2, cv.height * 0.44);
+  c.font = `400 ${Math.min(64, t * 0.42)}px -apple-system, Helvetica, Arial, sans-serif`; c.globalAlpha = 0.9; c.fillText(sous, cv.width / 2, cv.height * 0.44 + t * 0.85);
+  const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+  return tx;
+}
+const dos = new THREE.MeshStandardMaterial({ color: 0xf1f1f3, roughness: 1, emissive: 0x8a8a8e });
+// x, z = centre de la toile ; ry = orientation de sa face imprimée
+function tissu(titre, sous, w, x, z, ry, teinte) {
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(w, H), new THREE.MeshStandardMaterial({ map: toile(titre, sous, w, teinte), roughness: 0.95 }));
+  face.position.set(x, H / 2, z); face.rotation.y = ry; face.receiveShadow = true; scene.add(face);
+  const envers = new THREE.Mesh(new THREE.PlaneGeometry(w, H), dos);
+  envers.position.copy(face.position); envers.rotation.y = ry + Math.PI;
+  envers.translateZ(0.004); scene.add(envers);
+}
+const BLEU = ["#0f6fa8", "#0b4f7c"], BLEU2 = ["#1583bd", "#0e5f92"];
+const e = E / 2 + 0.012;
+tissu("VOTRE VISUEL", "mur du fond · 6,94 × 2,48 m · une seule toile", 6.82, (XP + E / 2 + XD - E / 2) / 2, ZF + e, 0, BLEU);
+tissu("VOTRE VISUEL", "2,98 × 2,48 m", ZA - (ZF + E / 2), XD - e, (ZA + ZF + E / 2) / 2, -Math.PI / 2, BLEU2);
+tissu("VOTRE VISUEL", "1,98 × 2,48 m", ZA - (ZR + E / 2), XG + e, (ZA + ZR + E / 2) / 2, Math.PI / 2, BLEU2);
+tissu("VOTRE VISUEL", "réserve · 1,98 × 2,48 m", 1.984, -3.41, ZR + e, 0, BLEU2);
+tissu("PORTE", "0,99 × 2,48 m", 0.93, XP + e, -0.961, Math.PI / 2, BLEU);
+
+// Poignée et clavier à code de la porte
+const noir = new THREE.MeshStandardMaterial({ color: 0x1d1d22, roughness: 0.5 });
+const poignee = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.13), noir); poignee.position.set(XP + e + 0.03, 1.05, -0.62); scene.add(poignee);
+const clavier = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.12, 0.07), noir); clavier.position.set(XP + e + 0.012, 1.22, -0.62); scene.add(clavier);
+
+// --- Enseignes en drapeau au bout des retours (recto verso)
+function enseigne(x) {
+  const cv = document.createElement("canvas"); cv.width = 512; cv.height = 252;
+  const c = cv.getContext("2d"); c.fillStyle = "#ffffff"; c.fillRect(0, 0, 512, 252);
+  c.fillStyle = "#0b4f7c"; c.font = "700 60px -apple-system, Helvetica, Arial, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("ENSEIGNE", 256, 110);
+  c.font = "400 34px -apple-system, Helvetica, Arial, sans-serif"; c.fillText("F52", 256, 180);
+  const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.MeshStandardMaterial({ map: tx, roughness: 0.8 });
+  const b = new THREE.Mesh(new THREE.BoxGeometry(0.489, 0.241, 0.01), [noir, noir, noir, noir, mat, mat]);
+  b.position.set(x, 2.356, ZA + 0.2445); b.rotation.y = Math.PI / 2; b.castShadow = true; scene.add(b);
+}
+enseigne(XG); enseigne(XD);
+
+// --- Éclairage : spots à bras en haut des parois
+const spots = new THREE.Group(); scene.add(spots);
+function spot(x, z, ry) {
+  const g = new THREE.Group();
+  const bras = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.32), noir); bras.position.set(0, 0.06, 0.16); g.add(bras);
+  const tete = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.035, 0.09), noir); tete.position.set(0, 0.05, 0.34); tete.rotation.x = 0.5; g.add(tete);
+  g.position.set(x, H, z); g.rotation.y = ry; spots.add(g);
+}
+for (const x of [-1.6, -0.2, 1.2, 2.6, 3.8]) spot(x, ZF, 0);
+for (const z of [-0.5, 0.9]) spot(XD, z, -Math.PI / 2);
+for (const z of [0.0, 1.0]) spot(XG, z, Math.PI / 2);
+spot(-3.41, ZR, 0);
+
+// --- Personnage, pour l'échelle (1,75 m)
+const perso = new THREE.Group();
+const gris = new THREE.MeshStandardMaterial({ color: 0x8d909a, roughness: 0.9 });
+const corps = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 1.05, 6, 14), gris); corps.position.y = 0.87; corps.castShadow = true; perso.add(corps);
+const tete = new THREE.Mesh(new THREE.SphereGeometry(0.115, 18, 14), gris); tete.position.y = 1.63; tete.castShadow = true; perso.add(tete);
+perso.position.set(3.1, 0, 0.9); scene.add(perso);
+
+// --- Cotes
+const cotes = new THREE.Group(); scene.add(cotes);
+const trait = new THREE.LineBasicMaterial({ color: 0xff2d55 });
+function cote(a, b, texte, decal) {
+  const pa = new THREE.Vector3(...a), pb = new THREE.Vector3(...b);
+  cotes.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([pa, pb]), trait));
+  const cv = document.createElement("canvas"); cv.width = 384; cv.height = 96;
+  const c = cv.getContext("2d");
+  c.fillStyle = "#ff2d55"; c.beginPath(); c.roundRect(4, 14, 376, 68, 34); c.fill();
+  c.fillStyle = "#ffffff"; c.font = "700 44px -apple-system, Helvetica, Arial, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(texte, 192, 50);
+  const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx }));
+  s.scale.set(0.9, 0.225, 1); s.position.copy(pa).lerp(pb, 0.5).add(new THREE.Vector3(...decal)); s.renderOrder = 10; cotes.add(s);
+}
+cote([-4.464, 0.02, ZA + 0.45], [4.464, 0.02, ZA + 0.45], "9 m", [0, 0.16, 0]);
+cote([-4.464 - 0.45, 0.02, ZF - E / 2], [-4.464 - 0.45, 0.02, ZA], "3 m", [0, 0.16, 0]);
+cote([4.464 + 0.12, 0, ZA], [4.464 + 0.12, H, ZA], "2,48 m", [0.5, 0, 0]);
+cote([-4.402, H + 0.12, ZR + 0.05], [-2.418, H + 0.12, ZR + 0.05], "réserve 2 × 1 m", [0, 0.2, 0]);
+
+// --- Vues
+const VUES = {
+  allee:   { p: [1.6, 2.6, 11.2],  t: [0, 1.15, -0.3] },
+  gauche:  { p: [3.6, 2.2, 5.6],   t: [-2.6, 1.1, -0.8] },
+  dessus:  { p: [0, 13.5, 0.6],    t: [0, 0, 0] },
+  arriere: { p: [-3.2, 2.9, -9.6], t: [0, 1.2, -0.6] },
+};
+let anim = null;
+function aller(nom, net) {
+  const v = VUES[nom]; if (!v) return;
+  document.querySelectorAll("#views button").forEach((b) => b.classList.toggle("on", b.dataset.v === nom));
+  document.getElementById("note").classList.toggle("on", nom === "arriere");
+  const p = new THREE.Vector3(...v.p), t = new THREE.Vector3(...v.t);
+  if (camera.aspect < 1) p.sub(t).multiplyScalar(1.9).add(t);   // téléphone tenu debout : on recule
+  if (net) { camera.position.copy(p); controls.target.copy(t); controls.update(); return; }
+  anim = { p0: camera.position.clone(), t0: controls.target.clone(), p, t, d: performance.now() };
+}
+document.querySelectorAll("#views button").forEach((b) => b.addEventListener("click", () => aller(b.dataset.v)));
+document.getElementById("k-cotes").addEventListener("change", (ev) => { cotes.visible = ev.target.checked; });
+document.getElementById("k-perso").addEventListener("change", (ev) => { perso.visible = ev.target.checked; });
+
+function taille() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+window.addEventListener("resize", taille); taille();
+const depart = (location.hash.match(/vue=(\w+)/) || [])[1];
+aller(VUES[depart] ? depart : "allee", true);
+
+renderer.setAnimationLoop(() => {
+  if (anim) {
+    const k = Math.min(1, (performance.now() - anim.d) / 900), s = k * k * (3 - 2 * k);
+    camera.position.lerpVectors(anim.p0, anim.p, s); controls.target.lerpVectors(anim.t0, anim.t, s);
+    if (k >= 1) anim = null;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
