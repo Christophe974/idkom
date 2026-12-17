@@ -94,7 +94,7 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xd6d7db);
 scene.fog = new THREE.Fog(0xd6d7db, 22, 60);
-const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.5, 120);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.maxPolarAngle = Math.PI / 2 - 0.02;
@@ -125,7 +125,7 @@ function barre(g, w, h, d, x, y, z) {
 // Un cadre : deux montants, deux traverses, des traverses intermédiaires tous les 496.
 function cadre(cx, cz, enX, largeur = M) {
   const g = new THREE.Group();
-  const p = 0.031;
+  const p = 0.031, E = 0.05;   // un peu moins profond que le vrai profil, pour ne jamais affleurer sous la toile
   barre(g, p, H, E, -largeur / 2 + p / 2, H / 2, 0);
   barre(g, p, H, E, largeur / 2 - p / 2, H / 2, 0);
   for (let i = 0; i <= 5; i++) barre(g, largeur - 2 * p, i === 0 || i === 5 ? p : 0.02, E, 0, i === 0 ? p / 2 : i === 5 ? H - p / 2 : i * 0.496, 0);
@@ -160,13 +160,13 @@ const dos = new THREE.MeshStandardMaterial({ color: 0xf1f1f3, roughness: 1, emis
 // x, z = centre de la toile ; ry = orientation de sa face imprimée
 function tissu(titre, sous, w, x, z, ry, teinte) {
   const face = new THREE.Mesh(new THREE.PlaneGeometry(w, H), new THREE.MeshStandardMaterial({ map: toile(titre, sous, w, teinte), roughness: 0.95 }));
-  face.position.set(x, H / 2, z); face.rotation.y = ry; face.receiveShadow = true; scene.add(face);
+  face.position.set(x, H / 2, z); face.rotation.y = ry; scene.add(face);   // pas d'ombre reçue : elle dessinait de fausses lignes aux joints des cadres
   const envers = new THREE.Mesh(new THREE.PlaneGeometry(w, H), dos);
   envers.position.copy(face.position); envers.rotation.y = ry + Math.PI;
   envers.translateZ(0.004); scene.add(envers);
 }
 const BLEU = ["#0f6fa8", "#0b4f7c"], BLEU2 = ["#1583bd", "#0e5f92"];
-const e = E / 2 + 0.012;
+const e = E / 2 + 0.015;
 tissu("VOTRE VISUEL", "mur du fond · 6,94 × 2,48 m · une seule toile", 6.82, (XP + E / 2 + XD - E / 2) / 2, ZF + e, 0, BLEU);
 tissu("VOTRE VISUEL", "2,98 × 2,48 m", ZA - (ZF + E / 2), XD - e, (ZA + ZF + E / 2) / 2, -Math.PI / 2, BLEU2);
 tissu("VOTRE VISUEL", "1,98 × 2,48 m", ZA - (ZR + E / 2), XG + e, (ZA + ZR + E / 2) / 2, Math.PI / 2, BLEU2);
