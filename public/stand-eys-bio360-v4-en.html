@@ -583,8 +583,14 @@ function construire() {
   for (const x of [-0.96, -0.14]) gabarit(x, 2.4, 0.6, 1.4, 0.6);
   const eA = etiquette('other machines: about 1.50 m', 0.22); eA.position.set(4.4, 1.9, Z(1.92)); groupes.machinesCotes.add(eA);
   // socle de la maquette du composteur (1,5 m de large) et écran 55 pouces derrière
-  gabarit(-3.27, 2.7, 1.5, 1.2, 0.5, 0, mTissu);
-  const vitrine = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.5, 0.45), new THREE.MeshStandardMaterial({ color: 0xdfe8ee, transparent: true, opacity: 0.3, roughness: 0.1 })); vitrine.position.set(-3.27, 1.47, Z(2.7));
+  // socle beMatrix (17 déc. 2026) : 2 cadres 992 × 1488 couchés + 2 cadres 496 × 992, corners arrondis, tissu gris au logo, planche dessus ; la maquette (138 × 40 × 52 cm) arrive sous son plexi
+  { const xs = -3.27, zs = Z(2.7), HS = 0.992;
+    const corpsS = new THREE.Mesh(new THREE.BoxGeometry(1.612, HS, 0.62), mTissu); corpsS.position.set(xs, HS / 2, zs); corpsS.castShadow = true;
+    const plancheS = new THREE.Mesh(new THREE.BoxGeometry(1.622, 0.019, 0.63), mNoir); plancheS.position.set(xs, HS + 0.0095, zs);
+    const maq = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.3, 0.26), new THREE.MeshStandardMaterial({ color: 0x6f757b, roughness: 0.7 })); maq.position.set(xs + 0.2, HS + 0.019 + 0.15, zs);
+    groupes.machines.add(corpsS, plancheS, maq);
+    if (groupes.texLogoClair) { const lgS = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.8 / RATIO_LOGO), new THREE.MeshBasicMaterial({ map: groupes.texLogoClair, transparent: true })); lgS.position.set(xs, HS / 2, zs + 0.313); groupes.machines.add(lgS); } }
+  const vitrine = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.52, 0.40), new THREE.MeshStandardMaterial({ color: 0xdfe8ee, transparent: true, opacity: 0.3, roughness: 0.1 })); vitrine.position.set(-3.27, 0.992 + 0.019 + 0.26, Z(2.7));
   const tv = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.69, 0.05), mNoir); tv.position.set(-3.27, 2.12, Z(2.35));
   const piedTv = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.8, 0.08), mNoir); piedTv.position.set(-3.27, 0.9, Z(2.35));
   groupes.machines.add(vitrine, tv, piedTv);
