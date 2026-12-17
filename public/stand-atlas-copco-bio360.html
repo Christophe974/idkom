@@ -139,6 +139,15 @@ for (const z of [-0.961, 0.031, 1.023]) { cadre(XG, z, true); cadre(XD, z, true)
 cadre(-3.906, ZR, false); cadre(-2.914, ZR, false);                        // façade de la réserve
 cadre(XP, -0.961, true);                                                   // huisserie de la porte
 
+// --- Réserve fermée à l'arrière : trois panneaux PVC blancs dans les cadres sans tissu
+const pvc = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6, emissive: 0x555555 });
+function panneau(cx, cz, enX) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(M - 0.062, H - 0.062, 0.006), pvc);
+  m.position.set(cx, H / 2, cz); if (enX) m.rotation.y = Math.PI / 2;
+  m.castShadow = true; scene.add(m);
+}
+panneau(-3.968, ZF, false); panneau(-2.976, ZF, false); panneau(XG, -0.961, true);
+
 // --- Tissus : une toile par paroi, posée sur la face intérieure
 function toile(titre, sous, w, teinte) {
   const cv = document.createElement("canvas");
