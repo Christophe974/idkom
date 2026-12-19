@@ -67,6 +67,7 @@ export const revalidate = 3600;
 
 // On montre la soirée du client, pas une liste de logos.
 const EVENT_PROJECT_SLUGS = [
+  'la-ruee-vers-l-or-eiffage-domaine-les-12-ponts',
   'revival-90-seminaire-orange-domaine-les-12-ponts',
   'la-ruee-vers-l-or-soiree-western-swapn-domaine-des-12-ponts',
   'ag-credit-mutuel-belfort-centre-kinepolis-saynetes-quiz-bar-a-goodies',

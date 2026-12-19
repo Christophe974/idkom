@@ -58,6 +58,7 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 const PROJECT_SLUGS = [
+  'la-ruee-vers-l-or-eiffage-domaine-les-12-ponts',
   'revival-90-seminaire-orange-domaine-les-12-ponts',
   'la-ruee-vers-l-or-soiree-western-swapn-domaine-des-12-ponts',
   'blind-test-geant-grand-place-grenoble-oz-marketing',
