@@ -18,3 +18,15 @@ export function couleurEtiquette(teinte?: string | null) {
   const c = TRADUCTION[(teinte || '').toLowerCase()] ?? { fond: '#4a1942', encre: '#fff1dc' };
   return { backgroundColor: c.fond, color: c.encre };
 }
+
+const SURFACES: Record<string, string> = {
+  '#e8442e': 's-corail',
+  '#ff7a59': 's-corail',
+  '#1f7a5c': 's-vert',
+  '#f2a900': 's-moutarde',
+};
+
+/** Grande bande de couleur assortie à la catégorie (voir marque-2027.css). */
+export function surfaceCategorie(teinte?: string | null) {
+  return SURFACES[couleurEtiquette(teinte).backgroundColor] ?? 's-nuit';
+}
