@@ -490,7 +490,7 @@ ${devisForm.message}`;
                     {cartQty === 0 ? (
                       <button
                         onClick={() => addToCart(piece)}
-                        className="w-full py-3 rounded-xl bg-aubergine/20 border border-aubergine/30 text-accent-2 font-medium hover:bg-aubergine hover:text-encre transition-all flex items-center justify-center gap-2"
+                        className="w-full py-3 rounded-xl bg-aubergine text-creme font-medium hover:bg-aubergine/85 transition-all flex items-center justify-center gap-2"
                       >
                         <Icon icon="solar:add-circle-linear" width={20} />
                         Ajouter au devis
@@ -506,7 +506,7 @@ ${devisForm.message}`;
                         <span className="flex-1 text-center text-xl font-bold text-encre">{cartQty}</span>
                         <button
                           onClick={() => updateCartQuantity(piece.id, cartQty + 1)}
-                          className="w-10 h-10 rounded-xl bg-aubergine text-encre flex items-center justify-center hover:bg-aubergine/80 transition-colors text-xl font-bold"
+                          className="w-10 h-10 rounded-xl bg-aubergine text-creme flex items-center justify-center hover:bg-aubergine/80 transition-colors text-xl font-bold"
                         >
                           +
                         </button>
@@ -572,7 +572,7 @@ ${devisForm.message}`;
                         {cartQty === 0 ? (
                           <button
                             onClick={() => addToCart(piece)}
-                            className="px-4 py-2 rounded-lg bg-aubergine/20 border border-aubergine/30 text-accent-2 text-sm font-medium hover:bg-aubergine hover:text-encre transition-all"
+                            className="px-4 py-2 rounded-lg bg-aubergine text-creme text-sm font-medium hover:bg-aubergine/85 transition-all"
                           >
                             Ajouter
                           </button>
@@ -587,7 +587,7 @@ ${devisForm.message}`;
                             <span className="w-8 text-center font-bold text-encre">{cartQty}</span>
                             <button
                               onClick={() => updateCartQuantity(piece.id, cartQty + 1)}
-                              className="w-8 h-8 rounded-lg bg-aubergine text-encre flex items-center justify-center hover:bg-aubergine/80 text-lg font-bold"
+                              className="w-8 h-8 rounded-lg bg-aubergine text-creme flex items-center justify-center hover:bg-aubergine/80 text-lg font-bold"
                             >
                               +
                             </button>
@@ -633,7 +633,7 @@ ${devisForm.message}`;
                   onClick={() => setPage(pageNum)}
                   className={`w-10 h-10 rounded-xl border transition-colors ${
                     pageNum === page
-                      ? 'bg-aubergine border-aubergine text-encre'
+                      ? 'bg-aubergine border-aubergine text-creme'
                       : 'bg-voile border-trait text-encre-2 hover:text-encre hover:bg-voile'
                   }`}
                 >
@@ -661,7 +661,7 @@ ${devisForm.message}`;
         >
           <Icon icon="solar:document-text-linear" width={24} />
           <span>Demander un devis</span>
-          <span className="px-2.5 py-1 rounded-full bg-voile text-sm font-bold">{totalCartItems}</span>
+          <span className="px-2.5 py-1 rounded-full bg-moutarde text-aubergine text-sm font-bold">{totalCartItems}</span>
         </button>
       )}
 
@@ -717,7 +717,7 @@ ${devisForm.message}`;
                         <span className="w-8 text-center font-bold text-encre">{item.quantity}</span>
                         <button
                           onClick={() => updateCartQuantity(item.piece.id, item.quantity + 1)}
-                          className="w-7 h-7 rounded-lg bg-aubergine text-encre flex items-center justify-center hover:bg-aubergine/80 text-base font-bold"
+                          className="w-7 h-7 rounded-lg bg-aubergine text-creme flex items-center justify-center hover:bg-aubergine/80 text-base font-bold"
                         >
                           +
                         </button>

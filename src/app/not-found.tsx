@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import NavbarServer from '@/components/NavbarServer';
 
 export const metadata: Metadata = {
   title: 'Page introuvable',
@@ -8,24 +9,24 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#09090b] text-white px-6">
-      <div className="text-center max-w-md">
-        <p className="text-8xl font-bold bg-gradient-to-r from-[#ff2d55] to-[#7928ca] bg-clip-text text-transparent">
-          404
-        </p>
-        <h1 className="mt-4 text-2xl font-semibold">
-          Page introuvable
-        </h1>
-        <p className="mt-3 text-gray-400">
-          La page que vous recherchez n&apos;existe pas ou a été déplacée.
-        </p>
-        <Link
-          href="/"
-          className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff2d55] to-[#7928ca] text-white font-medium hover:opacity-90 transition-opacity"
-        >
-          Retour à l&apos;accueil
-        </Link>
-      </div>
-    </div>
+    <>
+      <NavbarServer />
+      <main className="s-creme min-h-screen flex items-center justify-center px-6 pt-24 pb-16">
+        <div className="text-center max-w-md">
+          <p className="titre flex justify-center gap-2 text-[9rem] leading-none font-black" aria-label="Erreur 404">
+            <span className="inline-block -rotate-6 text-tomate">4</span>
+            <span className="inline-block rotate-3 text-moutarde">0</span>
+            <span className="inline-block rotate-6 text-vert">4</span>
+          </p>
+          <h1 className="mt-6 text-3xl font-bold text-encre">Page introuvable</h1>
+          <p className="mt-3 text-lg text-encre-2">
+            La page que vous recherchez n&apos;existe pas ou a été déplacée.
+          </p>
+          <Link href="/" className="mt-8 bouton inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold">
+            Retour à l&apos;accueil
+          </Link>
+        </div>
+      </main>
+    </>
   );
 }
