@@ -31,7 +31,7 @@ export default function OrVrai({ titre, texte, photo, alt, lots }: NonNullable<R
         <div>
           <h2 className="titre-couleur text-5xl font-bold leading-none md:text-7xl">{titre}</h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed md:text-xl">{texte}</p>
-          <h3 className="mt-12 text-2xl font-bold text-encre">Les cinq lots, adjugés en pépites</h3>
+          <h3 className="mt-12 text-2xl font-bold text-encre">Juste avant, cinq lots mystère adjugés en pépites</h3>
           <ul className="mt-5 space-y-4">
             {lots.map((l) => (
               <li key={l.nom}>

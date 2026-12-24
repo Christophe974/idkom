@@ -29,7 +29,7 @@ export interface RealisationPlus {
 const EIF = '/realisations/eiffage';
 
 export const REALISATIONS_PLUS: Record<string, RealisationPlus> = {
-  // Photos, clip, gramme d'or, rapport et DAUDEY Organisation : demandés par Christophe le 24 déc. 2026.
+  // Photos, clip, gramme d'or, rapport et DAUDEY Organisation : demandés par Christophe le 24 déc. 2026. L’or se jouait en finale, pas à la vente ; dans le rapport, pseudos seulement.
   'la-ruee-vers-l-or-eiffage-domaine-les-12-ponts': {
     infos: [{ label: 'Animation casino de jeux', valeur: 'DAUDEY Organisation' }],
     journee: {
@@ -99,7 +99,7 @@ export const REALISATIONS_PLUS: Record<string, RealisationPlus> = {
           heure: 'Pour finir',
           minutes: 945,
           titre: 'Ils sont dix, puis neuf, puis huit…',
-          texte: 'Les dix premiers du classement montent en finale. À chaque morceau, le plus lent sort.',
+          texte: 'Les dix premiers du classement montent en finale, et c’est un gramme d’or qui se joue. À chaque morceau, le plus lent sort.',
           visuel: { type: 'foule', total: 10, allumes: 10, finale: true },
         },
       ],
@@ -107,9 +107,9 @@ export const REALISATIONS_PLUS: Record<string, RealisationPlus> = {
     or: {
       titre: 'Un gramme d’or. Un vrai.',
       texte:
-        'On ne pouvait pas parler d’or toute la journée et repartir avec du chocolat. À la vente aux enchères, on a fait gagner un gramme d’or fin, payé en pépites.',
+        'On ne pouvait pas parler d’or toute la journée et garder les coffres vides. Au bout de la finale, il y avait un gramme d’or fin. Pas une pépite de téléphone : de l’or qu’on tient dans la main.',
       photo: `${EIF}/gramme-d-or.webp`,
-      alt: 'Le lingotin d’un gramme d’or fin 999,9 gagné à la vente aux enchères',
+      alt: 'Le lingotin d’un gramme d’or fin 999,9 joué en finale',
       lots: [
         { nom: 'Le Coffre du Prospecteur', pepites: 41428 },
         { nom: 'Le Trésor du Filon', pepites: 41878 },
@@ -128,7 +128,7 @@ export const REALISATIONS_PLUS: Record<string, RealisationPlus> = {
     rapport: {
       titre: 'Et le lendemain, le journal',
       texte:
-        'Qui a mené, combien de fois la première place a changé de mains, quel morceau a piégé la salle : toute la journée tient dans un journal en ligne, à lire sur le téléphone.',
+        'Chacun sous son nom de l’Ouest : qui a mené, combien de fois la première place a changé de mains, quel morceau a piégé la salle : toute la journée tient dans un journal en ligne, à lire sur le téléphone.',
       url: 'https://play.idkom.fr/z/ru1t6',
       image: `${EIF}/journal.webp`,
       bouton: 'Ouvrir le journal',
@@ -136,7 +136,7 @@ export const REALISATIONS_PLUS: Record<string, RealisationPlus> = {
     photos: [
       { url: `${EIF}/table-de-casino-croupier.webp`, alt: 'La table de casino de DAUDEY Organisation', width: 1086, height: 1448 },
       { url: `${EIF}/animateur-chapeau.webp`, alt: 'Un animateur crédite des pépites à un joueur', width: 1086, height: 1448 },
-      { url: `${EIF}/gramme-d-or.webp`, alt: 'Le gramme d’or de la vente aux enchères', width: 1086, height: 1448 },
+      { url: `${EIF}/gramme-d-or.webp`, alt: 'Le gramme d’or de la finale', width: 1086, height: 1448 },
       { url: `${EIF}/defier-un-ami.webp`, alt: 'Le jeu sur le téléphone d’une joueuse', width: 1086, height: 960 },
     ],
   },
