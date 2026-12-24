@@ -1,3 +1,4 @@
+import { insecable } from '@/lib/typo';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -5,7 +6,6 @@ import Image from 'next/image';
 import { Icon } from '@iconify/react';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
-import AmbientBackground from '@/components/AmbientBackground';
 import { getHomepageData, getCityPageBySlug } from '@/lib/api';
 import { pageTitle } from '@/lib/seo';
 import type { CityPage as CityPageData, CityPageConcept } from '@/lib/api';
@@ -58,8 +58,6 @@ const cityShowcases: Record<string, CityShowcase> = {
   },
 };
 
-const conceptColors = ['#ff2d55', '#7928ca', '#00d4ff', '#22c55e', '#f59e0b', '#ec4899'];
-
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   try {
@@ -111,19 +109,18 @@ export default async function CityPage({ params }: PageProps) {
 
   return (
     <>
-      <AmbientBackground />
       <NavbarServer />
 
       <main className="relative z-10 min-h-screen">
         {/* Breadcrumbs */}
         <nav className="pt-28 px-6" aria-label="Fil d'Ariane">
           <div className="max-w-7xl mx-auto">
-            <ol className="flex items-center gap-2 text-sm text-zinc-500">
-              <li><Link href="/" className="hover:text-white transition-colors">Accueil</Link></li>
+            <ol className="flex items-center gap-2 text-sm text-encre-2">
+              <li><Link href="/" className="hover:text-encre transition-colors">Accueil</Link></li>
               <li><Icon icon="solar:alt-arrow-right-linear" width={14} /></li>
-              <li><Link href="/animations-evenementielles" className="hover:text-white transition-colors">Animations événementielles</Link></li>
+              <li><Link href="/animations-evenementielles" className="hover:text-encre transition-colors">Animations événementielles</Link></li>
               <li><Icon icon="solar:alt-arrow-right-linear" width={14} /></li>
-              <li className="text-white">{city.city_name}</li>
+              <li className="text-encre">{city.city_name}</li>
             </ol>
           </div>
         </nav>
@@ -132,17 +129,17 @@ export default async function CityPage({ params }: PageProps) {
         <section className="pt-8 pb-20 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="max-w-4xl">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ff2d55]/10 border border-[#ff2d55]/20 text-sm text-[#ff2d55] mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-2 etiquette text-sm mb-6">
                 <Icon icon="solar:map-point-linear" width={18} />
                 {city.department} ({city.department_code}) — {city.region}
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-white leading-tight mb-6">
-                Animations <span className="gradient-text">événementielles</span>
+              <h1 className="text-4xl md:text-5xl font-bold text-encre leading-tight mb-6">
+                Animations <span className="titre-couleur">événementielles</span>
                 <br />
                 à {city.city_name}
               </h1>
               {city.intro_text && (
-                <p className="text-lg text-zinc-400 leading-relaxed max-w-3xl">
+                <p className="text-lg text-encre-2 leading-relaxed max-w-3xl">
                   {city.intro_text}
                 </p>
               )}
@@ -155,27 +152,27 @@ export default async function CityPage({ params }: PageProps) {
           <section className="pb-20 px-6">
             <div className="max-w-7xl mx-auto grid gap-12 lg:grid-cols-2 lg:items-center">
               <div>
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-zinc-300 mb-6">
-                  <Icon icon="solar:camera-linear" width={18} className="text-[#ff2d55]" />
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-voile border border-trait text-sm text-encre mb-6">
+                  <Icon icon="solar:camera-linear" width={18} className="text-accent" />
                   {showcase.kicker}
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-6">
+                <h2 className="text-3xl md:text-4xl font-bold text-encre leading-tight mb-6">
                   {showcase.title}
                 </h2>
                 {showcase.paragraphs.map((paragraph) => (
-                  <p key={paragraph.slice(0, 24)} className="text-zinc-400 leading-relaxed mb-4">
+                  <p key={paragraph.slice(0, 24)} className="text-encre-2 leading-relaxed mb-4">
                     {paragraph}
                   </p>
                 ))}
                 <ul className="mt-8 space-y-4">
                   {showcase.points.map((point) => (
                     <li key={point.label} className="flex items-start gap-4">
-                      <span className="flex-shrink-0 w-11 h-11 rounded-xl bg-[#ff2d55]/10 border border-[#ff2d55]/20 flex items-center justify-center">
-                        <Icon icon={point.icon} className="text-[#ff2d55]" width={22} />
+                      <span className="pave flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center">
+                        <Icon icon={point.icon} className="text-accent" width={22} />
                       </span>
                       <span>
-                        <span className="block font-semibold text-white">{point.label}</span>
-                        <span className="block text-sm text-zinc-500 leading-relaxed">{point.text}</span>
+                        <span className="block font-semibold text-encre">{point.label}</span>
+                        <span className="block text-sm text-encre-2 leading-relaxed">{point.text}</span>
                       </span>
                     </li>
                   ))}
@@ -187,7 +184,7 @@ export default async function CityPage({ params }: PageProps) {
                   {showcase.photos.map((photo, index) => (
                     <div
                       key={photo.src}
-                      className={`relative aspect-[3/4] rounded-3xl overflow-hidden border border-white/10 bg-zinc-900 ${index % 2 === 1 ? 'mt-10' : ''}`}
+                      className={`relative aspect-[3/4] rounded-3xl overflow-hidden carte ${index % 2 === 1 ? 'mt-10' : ''}`}
                     >
                       <Image
                         src={photo.src}
@@ -199,20 +196,20 @@ export default async function CityPage({ params }: PageProps) {
                     </div>
                   ))}
                 </div>
-                <figcaption className="mt-5 text-sm text-zinc-500">{showcase.caption}</figcaption>
+                <figcaption className="mt-5 text-sm text-encre-2">{showcase.caption}</figcaption>
               </figure>
             </div>
           </section>
         )}
 
         {/* Concepts */}
-        <section className="py-20 px-6 bg-zinc-900/30">
+        <section className="s-blanc py-20 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Nos <span className="gradient-text">concepts</span> à {city.city_name}
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Nos <span className="titre-couleur">concepts</span> à {city.city_name}
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 Pour vos séminaires, soirées d&apos;entreprise, assemblées générales et salons.
               </p>
             </div>
@@ -223,22 +220,20 @@ export default async function CityPage({ params }: PageProps) {
                   key={concept.name}
                   href={concept.link || '/animations'}
                   prefetch={false}
-                  className="group p-6 rounded-3xl bg-zinc-900/50 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-500 hover:-translate-y-2"
+                  className="group p-6 rounded-3xl carte transition-all duration-500 hover:-translate-y-2"
                 >
                   <div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
-                    style={{ backgroundColor: `${conceptColors[index % conceptColors.length]}15` }}
+                    className="pave w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
                   >
                     <Icon
                       icon={concept.icon || 'solar:star-shine-linear'}
-                      style={{ color: conceptColors[index % conceptColors.length] }}
                       width={28}
                     />
                   </div>
-                  <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-[#ff2d55] transition-colors">
+                  <h3 className="text-xl font-semibold text-encre mb-2 group-hover:text-accent transition-colors">
                     {concept.name}
                   </h3>
-                  <p className="text-zinc-500 text-sm leading-relaxed">
+                  <p className="text-encre-2 text-sm leading-relaxed">
                     {concept.description}
                   </p>
                 </Link>
@@ -252,10 +247,10 @@ export default async function CityPage({ params }: PageProps) {
           <section className="py-20 px-6">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-16">
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                  Lieux <span className="gradient-text">événementiels</span> à {city.city_name}
+                <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                  Lieux <span className="titre-couleur">événementiels</span> à {city.city_name}
                 </h2>
-                <p className="text-zinc-400 max-w-2xl mx-auto">
+                <p className="text-encre-2 max-w-2xl mx-auto">
                   On s&apos;installe là où vous recevez : une grande salle, un domaine au vert ou vos propres locaux.
                 </p>
               </div>
@@ -264,13 +259,13 @@ export default async function CityPage({ params }: PageProps) {
                 {venues.map((venue) => (
                   <div
                     key={venue.name}
-                    className="p-6 rounded-2xl bg-zinc-900/50 border border-white/10"
+                    className="p-6 rounded-2xl carte"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-[#7928ca]/10 flex items-center justify-center mb-4">
-                      <Icon icon="solar:buildings-linear" className="text-[#7928ca]" width={24} />
+                    <div className="pave w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+                      <Icon icon="solar:buildings-linear" className="text-accent-2" width={24} />
                     </div>
-                    <h3 className="text-lg font-semibold text-white mb-2">{venue.name}</h3>
-                    <p className="text-zinc-500 text-sm">{venue.description}</p>
+                    <h3 className="text-lg font-semibold text-encre mb-2">{venue.name}</h3>
+                    <p className="text-encre-2 text-sm">{venue.description}</p>
                   </div>
                 ))}
               </div>
@@ -280,29 +275,29 @@ export default async function CityPage({ params }: PageProps) {
 
         {/* Local clients + Transport */}
         {(city.local_clients || city.transport_info) && (
-          <section className="py-20 px-6 bg-zinc-900/30">
+          <section className="s-blanc py-20 px-6">
             <div className="max-w-7xl mx-auto">
               <div className="grid md:grid-cols-2 gap-8">
                 {city.local_clients && (
-                  <div className="p-8 rounded-3xl bg-zinc-900/50 border border-white/10">
+                  <div className="p-8 rounded-3xl carte">
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-[#ff2d55]/10 flex items-center justify-center">
-                        <Icon icon="solar:users-group-rounded-linear" className="text-[#ff2d55]" width={24} />
+                      <div className="pave w-12 h-12 rounded-xl flex items-center justify-center">
+                        <Icon icon="solar:users-group-rounded-linear" className="text-accent" width={24} />
                       </div>
-                      <h2 className="text-2xl font-bold text-white">Références locales</h2>
+                      <h2 className="text-2xl font-bold text-encre">Références locales</h2>
                     </div>
-                    <p className="text-zinc-400 leading-relaxed">{city.local_clients}</p>
+                    <p className="text-encre-2 leading-relaxed">{city.local_clients}</p>
                   </div>
                 )}
                 {city.transport_info && (
-                  <div className="p-8 rounded-3xl bg-zinc-900/50 border border-white/10">
+                  <div className="p-8 rounded-3xl carte">
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-[#00d4ff]/10 flex items-center justify-center">
-                        <Icon icon="solar:routing-linear" className="text-[#00d4ff]" width={24} />
+                      <div className="pave w-12 h-12 rounded-xl flex items-center justify-center">
+                        <Icon icon="solar:routing-linear" className="text-accent-3" width={24} />
                       </div>
-                      <h2 className="text-2xl font-bold text-white">Accès & Transport</h2>
+                      <h2 className="text-2xl font-bold text-encre">Accès & Transport</h2>
                     </div>
-                    <p className="text-zinc-400 leading-relaxed">{city.transport_info}</p>
+                    <p className="text-encre-2 leading-relaxed">{city.transport_info}</p>
                   </div>
                 )}
               </div>
@@ -315,8 +310,8 @@ export default async function CityPage({ params }: PageProps) {
           <section className="py-20 px-6">
             <div className="max-w-4xl mx-auto">
               <div className="text-center mb-16">
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                  Questions fréquentes — <span className="gradient-text">{city.city_name}</span>
+                <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                  Questions fréquentes — <span className="titre-couleur">{city.city_name}</span>
                 </h2>
               </div>
 
@@ -324,17 +319,17 @@ export default async function CityPage({ params }: PageProps) {
                 {faq.map((item, index) => (
                   <details
                     key={index}
-                    className="group rounded-2xl bg-zinc-900/50 border border-white/10 overflow-hidden"
+                    className="group rounded-2xl carte overflow-hidden"
                   >
-                    <summary className="flex items-center justify-between cursor-pointer p-6 text-white font-medium hover:bg-white/5 transition-colors">
-                      <span className="pr-4">{item.question}</span>
+                    <summary className="flex items-center justify-between cursor-pointer p-6 text-encre font-medium hover:bg-voile transition-colors">
+                      <span className="pr-4">{insecable(item.question)}</span>
                       <Icon
                         icon="solar:alt-arrow-down-linear"
-                        className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-zinc-500"
+                        className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-encre-2"
                         width={20}
                       />
                     </summary>
-                    <div className="px-6 pb-6 text-zinc-400 leading-relaxed">
+                    <div className="px-6 pb-6 text-encre-2 leading-relaxed">
                       {item.answer}
                     </div>
                   </details>
@@ -346,11 +341,11 @@ export default async function CityPage({ params }: PageProps) {
 
         {/* Séminaires et soirées d'entreprise : la page pilier, depuis chaque ville */}
         <section className="py-16 px-6">
-          <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-br from-[#ff2d55]/10 via-[#7928ca]/10 to-transparent border border-white/10 p-8 md:p-12 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+          <div className="max-w-5xl mx-auto rounded-3xl encart p-8 md:p-12 text-center">
+            <h2 className="text-2xl md:text-3xl font-bold text-encre mb-4">
               Un séminaire ou une soirée d&apos;entreprise à {city.city_name} ?
             </h2>
-            <p className="text-zinc-400 max-w-2xl mx-auto mb-6">
+            <p className="text-encre-2 max-w-2xl mx-auto mb-6">
               Soirée à thème, team building, blind test, quiz en direct pour une assemblée générale :
               on écrit le déroulé, on apporte les écrans, le son et les jeux, et on anime jusqu&apos;au bout.
             </p>
@@ -358,7 +353,7 @@ export default async function CityPage({ params }: PageProps) {
               <Link
                 prefetch={false}
                 href="/seminaire-soiree-entreprise"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bouton font-medium transition-all"
               >
                 Animation de séminaire et soirée d&apos;entreprise
                 <Icon icon="solar:arrow-right-linear" width={18} />
@@ -366,7 +361,7 @@ export default async function CityPage({ params }: PageProps) {
               <Link
                 prefetch={false}
                 href="/team-building"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all"
+                className="bouton-2 inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all"
               >
                 Team building à {city.city_name}
                 <Icon icon="solar:arrow-right-linear" width={18} />
@@ -374,7 +369,7 @@ export default async function CityPage({ params }: PageProps) {
               <Link
                 prefetch={false}
                 href="/animations/village-givre"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all"
+                className="bouton-2 inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all"
               >
                 Arbre de Noël : le Village Givré
                 <Icon icon="solar:arrow-right-linear" width={18} />
@@ -386,18 +381,18 @@ export default async function CityPage({ params }: PageProps) {
         {/* Location de stand et de matériel (villes du Nord Franche-Comté) */}
         {['montbeliard', 'belfort'].includes(city.slug) && (
           <section className="py-16 px-6">
-            <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-br from-[#ff2d55]/10 via-[#7928ca]/10 to-transparent border border-white/10 p-8 md:p-12 text-center">
-              <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+            <div className="max-w-5xl mx-auto rounded-3xl encart p-8 md:p-12 text-center">
+              <h2 className="text-2xl md:text-3xl font-bold text-encre mb-4">
                 Louer un stand ou du matériel à {city.city_name} ?
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto mb-6">
+              <p className="text-encre-2 max-w-2xl mx-auto mb-6">
                 Stands BeMatrix, écrans LED, éclairage, mobilier et animations partent de notre atelier de Brevilliers,
                 à un quart d&apos;heure de {city.city_name}. Livrés, montés, démontés.
               </p>
               <Link
                 prefetch={false}
                 href="/location-stand-montbeliard-belfort"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bouton font-medium transition-all"
               >
                 Location de stand et de matériel à Montbéliard et Belfort
                 <Icon icon="solar:arrow-right-linear" width={18} />
@@ -408,10 +403,10 @@ export default async function CityPage({ params }: PageProps) {
 
         {/* Other Cities */}
         {city.other_cities.length > 0 && (
-          <section className="py-20 px-6 bg-zinc-900/30">
+          <section className="s-blanc py-20 px-6">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-12">
-                <h2 className="text-2xl font-bold text-white mb-2">
+                <h2 className="text-2xl font-bold text-encre mb-2">
                   Nous intervenons aussi à
                 </h2>
               </div>
@@ -421,7 +416,7 @@ export default async function CityPage({ params }: PageProps) {
                     key={other.slug}
                     href={`/animations-evenementielles/${other.slug}`}
                     prefetch={false}
-                    className="px-5 py-3 rounded-full bg-zinc-900/50 border border-white/10 text-white hover:border-[#ff2d55]/30 hover:text-[#ff2d55] transition-all"
+                    className="px-5 py-3 rounded-full bg-voile border border-trait text-encre hover:border-tomate/30 hover:text-accent transition-all"
                   >
                     {other.city_name} ({other.department_code})
                   </Link>
@@ -432,19 +427,19 @@ export default async function CityPage({ params }: PageProps) {
         )}
 
         {/* CTA */}
-        <section className="py-24 px-6 border-t border-white/5">
+        <section className="s-moutarde py-24 px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Un projet événementiel à <span className="gradient-text">{city.city_name}</span> ?
+            <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+              Un projet événementiel à <span className="titre-couleur">{city.city_name}</span> ?
             </h2>
-            <p className="text-zinc-400 mb-8 max-w-2xl mx-auto">
+            <p className="text-encre-2 mb-8 max-w-2xl mx-auto">
               Parlons de votre événement. Notre équipe vous accompagne de la conception
               au démontage, avec des animations qui font la différence.
             </p>
             <Link
               prefetch={false}
               href="/contact"
-              className="group px-10 py-5 rounded-full gradient-bg font-semibold text-lg text-white hover:shadow-xl hover:shadow-[#7928ca]/30 transition-all duration-300 inline-flex items-center"
+              className="group px-10 py-5 rounded-full bouton font-semibold text-lg transition-all duration-300 inline-flex items-center"
             >
               Parlons de votre projet
               <Icon icon="solar:arrow-right-linear" className="ml-3 group-hover:translate-x-2 transition-transform" width={24} />

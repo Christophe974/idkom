@@ -1,11 +1,11 @@
 import { notFound } from 'next/navigation';
+import { couleurEtiquette } from '@/lib/couleurs';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import { getProjetBySlug, getHomepageData } from '@/lib/api';
 import { pageTitle } from '@/lib/seo';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
-import AmbientBackground from '@/components/AmbientBackground';
 import MarkdownContent from '@/components/MarkdownContent';
 import GlowingImageFrame from '@/components/GlowingImageFrame';
 import StatCard from '@/components/StatCard';
@@ -48,17 +48,16 @@ export default async function ProjetPage({ params }: PageProps) {
 
   return (
     <>
-      <AmbientBackground />
       <NavbarServer />
 
       <main className="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-16">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-zinc-500 mb-8">
-          <Link prefetch={false} href="/" className="hover:text-white transition-colors">Accueil</Link>
+        <nav className="flex items-center gap-2 text-sm text-encre-2 mb-8">
+          <Link prefetch={false} href="/" className="hover:text-encre transition-colors">Accueil</Link>
           <Icon icon="solar:arrow-right-linear" width={14} />
-          <Link prefetch={false} href="/realisations" className="hover:text-white transition-colors">Réalisations</Link>
+          <Link prefetch={false} href="/realisations" className="hover:text-encre transition-colors">Réalisations</Link>
           <Icon icon="solar:arrow-right-linear" width={14} />
-          <span className="text-zinc-300">{projet.title}</span>
+          <span className="text-encre">{projet.title}</span>
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
@@ -69,12 +68,12 @@ export default async function ProjetPage({ params }: PageProps) {
               <GlowingImageFrame
                 src={projet.featured_image?.url}
                 alt={projet.featured_image?.alt || projet.title}
-                fallbackIcon={<Icon icon="solar:gallery-wide-linear" className="text-zinc-700" width={64} />}
+                fallbackIcon={<Icon icon="solar:gallery-wide-linear" className="text-encre-3" width={64} />}
               />
               {projet.category && (
                 <div
                   className="absolute top-6 left-6 z-20 px-4 py-2 rounded-full text-sm font-medium backdrop-blur-sm"
-                  style={{ backgroundColor: `${projet.category.color}40`, color: projet.category.color }}
+                  style={couleurEtiquette(projet.category.color)}
                 >
                   {projet.category.name}
                 </div>
@@ -82,11 +81,11 @@ export default async function ProjetPage({ params }: PageProps) {
             </div>
 
             {/* Title */}
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">{projet.title}</h1>
+            <h1 className="text-4xl md:text-5xl font-bold text-encre mb-6">{projet.title}</h1>
 
             {/* Excerpt */}
             {projet.excerpt && (
-              <p className="text-xl text-zinc-400 mb-8 leading-relaxed">{projet.excerpt}</p>
+              <p className="text-xl text-encre-2 mb-8 leading-relaxed">{projet.excerpt}</p>
             )}
 
             {/* Stats avec compteurs animés */}
@@ -108,16 +107,16 @@ export default async function ProjetPage({ params }: PageProps) {
             {/* Galerie photos */}
             {projet.gallery && projet.gallery.length > 0 && (
               <div className="mt-12">
-                <h2 className="text-2xl font-bold text-white mb-6">Galerie</h2>
+                <h2 className="text-2xl font-bold text-encre mb-6">Galerie</h2>
                 <ProjectGallery images={projet.gallery} />
               </div>
             )}
 
             {/* Testimonial */}
             {projet.testimonial && (
-              <div className="mt-12 bg-zinc-900 border border-zinc-800 rounded-2xl p-8">
-                <Icon icon="solar:chat-square-like-linear" className="text-[#7928ca] mb-4" width={32} />
-                <blockquote className="text-xl text-zinc-300 italic mb-6">
+              <div className="mt-12 carte rounded-2xl p-8">
+                <Icon icon="solar:chat-square-like-linear" className="text-accent-2 mb-4" width={32} />
+                <blockquote className="text-xl text-encre italic mb-6">
                   &ldquo;{projet.testimonial.quote}&rdquo;
                 </blockquote>
                 <div className="flex items-center gap-4">
@@ -125,15 +124,15 @@ export default async function ProjetPage({ params }: PageProps) {
                     <img
                       src={projet.testimonial.image}
                       alt={projet.testimonial.author || 'Client'}
-                      className="w-14 h-14 rounded-full object-cover border-2 border-zinc-700"
+                      className="w-14 h-14 rounded-full object-cover border-2 border-trait"
                     />
                   )}
                   <div>
                     {projet.testimonial.author && (
-                      <p className="text-white font-medium">{projet.testimonial.author}</p>
+                      <p className="text-encre font-medium">{projet.testimonial.author}</p>
                     )}
                     {(projet.testimonial.role || projet.testimonial.company) && (
-                      <p className="text-zinc-500 text-sm">
+                      <p className="text-encre-2 text-sm">
                         {projet.testimonial.role}
                         {projet.testimonial.role && projet.testimonial.company && ' — '}
                         {projet.testimonial.company}
@@ -148,40 +147,40 @@ export default async function ProjetPage({ params }: PageProps) {
           {/* Sidebar */}
           <div className="space-y-6">
             {/* Project Info */}
-            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
-              <h3 className="text-lg font-semibold text-white mb-4">Informations</h3>
+            <div className="carte rounded-2xl p-6">
+              <h3 className="text-lg font-semibold text-encre mb-4">Informations</h3>
               <dl className="space-y-4">
                 {projet.client_name && (
                   <div>
-                    <dt className="text-zinc-500 text-sm">Client</dt>
-                    <dd className="text-white font-medium">{projet.client_name}</dd>
+                    <dt className="text-encre-2 text-sm">Client</dt>
+                    <dd className="text-encre font-medium">{projet.client_name}</dd>
                   </div>
                 )}
                 {projet.location && (
                   <div>
-                    <dt className="text-zinc-500 text-sm">Lieu</dt>
-                    <dd className="text-white font-medium flex items-center gap-2">
-                      <Icon icon="solar:map-point-linear" width={16} className="text-zinc-500" />
+                    <dt className="text-encre-2 text-sm">Lieu</dt>
+                    <dd className="text-encre font-medium flex items-center gap-2">
+                      <Icon icon="solar:map-point-linear" width={16} className="text-encre-2" />
                       {projet.location}
                     </dd>
                   </div>
                 )}
                 {projet.event_name && (
                   <div>
-                    <dt className="text-zinc-500 text-sm">Événement</dt>
-                    <dd className="text-white font-medium">{projet.event_name}</dd>
+                    <dt className="text-encre-2 text-sm">Événement</dt>
+                    <dd className="text-encre font-medium">{projet.event_name}</dd>
                   </div>
                 )}
                 {projet.surface && (
                   <div>
-                    <dt className="text-zinc-500 text-sm">Surface</dt>
-                    <dd className="text-white font-medium">{projet.surface}</dd>
+                    <dt className="text-encre-2 text-sm">Surface</dt>
+                    <dd className="text-encre font-medium">{projet.surface}</dd>
                   </div>
                 )}
                 {projet.project_date && (
                   <div>
-                    <dt className="text-zinc-500 text-sm">Date</dt>
-                    <dd className="text-white font-medium">
+                    <dt className="text-encre-2 text-sm">Date</dt>
+                    <dd className="text-encre font-medium">
                       {new Date(projet.project_date).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}
                     </dd>
                   </div>
@@ -190,13 +189,13 @@ export default async function ProjetPage({ params }: PageProps) {
             </div>
 
             {/* CTA */}
-            <div className="bg-gradient-to-br from-[#ff2d55]/10 via-[#7928ca]/10 to-[#00d4ff]/10 border border-zinc-800 rounded-2xl p-6">
-              <h3 className="text-lg font-semibold text-white mb-2">Un projet similaire ?</h3>
-              <p className="text-zinc-400 text-sm mb-4">Discutons de votre prochain événement.</p>
+            <div className="encart border-trait rounded-2xl p-6">
+              <h3 className="text-lg font-semibold text-encre mb-2">Un projet similaire ?</h3>
+              <p className="text-encre-2 text-sm mb-4">Discutons de votre prochain événement.</p>
               <Link
                 prefetch={false}
                 href="/contact"
-                className="block w-full py-3 px-4 bg-gradient-to-r from-[#ff2d55] via-[#7928ca] to-[#00d4ff] text-white font-medium rounded-lg text-center hover:opacity-90 transition-opacity"
+                className="block w-full py-3 px-4 bouton font-medium rounded-lg text-center transition-opacity"
               >
                 Nous contacter
               </Link>
@@ -206,7 +205,7 @@ export default async function ProjetPage({ params }: PageProps) {
             <Link
               prefetch={false}
               href="/realisations"
-              className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
+              className="flex items-center gap-2 text-encre-2 hover:text-encre transition-colors"
             >
               <Icon icon="solar:arrow-left-linear" width={16} />
               Retour aux réalisations

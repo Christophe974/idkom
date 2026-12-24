@@ -1,12 +1,12 @@
 // Illustrations animées des machines de l'atelier (SVG + animations natives, sans script).
 // Ce sont des dessins, pas des photos : chaque machine est évoquée par son geste.
 
-const ROSE = '#ff2d55';
-const VIOLET = '#7928ca';
-const CYAN = '#00d4ff';
-const JAUNE = '#ffd166';
-const TRAIT = '#5a5a66';
-const CORPS = '#17171c';
+const ROSE = '#ff5a40';
+const VIOLET = '#ff8f73';
+const CYAN = '#3fae88';
+const JAUNE = '#f2a900';
+const TRAIT = '#a87b9f';
+const CORPS = '#1f0a1b';
 
 export type MachineKind = 'u1' | 'a1' | 'f2' | 'f1' | 'o1' | 'presse';
 
@@ -25,12 +25,12 @@ function ArtU1() {
   return (
     <svg {...svgProps} aria-label="Imprimante 3D à quatre têtes en train d'imprimer une pièce en quatre couleurs">
       <rect x="70" y="14" width="180" height="152" rx="12" fill={CORPS} stroke={TRAIT} strokeWidth="1.5" />
-      <rect x="82" y="26" width="156" height="14" rx="4" fill="#0e0e12" stroke={TRAIT} strokeWidth="1" />
+      <rect x="82" y="26" width="156" height="14" rx="4" fill="#12040f" stroke={TRAIT} strokeWidth="1" />
       {tetes.map((c, i) => (
         <rect key={c} x={96 + i * 36} y="29" width="20" height="10" rx="2.5" fill={c} opacity={i === 0 ? 0.25 : 0.95} />
       ))}
       {/* plateau */}
-      <rect x="100" y="142" width="120" height="6" rx="3" fill="#2a2a33" />
+      <rect x="100" y="142" width="120" height="6" rx="3" fill="#71466a" />
       {/* pièce en quatre couleurs */}
       {tetes.map((c, i) => (
         <rect key={c} x="128" y={132 - i * 10} width="64" height="10" rx="2" fill={c} opacity="0">
@@ -62,7 +62,7 @@ function ArtU1() {
 
 /** Bambu Lab A1 : le plateau va et vient, les quatre bobines tournent à côté. */
 function ArtA1() {
-  const bobines = [ROSE, '#ff7a1a', '#1e63d6', CYAN];
+  const bobines = [ROSE, '#ff5a40', '#1f7a5c', CYAN];
   return (
     <svg {...svgProps} aria-label="Imprimante 3D à plateau mobile avec ses quatre bobines">
       {/* colonne et bras */}
@@ -71,20 +71,20 @@ function ArtA1() {
       <rect x="72" y="60" width="128" height="8" rx="4" fill={CORPS} stroke={TRAIT} strokeWidth="1.5" />
       <g>
         <animateTransform attributeName="transform" type="translate" dur="1.8s" repeatCount="indefinite" values="-22 0;26 0;-22 0" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" />
-        <rect x="124" y="52" width="24" height="26" rx="4" fill="#26262e" stroke={TRAIT} strokeWidth="1.2" />
+        <rect x="124" y="52" width="24" height="26" rx="4" fill="#351030" stroke={TRAIT} strokeWidth="1.2" />
         <path d="M131 78 L136 86 L141 78 Z" fill="#d4d4d8" />
-        <circle cx="136" cy="88" r="4" fill="#ff7a1a" opacity="0.6">
+        <circle cx="136" cy="88" r="4" fill="#ff5a40" opacity="0.6">
           <animate attributeName="r" dur="0.7s" repeatCount="indefinite" values="2.5;6;2.5" />
         </circle>
       </g>
       {/* plateau qui coulisse, avec la boîte dessus */}
       <g>
         <animateTransform attributeName="transform" type="translate" dur="2.6s" repeatCount="indefinite" values="10 0;-10 0;10 0" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" />
-        <rect x="88" y="138" width="110" height="7" rx="3" fill="#2f2f39" />
-        <rect x="112" y="104" width="62" height="34" rx="4" fill="#1e63d6" />
-        <rect x="112" y="104" width="62" height="9" rx="4" fill="#2b74ea" />
-        <rect x="124" y="118" width="38" height="3" rx="1.5" fill="#ff7a1a" />
-        <rect x="130" y="125" width="26" height="3" rx="1.5" fill="#ff7a1a" opacity="0.7" />
+        <rect x="88" y="138" width="110" height="7" rx="3" fill="#71466a" />
+        <rect x="112" y="104" width="62" height="34" rx="4" fill="#1f7a5c" />
+        <rect x="112" y="104" width="62" height="9" rx="4" fill="#3fae88" />
+        <rect x="124" y="118" width="38" height="3" rx="1.5" fill="#ff5a40" />
+        <rect x="130" y="125" width="26" height="3" rx="1.5" fill="#ff5a40" opacity="0.7" />
       </g>
       {/* les quatre bobines */}
       {bobines.map((c, i) => {
@@ -112,8 +112,8 @@ function ArtF2() {
   return (
     <svg {...svgProps} aria-label="Laser fermé qui grave une étoile dans une planche de bois posée sur un tapis roulant">
       <rect x="92" y="10" width="136" height="80" rx="12" fill={CORPS} stroke={TRAIT} strokeWidth="1.5" />
-      <rect x="104" y="22" width="112" height="44" rx="6" fill="#221433" stroke={VIOLET} strokeWidth="1" opacity="0.9" />
-      <rect x="146" y="66" width="28" height="12" rx="3" fill="#26262e" stroke={TRAIT} strokeWidth="1" />
+      <rect x="104" y="22" width="112" height="44" rx="6" fill="#351030" stroke={VIOLET} strokeWidth="1" opacity="0.9" />
+      <rect x="146" y="66" width="28" height="12" rx="3" fill="#351030" stroke={TRAIT} strokeWidth="1" />
       <circle cx="204" cy="78" r="2.5" fill={VIOLET}>
         <animate attributeName="opacity" dur="1.2s" repeatCount="indefinite" values="1;0.2;1" />
       </circle>
@@ -137,7 +137,7 @@ function ArtF2() {
         <path d="M160 78 V122" stroke={VIOLET} strokeWidth="2.5">
           <animate attributeName="opacity" dur="0.25s" repeatCount="indefinite" values="1;0.55;1" />
         </path>
-        <circle cx="160" cy="124" r="5" fill="#c084fc">
+        <circle cx="160" cy="124" r="5" fill="#ff8f73">
           <animate attributeName="r" dur="0.5s" repeatCount="indefinite" values="3;7;3" />
           <animate attributeName="opacity" dur="0.5s" repeatCount="indefinite" values="0.9;0.4;0.9" />
         </circle>
@@ -163,7 +163,7 @@ function ArtF1() {
       </path>
       {/* étiquette en bois */}
       <rect x="96" y="112" width="124" height="34" rx="8" fill="#d9b382" />
-      <circle cx="108" cy="129" r="3.5" fill="#0c0c10" />
+      <circle cx="108" cy="129" r="3.5" fill="#12040f" />
       <clipPath id="f1-prenom">
         <rect x="118" y="112" width="0" height="34">
           <animate attributeName="width" dur="5s" repeatCount="indefinite" values="0;96;96;0" keyTimes="0;0.55;0.92;1" />
@@ -208,12 +208,12 @@ function ArtO1() {
       <g clipPath="url(#o1-depot)">
         <rect x="112" y="92" width="96" height="40" rx="8" fill="url(#o1-image)" />
         <circle cx="186" cy="106" r="7" fill="#fff3c4" />
-        <path d="M112 132 L140 108 L158 124 L172 114 L208 132 Z" fill="#0c0c10" opacity="0.35" />
+        <path d="M112 132 L140 108 L158 124 L172 114 L208 132 Z" fill="#12040f" opacity="0.35" />
       </g>
       {/* chariot */}
       <g>
         <animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" values="0 0;96 0;96 0;0 0" keyTimes="0;0.6;0.93;1" />
-        <rect x="100" y="56" width="24" height="26" rx="5" fill="#26262e" stroke={CYAN} strokeWidth="1.2" />
+        <rect x="100" y="56" width="24" height="26" rx="5" fill="#351030" stroke={CYAN} strokeWidth="1.2" />
         <path d="M112 82 V92" stroke={CYAN} strokeWidth="2" opacity="0.8">
           <animate attributeName="opacity" dur="0.3s" repeatCount="indefinite" values="0.9;0.3;0.9" />
         </path>
@@ -245,8 +245,8 @@ function ArtPresse() {
         <animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" values="0 0;0 62;0 62;0 0;0 0" keyTimes="0;0.2;0.4;0.52;1" calcMode="spline" keySplines="0.5 0 0.5 1;0 0 1 1;0.5 0 0.5 1;0 0 1 1" />
         <path d="M160 6 V24" stroke={TRAIT} strokeWidth="5" />
         <rect x="136" y="2" width="48" height="8" rx="4" fill={TRAIT} />
-        <rect x="112" y="24" width="96" height="16" rx="5" fill="#26262e" stroke={CYAN} strokeWidth="1.2" />
-        <rect x="118" y="40" width="84" height="4" rx="2" fill="#ff7a1a" opacity="0.85" />
+        <rect x="112" y="24" width="96" height="16" rx="5" fill="#351030" stroke={CYAN} strokeWidth="1.2" />
+        <rect x="118" y="40" width="84" height="4" rx="2" fill="#ff5a40" opacity="0.85" />
       </g>
     </svg>
   );
@@ -301,15 +301,15 @@ export function HeroStage() {
 
       <ellipse cx="260" cy="250" rx="220" ry="180" fill="url(#hero-lueur)" />
       {/* châssis */}
-      <rect x="70" y="40" width="380" height="350" rx="26" fill="#0d0d11" fillOpacity="0.85" stroke="url(#hero-cadre)" strokeWidth="2" />
-      <rect x="92" y="62" width="336" height="18" rx="6" fill="#16161c" stroke={TRAIT} strokeWidth="1" />
+      <rect x="70" y="40" width="380" height="350" rx="26" fill="#12040f" fillOpacity="0.85" stroke="url(#hero-cadre)" strokeWidth="2" />
+      <rect x="92" y="62" width="336" height="18" rx="6" fill="#1f0a1b" stroke={TRAIT} strokeWidth="1" />
       {[ROSE, VIOLET, CYAN, JAUNE].map((c, i) => (
         <rect key={c} x={116 + i * 78} y="65" width="54" height="12" rx="4" fill={c} opacity={i === 1 ? 0.25 : 0.9} />
       ))}
       <path d="M100 96 V352 M420 96 V352" stroke={TRAIT} strokeWidth="3" />
       {/* plateau */}
-      <rect x="120" y="334" width="280" height="10" rx="5" fill="#2a2a33" />
-      <rect x="120" y="344" width="280" height="4" rx="2" fill="#1a1a20" />
+      <rect x="120" y="334" width="280" height="10" rx="5" fill="#71466a" />
+      <rect x="120" y="344" width="280" height="4" rx="2" fill="#1f0a1b" />
 
       {/* la pièce */}
       <g>

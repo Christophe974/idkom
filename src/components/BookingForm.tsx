@@ -76,19 +76,19 @@ export default function BookingForm({ date, time, duration, onSubmit, onBack, is
   return (
     <div>
       {/* Récapitulatif */}
-      <div className="bg-zinc-800/50 border border-zinc-700 rounded-xl p-4 mb-6">
+      <div className="carte border-trait rounded-xl p-4 mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-[#7928ca]/10 flex items-center justify-center flex-shrink-0">
-            <Icon icon="solar:videocamera-record-linear" className="text-[#7928ca]" width={20} />
+          <div className="pave w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0">
+            <Icon icon="solar:videocamera-record-linear" className="text-accent-2" width={20} />
           </div>
           <div>
-            <p className="text-white font-medium">{formatDateFr(date)} à {time}</p>
-            <p className="text-zinc-500 text-sm">Visio Google Meet · {duration} min</p>
+            <p className="text-encre font-medium">{formatDateFr(date)} à {time}</p>
+            <p className="text-encre-2 text-sm">Visio Google Meet · {duration} min</p>
           </div>
           <button
             type="button"
             onClick={onBack}
-            className="ml-auto text-xs text-zinc-500 hover:text-white transition-colors"
+            className="ml-auto text-xs text-encre-2 hover:text-encre transition-colors"
           >
             Modifier
           </button>
@@ -102,7 +102,7 @@ export default function BookingForm({ date, time, duration, onSubmit, onBack, is
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="firstName" className="block text-sm font-medium text-zinc-400 mb-2">
+            <label htmlFor="firstName" className="block text-sm font-medium text-encre-2 mb-2">
               Prénom *
             </label>
             <input
@@ -112,12 +112,12 @@ export default function BookingForm({ date, time, duration, onSubmit, onBack, is
               value={formData.firstName}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-[#7928ca] transition-colors"
+              className="w-full px-4 py-3 bg-voile border border-trait rounded-lg text-encre placeholder-encre-3 focus:outline-none focus:border-aubergine transition-colors"
               placeholder="Jean-Pierre"
             />
           </div>
           <div>
-            <label htmlFor="lastName" className="block text-sm font-medium text-zinc-400 mb-2">
+            <label htmlFor="lastName" className="block text-sm font-medium text-encre-2 mb-2">
               Nom *
             </label>
             <input
@@ -127,14 +127,14 @@ export default function BookingForm({ date, time, duration, onSubmit, onBack, is
               value={formData.lastName}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-[#7928ca] transition-colors uppercase"
+              className="w-full px-4 py-3 bg-voile border border-trait rounded-lg text-encre placeholder-encre-3 focus:outline-none focus:border-aubergine transition-colors uppercase"
               placeholder="DUPONT"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="bookingEmail" className="block text-sm font-medium text-zinc-400 mb-2">
+          <label htmlFor="bookingEmail" className="block text-sm font-medium text-encre-2 mb-2">
             Email *
           </label>
           <input
@@ -144,14 +144,14 @@ export default function BookingForm({ date, time, duration, onSubmit, onBack, is
             value={formData.email}
             onChange={handleChange}
             required
-            className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-[#7928ca] transition-colors"
+            className="w-full px-4 py-3 bg-voile border border-trait rounded-lg text-encre placeholder-encre-3 focus:outline-none focus:border-aubergine transition-colors"
             placeholder="jean.dupont@exemple.fr"
           />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="bookingPhone" className="block text-sm font-medium text-zinc-400 mb-2">
+            <label htmlFor="bookingPhone" className="block text-sm font-medium text-encre-2 mb-2">
               Téléphone *
             </label>
             <input
@@ -161,12 +161,12 @@ export default function BookingForm({ date, time, duration, onSubmit, onBack, is
               value={formData.phone}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-[#7928ca] transition-colors"
+              className="w-full px-4 py-3 bg-voile border border-trait rounded-lg text-encre placeholder-encre-3 focus:outline-none focus:border-aubergine transition-colors"
               placeholder="06 12 34 56 78"
             />
           </div>
           <div>
-            <label htmlFor="bookingCompany" className="block text-sm font-medium text-zinc-400 mb-2">
+            <label htmlFor="bookingCompany" className="block text-sm font-medium text-encre-2 mb-2">
               Entreprise
             </label>
             <input
@@ -175,14 +175,14 @@ export default function BookingForm({ date, time, duration, onSubmit, onBack, is
               name="company"
               value={formData.company}
               onChange={handleChange}
-              className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-[#7928ca] transition-colors"
+              className="w-full px-4 py-3 bg-voile border border-trait rounded-lg text-encre placeholder-encre-3 focus:outline-none focus:border-aubergine transition-colors"
               placeholder="Ma Société"
             />
           </div>
         </div>
 
         {error && (
-          <div className="px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm">
+          <div className="px-4 py-3 bg-tomate/10 border border-tomate/20 rounded-lg text-accent text-sm">
             {error}
           </div>
         )}
@@ -190,7 +190,7 @@ export default function BookingForm({ date, time, duration, onSubmit, onBack, is
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-4 px-6 bg-gradient-to-r from-[#ff2d55] via-[#7928ca] to-[#00d4ff] text-white font-medium rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="w-full py-4 px-6 bouton font-medium rounded-lg transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           {isSubmitting ? (
             <>

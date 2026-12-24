@@ -1,10 +1,10 @@
+import { insecable } from '@/lib/typo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Icon } from '@iconify/react';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
-import AmbientBackground from '@/components/AmbientBackground';
 import ProjetCard from '@/components/ProjetCard';
 import { getHomepageData, getProjetBySlug, type Projet } from '@/lib/api';
 
@@ -173,43 +173,42 @@ export default async function Revival90Page() {
 
   return (
     <>
-      <AmbientBackground />
       <NavbarServer />
 
       <main className="relative z-10 min-h-screen">
         {/* Hero */}
-        <section className="pt-32 pb-20 px-6">
+        <section className="s-nuit pt-32 pb-20 px-6">
           <div className="max-w-7xl mx-auto">
-            <nav className="flex items-center gap-2 text-sm text-zinc-500 mb-8">
-              <Link prefetch={false} href="/" className="hover:text-white transition-colors">Accueil</Link>
+            <nav className="flex items-center gap-2 text-sm text-encre-2 mb-8">
+              <Link prefetch={false} href="/" className="hover:text-encre transition-colors">Accueil</Link>
               <Icon icon="solar:arrow-right-linear" width={14} />
-              <Link prefetch={false} href="/animations" className="hover:text-white transition-colors">Animations</Link>
+              <Link prefetch={false} href="/animations" className="hover:text-encre transition-colors">Animations</Link>
               <Icon icon="solar:arrow-right-linear" width={14} />
-              <span className="text-zinc-300">Revival 90</span>
+              <span className="text-encre">Revival 90</span>
             </nav>
 
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="animate-fade-in-up">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ff2d55]/10 border border-[#ff2d55]/20 text-sm text-[#ff2d55] mb-6">
+                <div className="inline-flex items-center gap-2 px-4 py-2 etiquette text-sm mb-6">
                   <Icon icon="solar:cassette-linear" width={18} />
                   Soirée à thème · partout en France
                 </div>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-encre leading-tight mb-6">
                   Revival 90
                   <br />
-                  <span className="gradient-text">la soirée années 90</span>
-                  <span className="block mt-3 text-2xl md:text-3xl font-semibold text-zinc-300">
+                  <span className="titre-couleur">la soirée années 90</span>
+                  <span className="block mt-3 text-2xl md:text-3xl font-semibold text-encre">
                     de votre séminaire d&apos;entreprise
                   </span>
                 </h1>
-                <p className="text-lg text-zinc-400 mb-4 max-w-xl leading-relaxed">
+                <p className="text-lg text-encre-2 mb-4 max-w-xl leading-relaxed">
                   La veille, un lien arrive. Trente secondes : un carton de grenier, une cassette, une télé
                   qui grésille. « Vous pensiez avoir oublié ? On va vérifier. » Le lendemain soir, chacun
                   récupère son badge et découvre son équipe : Tamagotchi, Game Boy, Walkman, VHS, Minitel
                   ou Bi-Bop. Les tubes reviennent, les vieilles rivalités aussi.
                 </p>
-                <p className="text-zinc-500 mb-8 max-w-xl leading-relaxed">
-                  Revival 90 se joue avec <Link href="/animations/pulse" className="text-[#ff2d55] hover:underline">PULSE</Link> :
+                <p className="text-encre-2 mb-8 max-w-xl leading-relaxed">
+                  Revival 90 se joue avec <Link href="/animations/pulse" className="text-accent hover:underline">PULSE</Link> :
                   chacun sur son téléphone, le classement en direct sur grand écran, et des enchères pour
                   finir. On apporte le décor, les jeux et les animateurs.
                 </p>
@@ -217,7 +216,7 @@ export default async function Revival90Page() {
                   <Link
                     prefetch={false}
                     href="/contact"
-                    className="group px-8 py-4 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all duration-300 inline-flex items-center"
+                    className="group px-8 py-4 rounded-full bouton font-medium transition-all duration-300 inline-flex items-center"
                   >
                     Raconter ma soirée
                     <Icon icon="solar:arrow-right-linear" className="ml-2 group-hover:translate-x-1 transition-transform" width={20} />
@@ -225,7 +224,7 @@ export default async function Revival90Page() {
                   <Link
                     prefetch={false}
                     href="/animations/pulse"
-                    className="px-8 py-4 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                    className="bouton-2 px-8 py-4 rounded-full font-medium transition-all duration-300 inline-flex items-center"
                   >
                     <Icon icon="solar:gamepad-linear" className="mr-2" width={20} />
                     Comment se joue la partie
@@ -234,7 +233,7 @@ export default async function Revival90Page() {
               </div>
 
               <div className="relative animate-fade-in-up delay-200">
-                <div className="aspect-[16/9] rounded-3xl bg-gradient-to-br from-zinc-800/50 to-zinc-900/50 border border-white/10 overflow-hidden relative">
+                <div className="aspect-[16/9] rounded-3xl carte overflow-hidden relative">
                   <Image
                     src={HERO_IMAGE}
                     alt="Affiche néon Revival 90 : une soirée, une décennie, vos souvenirs vont jouer contre vous"
@@ -244,14 +243,14 @@ export default async function Revival90Page() {
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
                 </div>
-                <div className="absolute -bottom-6 left-4 sm:-left-6 p-4 rounded-2xl bg-zinc-900/90 backdrop-blur-sm border border-white/10 shadow-xl">
+                <div className="absolute -bottom-6 left-4 sm:-left-6 p-4 rounded-2xl carte shadow-xl">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center">
-                      <Icon icon="solar:users-group-two-rounded-linear" className="text-white" width={24} />
+                    <div className="w-12 h-12 rounded-xl pave flex items-center justify-center">
+                      <Icon icon="solar:users-group-two-rounded-linear" className="text-encre" width={24} />
                     </div>
                     <div>
-                      <p className="text-2xl font-bold text-white">6 équipes</p>
-                      <p className="text-xs text-zinc-500">qui portent le nom d&apos;un objet culte</p>
+                      <p className="text-2xl font-bold text-encre">6 équipes</p>
+                      <p className="text-xs text-encre-2">qui portent le nom d&apos;un objet culte</p>
                     </div>
                   </div>
                 </div>
@@ -261,17 +260,17 @@ export default async function Revival90Page() {
         </section>
 
         {/* Teaser */}
-        <section className="pb-20 px-6">
+        <section className="py-20 px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-8">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Le teaser <span className="gradient-text">de la veille</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Le teaser <span className="titre-couleur">de la veille</span>
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 Trente secondes envoyées avec l&apos;inscription. Vos invités arrivent en sachant déjà qu&apos;ils vont jouer.
               </p>
             </div>
-            <div className="relative aspect-video rounded-3xl overflow-hidden border border-white/10 bg-black">
+            <div className="relative aspect-video rounded-3xl overflow-hidden nuit bg-nuit">
               <video
                 className="absolute inset-0 w-full h-full"
                 controls
@@ -287,19 +286,19 @@ export default async function Revival90Page() {
         </section>
 
         {/* Pourquoi les années 90 */}
-        <section className="py-20 px-6 border-y border-white/5 bg-zinc-900/30">
+        <section className="s-nuit py-20 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                Vos souvenirs vont <span className="gradient-text">jouer contre vous</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+                Vos souvenirs vont <span className="titre-couleur">jouer contre vous</span>
               </h2>
-              <p className="text-zinc-400 leading-relaxed">
+              <p className="text-encre-2 leading-relaxed">
                 Ceux qui avaient quinze ans en 1995 mènent aujourd&apos;hui les équipes. Les plus jeunes ont grandi
                 avec les reprises. Trois notes d&apos;un tube de l&apos;époque, et toute la salle chante la suite :
                 le directeur commercial comme l&apos;alternant arrivé en septembre.
               </p>
             </div>
-            <div className="relative aspect-[16/5] rounded-3xl overflow-hidden border border-white/10">
+            <div className="relative aspect-[16/5] rounded-3xl overflow-hidden border border-trait">
               <Image
                 src={`${ASSETS}/revival-90-bar-enseigne-neon.webp`}
                 alt="Enseigne néon Revival entourée d'étagères de cassettes, baladeur, boombox, console portable et boule à facettes"
@@ -315,10 +314,10 @@ export default async function Revival90Page() {
         <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Le déroulé <span className="gradient-text">d&apos;une soirée Revival 90</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Le déroulé <span className="titre-couleur">d&apos;une soirée Revival 90</span>
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 Une soirée seule ou une journée de séminaire entière : chaque moment rapporte des points à la même équipe.
               </p>
             </div>
@@ -327,15 +326,15 @@ export default async function Revival90Page() {
               {steps.map((step, index) => (
                 <div
                   key={step.title}
-                  className="relative p-8 rounded-3xl bg-zinc-900/50 backdrop-blur-sm border border-white/10 animate-fade-in-up"
+                  className="relative p-8 rounded-3xl carte animate-fade-in-up"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <span className="absolute top-6 right-6 text-5xl font-bold text-white/5">{index + 1}</span>
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#ff2d55]/20 to-[#7928ca]/20 border border-white/10 flex items-center justify-center mb-5">
-                    <Icon icon={step.icon} className="text-white" width={28} />
+                  <span className="absolute top-6 right-6 text-5xl font-bold text-encre/15">{index + 1}</span>
+                  <div className="w-14 h-14 rounded-2xl pave flex items-center justify-center mb-5">
+                    <Icon icon={step.icon} className="text-encre" width={28} />
                   </div>
-                  <h3 className="text-xl font-semibold text-white mb-3">{step.title}</h3>
-                  <p className="text-zinc-500 text-sm leading-relaxed">{step.description}</p>
+                  <h3 className="text-xl font-semibold text-encre mb-3">{step.title}</h3>
+                  <p className="text-encre-2 text-sm leading-relaxed">{step.description}</p>
                 </div>
               ))}
             </div>
@@ -343,13 +342,13 @@ export default async function Revival90Page() {
         </section>
 
         {/* Équipes */}
-        <section className="py-24 px-6 bg-gradient-to-b from-transparent via-[#7928ca]/5 to-transparent">
+        <section className="s-vert py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Six équipes, <span className="gradient-text">six objets cultes</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Six équipes, <span className="titre-couleur">six objets cultes</span>
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 Chaque table porte un nom qui fait sourire avant même le premier jeu. Les noms peuvent aussi venir
                 de votre histoire.
               </p>
@@ -357,13 +356,13 @@ export default async function Revival90Page() {
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {teams.map((team) => (
-                <div key={team.name} className="p-6 rounded-2xl bg-zinc-900/50 border border-white/10 flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#ff2d55]/10 border border-[#ff2d55]/20 flex items-center justify-center flex-shrink-0">
-                    <Icon icon={team.icon} className="text-[#ff2d55]" width={24} />
+                <div key={team.name} className="p-6 rounded-2xl carte flex items-start gap-4">
+                  <div className="pave w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Icon icon={team.icon} className="text-accent" width={24} />
                   </div>
                   <div>
-                    <p className="text-white font-semibold">Équipe {team.name}</p>
-                    <p className="text-zinc-500 text-sm">{team.memory}</p>
+                    <p className="text-encre font-semibold">Équipe {team.name}</p>
+                    <p className="text-encre-2 text-sm">{team.memory}</p>
                   </div>
                 </div>
               ))}
@@ -375,14 +374,14 @@ export default async function Revival90Page() {
         <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto grid lg:grid-cols-5 gap-10 items-center">
             <div className="lg:col-span-2">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                Le bar <span className="gradient-text">Revival</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+                Le bar <span className="titre-couleur">Revival</span>
               </h2>
-              <p className="text-zinc-400 leading-relaxed mb-4">
+              <p className="text-encre-2 leading-relaxed mb-4">
                 Des néons, des cassettes, une boombox et une boule à facettes : le bar prend les couleurs de la
                 décennie, les écrans aussi.
               </p>
-              <p className="text-zinc-500 leading-relaxed">
+              <p className="text-encre-2 leading-relaxed">
                 Il nous faut une prise électrique et l&apos;accès à la salle deux heures avant vos invités. Le décor,
                 les écrans, le son, les jeux et les animateurs arrivent avec nous, que la soirée soit à Montbéliard,
                 à Lyon ou à Paris.
@@ -390,11 +389,11 @@ export default async function Revival90Page() {
             </div>
             <div className="lg:col-span-3 grid grid-cols-2 gap-4">
               {decor.map((item) => (
-                <figure key={item.src} className="rounded-3xl bg-zinc-900/50 border border-white/10 overflow-hidden">
+                <figure key={item.src} className="rounded-3xl carte overflow-hidden">
                   <div className="relative aspect-square">
                     <Image src={item.src} alt={item.alt} fill className="object-cover" sizes="(max-width: 1024px) 50vw, 30vw" />
                   </div>
-                  <figcaption className="p-4 text-sm text-zinc-400">{item.caption}</figcaption>
+                  <figcaption className="p-4 text-sm text-encre-2">{item.caption}</figcaption>
                 </figure>
               ))}
             </div>
@@ -403,19 +402,19 @@ export default async function Revival90Page() {
 
         {/* La soirée Orange et les autres */}
         {projets.length > 0 && (
-          <section className="py-24 px-6 bg-zinc-900/30">
+          <section className="s-blanc py-24 px-6">
             <div className="max-w-7xl mx-auto">
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
                 <div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-white">
-                    Revival 90 chez Orange, <span className="gradient-text">et d&apos;autres soirées PULSE</span>
+                  <h2 className="text-3xl md:text-4xl font-bold text-encre">
+                    Revival 90 chez Orange, <span className="titre-couleur">et d&apos;autres soirées PULSE</span>
                   </h2>
-                  <p className="text-zinc-500 mt-2">La soirée telle qu&apos;elle s&apos;est jouée, puis le même jeu dans un autre décor.</p>
+                  <p className="text-encre-2 mt-2">La soirée telle qu&apos;elle s&apos;est jouée, puis le même jeu dans un autre décor.</p>
                 </div>
                 <Link
                   prefetch={false}
                   href="/animations"
-                  className="text-sm text-zinc-400 hover:text-white transition-colors flex items-center gap-2 group"
+                  className="text-sm text-encre-2 hover:text-encre transition-colors flex items-center gap-2 group"
                 >
                   Toutes nos animations
                   <Icon icon="solar:arrow-right-linear" className="group-hover:translate-x-1 transition-transform" width={16} />
@@ -434,24 +433,24 @@ export default async function Revival90Page() {
         <section className="py-24 px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Questions <span className="gradient-text">fréquentes</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Questions <span className="titre-couleur">fréquentes</span>
               </h2>
-              <p className="text-zinc-400">Déguisements, générations, séminaire, déplacement : les réponses courtes.</p>
+              <p className="text-encre-2">Déguisements, générations, séminaire, déplacement : les réponses courtes.</p>
             </div>
 
             <div className="space-y-4">
               {faqs.map((faq) => (
-                <details key={faq.question} className="group rounded-2xl bg-zinc-900/50 border border-white/10 overflow-hidden">
-                  <summary className="flex items-center justify-between cursor-pointer p-6 text-white font-medium hover:bg-white/5 transition-colors">
-                    <span className="pr-4">{faq.question}</span>
+                <details key={faq.question} className="group rounded-2xl carte overflow-hidden">
+                  <summary className="flex items-center justify-between cursor-pointer p-6 text-encre font-medium hover:bg-voile transition-colors">
+                    <span className="pr-4">{insecable(faq.question)}</span>
                     <Icon
                       icon="solar:alt-arrow-down-linear"
-                      className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-zinc-500"
+                      className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-encre-2"
                       width={20}
                     />
                   </summary>
-                  <div className="px-6 pb-6 text-zinc-400 leading-relaxed">{faq.answer}</div>
+                  <div className="px-6 pb-6 text-encre-2 leading-relaxed">{faq.answer}</div>
                 </details>
               ))}
             </div>
@@ -459,19 +458,19 @@ export default async function Revival90Page() {
         </section>
 
         {/* CTA final */}
-        <section className="py-24 px-6 border-t border-white/5">
+        <section className="s-moutarde py-24 px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Prêts à <span className="gradient-text">rembobiner</span>&nbsp;?
+            <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+              Prêts à <span className="titre-couleur">rembobiner</span>&nbsp;?
             </h2>
-            <p className="text-zinc-400 mb-8 max-w-2xl mx-auto">
+            <p className="text-encre-2 mb-8 max-w-2xl mx-auto">
               Dites-nous combien vous serez, où et quand. On revient avec un déroulé et un prix, route comprise.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
                 prefetch={false}
                 href="/contact"
-                className="group px-10 py-5 rounded-full gradient-bg font-semibold text-lg text-white hover:shadow-xl hover:shadow-[#7928ca]/30 transition-all duration-300 inline-flex items-center"
+                className="group px-10 py-5 rounded-full bouton font-semibold text-lg transition-all duration-300 inline-flex items-center"
               >
                 Raconter ma soirée
                 <Icon icon="solar:arrow-right-linear" className="ml-3 group-hover:translate-x-2 transition-transform" width={24} />
@@ -479,7 +478,7 @@ export default async function Revival90Page() {
               <Link
                 prefetch={false}
                 href="/rendez-vous"
-                className="px-10 py-5 rounded-full bg-white/5 border border-white/10 font-semibold text-lg text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                className="bouton-2 px-10 py-5 rounded-full font-semibold text-lg transition-all duration-300 inline-flex items-center"
               >
                 <Icon icon="solar:calendar-linear" className="mr-3" width={24} />
                 Réserver un créneau

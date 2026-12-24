@@ -4,7 +4,6 @@ import Image from 'next/image';
 import { Icon } from '@iconify/react';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
-import AmbientBackground from '@/components/AmbientBackground';
 import Counter from '@/components/Counter';
 import Reveal from '@/components/machines/Reveal';
 import machines from '@/components/machines/machines.module.css';
@@ -24,7 +23,6 @@ const A = '/urne-noel';
 const OG_IMAGE = `https://www.idkom.fr${A}/og.jpg`;
 const STORY = `${A}/story.mp4`;
 const PLAN_PDF = `${A}/plan-de-montage-urne-de-noel.pdf`;
-const OR = '#ffd27a';
 
 export const metadata: Metadata = {
   title: 'Urne de Noël sur mesure : la boîte aux dessins qui dit merci',
@@ -295,43 +293,41 @@ export default async function UrneDeNoelPage() {
 
   return (
     <>
-      <AmbientBackground />
       <NavbarServer />
 
       <main className="relative z-10 min-h-screen overflow-x-clip">
         {/* Hero */}
         <section className="pt-32 pb-20 px-6">
           <div className="max-w-7xl mx-auto">
-            <nav className="flex items-center gap-2 text-sm text-zinc-500 mb-10" aria-label="Fil d'Ariane">
-              <Link prefetch={false} href="/" className="hover:text-white transition-colors">Accueil</Link>
+            <nav className="flex items-center gap-2 text-sm text-encre-2 mb-10" aria-label="Fil d'Ariane">
+              <Link prefetch={false} href="/" className="hover:text-encre transition-colors">Accueil</Link>
               <Icon icon="solar:arrow-right-linear" width={14} />
-              <Link prefetch={false} href="/atelier" className="hover:text-white transition-colors">L&apos;Atelier</Link>
+              <Link prefetch={false} href="/atelier" className="hover:text-encre transition-colors">L&apos;Atelier</Link>
               <Icon icon="solar:arrow-right-linear" width={14} />
-              <span className="text-zinc-300">Urne de Noël</span>
+              <span className="text-encre">Urne de Noël</span>
             </nav>
 
             <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
               <div className="animate-fade-in-up">
                 <div
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm mb-6 border"
-                  style={{ color: OR, backgroundColor: `${OR}1a`, borderColor: `${OR}40` }}
+                  className="inline-flex items-center gap-2 px-4 py-2 text-sm mb-6 etiquette"
                 >
                   <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ backgroundColor: OR }} />
-                    <span className="relative inline-flex rounded-full h-2 w-2" style={{ backgroundColor: OR }} />
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-tomate" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-tomate" />
                   </span>
                   {chiffres.total} dessins postés depuis le 28 novembre
                 </div>
-                <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-[1.05] mb-6">
+                <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-encre leading-[1.05] mb-6">
                   La maison du père Noël
-                  <span className="block gradient-text mt-2">La boîte aux dessins qui dit merci.</span>
+                  <span className="block titre-couleur mt-2">La boîte aux dessins qui dit merci.</span>
                 </h1>
-                <p className="text-lg text-zinc-400 mb-4 max-w-xl leading-relaxed">
+                <p className="text-lg text-encre-2 mb-4 max-w-xl leading-relaxed">
                   Il a trois ans, un dessin dans la main, et il monte sur la marche. La feuille disparaît dans le toit.
                   Une petite voix répond : « Oh, un beau dessin ! Je cours le porter au père Noël ! » Et toute la maison
                   s&apos;illumine. Il se retourne vers ses parents. Il en veut un deuxième.
                 </p>
-                <p className="text-zinc-500 mb-8 max-w-xl leading-relaxed">
+                <p className="text-encre-2 mb-8 max-w-xl leading-relaxed">
                   Cette maison en pain d&apos;épices, on l&apos;a dessinée, montée, habillée et câblée à l&apos;atelier
                   pour le chalet du père Noël du Mois Givré, à Belfort, aux couleurs du Crédit Mutuel. Voici comment elle
                   est née, vis par vis.
@@ -339,14 +335,14 @@ export default async function UrneDeNoelPage() {
                 <div className="flex flex-wrap gap-4">
                   <a
                     href="#lutin"
-                    className="group px-8 py-4 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all duration-300 inline-flex items-center"
+                    className="group px-8 py-4 rounded-full bouton font-medium transition-all duration-300 inline-flex items-center"
                   >
                     <Icon icon="solar:volume-loud-linear" className="mr-2" width={20} />
                     Écouter le lutin
                   </a>
                   <a
                     href="#montage"
-                    className="px-8 py-4 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                    className="bouton-2 px-8 py-4 rounded-full font-medium transition-all duration-300 inline-flex items-center"
                   >
                     Voir le montage
                     <Icon icon="solar:arrow-down-linear" className="ml-2" width={20} />
@@ -357,10 +353,10 @@ export default async function UrneDeNoelPage() {
               <div className="relative animate-fade-in-up delay-200 max-w-md mx-auto w-full">
                 <div
                   className={`absolute -inset-8 rounded-full blur-3xl ${machines.halo}`}
-                  style={{ background: 'radial-gradient(closest-side, rgba(255,196,92,0.30), rgba(255,45,85,0.12), transparent)' }}
+                  style={{ background: 'radial-gradient(closest-side, rgba(242,169,0,0.55), rgba(255,122,89,0.25), transparent)' }}
                 />
                 <Guirlande className="absolute -top-5 left-2 right-2 z-10" />
-                <div className="relative aspect-[3/4] rounded-3xl overflow-hidden border border-white/10">
+                <div className="relative aspect-[3/4] rounded-3xl overflow-hidden border border-trait">
                   <Image
                     src={`${A}/chalet.webp`}
                     alt="La maison du père Noël en pain d'épices dans le chalet : le toit « Boîte aux dessins des enfants », la façade au logo Crédit Mutuel et la marche devant"
@@ -370,14 +366,14 @@ export default async function UrneDeNoelPage() {
                     sizes="(max-width: 1024px) 100vw, 40vw"
                   />
                 </div>
-                <div className={`absolute -bottom-6 left-2 sm:-left-6 p-4 rounded-2xl bg-zinc-900/90 backdrop-blur-sm border border-white/10 shadow-xl ${machines.flotte}`}>
+                <div className={`absolute -bottom-6 left-2 sm:-left-6 p-4 rounded-2xl carte shadow-xl ${machines.flotte}`}>
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${OR}26` }}>
-                      <Icon icon="solar:ruler-angular-linear" width={24} style={{ color: OR }} />
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center pave">
+                      <Icon icon="solar:ruler-angular-linear" width={24} className="text-accent" />
                     </div>
                     <div>
-                      <p className="text-2xl font-bold text-white">90 cm</p>
-                      <p className="text-xs text-zinc-500">la fente, à hauteur de trois ans</p>
+                      <p className="text-2xl font-bold text-encre">90 cm</p>
+                      <p className="text-xs text-encre-2">la fente, à hauteur de trois ans</p>
                     </div>
                   </div>
                 </div>
@@ -387,7 +383,7 @@ export default async function UrneDeNoelPage() {
         </section>
 
         {/* Chiffres */}
-        <section className="py-14 px-6 border-y border-white/5 bg-zinc-900/30">
+        <section className="s-nuit py-14 px-6">
           <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {([
               [chiffres.total, 'dessins postés, et ça continue'],
@@ -396,8 +392,8 @@ export default async function UrneDeNoelPage() {
               [12, 'étapes de montage'],
             ] as [number, string][]).map(([n, label]) => (
               <div key={label}>
-                <Counter target={n} duration={1400} className="text-5xl md:text-6xl font-bold gradient-text" />
-                <p className="mt-2 text-sm text-zinc-500">{label}</p>
+                <Counter target={n} duration={1400} className="text-5xl md:text-6xl font-bold titre-couleur" />
+                <p className="mt-2 text-sm text-encre-2">{label}</p>
               </div>
             ))}
           </div>
@@ -407,7 +403,7 @@ export default async function UrneDeNoelPage() {
         <section className="py-24 px-6 scroll-mt-24" id="film">
           <div className="max-w-6xl mx-auto grid lg:grid-cols-[0.8fr_1.2fr] gap-12 items-center">
             <Reveal className="max-w-xs mx-auto w-full">
-              <div className="relative aspect-[9/16] rounded-3xl overflow-hidden border border-white/10 bg-black">
+              <div className="relative aspect-[9/16] rounded-3xl overflow-hidden nuit bg-nuit">
                 <video
                   className="absolute inset-0 w-full h-full"
                   controls
@@ -419,15 +415,15 @@ export default async function UrneDeNoelPage() {
                   <source src={STORY} type="video/mp4" />
                 </video>
               </div>
-              <p className="mt-4 text-center text-sm text-zinc-500">11 secondes, à Belfort · mettez le son</p>
+              <p className="mt-4 text-center text-sm text-encre-2">11 secondes, à Belfort · mettez le son</p>
             </Reveal>
             <div>
               <Reveal>
-                <p className="text-sm uppercase tracking-widest mb-3" style={{ color: OR }}>Trois secondes</p>
-                <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
-                  Ce qui se passe <span className="gradient-text">quand un dessin tombe</span>
+                <p className="text-sm uppercase tracking-widest mb-3 text-accent">Trois secondes</p>
+                <h2 className="text-3xl md:text-5xl font-bold text-encre mb-6 leading-tight">
+                  Ce qui se passe <span className="titre-couleur">quand un dessin tombe</span>
                 </h2>
-                <p className="text-zinc-400 leading-relaxed mb-10 max-w-xl">
+                <p className="text-encre-2 leading-relaxed mb-10 max-w-xl">
                   Une urne, d&apos;habitude, c&apos;est une boîte qui se tait. Celle-ci répond. Et c&apos;est ce
                   moment-là que les enfants racontent en sortant du chalet.
                 </p>
@@ -436,15 +432,15 @@ export default async function UrneDeNoelPage() {
                 {moments.map((m, i) => (
                   <Reveal key={m.title} delay={i * 120}>
                     <li className="flex items-start gap-5">
-                      <span className="relative flex-shrink-0 w-14 h-14 rounded-2xl gradient-bg flex items-center justify-center shadow-lg shadow-[#7928ca]/30">
-                        <Icon icon={m.icon} className="text-white" width={26} />
-                        <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-black border border-white/20 text-[11px] font-bold text-white flex items-center justify-center">
+                      <span className="relative flex-shrink-0 w-14 h-14 rounded-2xl pave flex items-center justify-center">
+                        <Icon icon={m.icon} className="text-encre" width={26} />
+                        <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full nuit bg-nuit border-trait text-[11px] font-bold text-encre flex items-center justify-center">
                           {i + 1}
                         </span>
                       </span>
                       <span>
-                        <span className="block text-xl font-semibold text-white mb-1">{m.title}</span>
-                        <span className="block text-zinc-400 leading-relaxed">{m.text}</span>
+                        <span className="block text-xl font-semibold text-encre mb-1">{m.title}</span>
+                        <span className="block text-encre-2 leading-relaxed">{m.text}</span>
                       </span>
                     </li>
                   </Reveal>
@@ -455,14 +451,14 @@ export default async function UrneDeNoelPage() {
         </section>
 
         {/* La voix du lutin */}
-        <section className="py-24 px-6 bg-zinc-900/30 border-y border-white/5 scroll-mt-24" id="lutin">
+        <section className="py-24 px-6 bg-voile border-y border-trait scroll-mt-24" id="lutin">
           <div className="max-w-5xl mx-auto">
             <Reveal className="text-center mb-12">
-              <p className="text-sm uppercase tracking-widest text-[#ff2d55] mb-3">La voix</p>
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
-                Dix façons <span className="gradient-text">de dire merci</span>
+              <p className="text-sm uppercase tracking-widest text-accent mb-3">La voix</p>
+              <h2 className="text-3xl md:text-5xl font-bold text-encre mb-4 leading-tight">
+                Dix façons <span className="titre-couleur">de dire merci</span>
               </h2>
-              <p className="text-zinc-400 leading-relaxed max-w-2xl mx-auto">
+              <p className="text-encre-2 leading-relaxed max-w-2xl mx-auto">
                 Ce n&apos;est pas le père Noël qui parle : il est assis juste à côté, ce serait louche. C&apos;est un
                 lutin, pressé, ravi, un peu essoufflé. On a écouté quatre voix avant de trouver la sienne. La première
                 version avait l&apos;accent canadien, et disait « une dessin ». On a recommencé.
@@ -482,9 +478,9 @@ export default async function UrneDeNoelPage() {
                 <div className="relative max-w-sm mx-auto">
                   <div
                     className={`absolute -inset-6 rounded-full blur-3xl ${machines.halo}`}
-                    style={{ background: 'radial-gradient(closest-side, rgba(0,212,255,0.22), rgba(121,40,202,0.14), transparent)' }}
+                    style={{ background: 'radial-gradient(closest-side, rgba(31,122,92,0.4), rgba(242,169,0,0.2), transparent)' }}
                   />
-                  <div className="relative aspect-[9/16] rounded-3xl overflow-hidden border border-white/10">
+                  <div className="relative aspect-[9/16] rounded-3xl overflow-hidden border border-trait">
                     <Image
                       src={`${A}/carte-platine.webp`}
                       alt="La carte électronique de l'urne sur sa platine noire imprimée en 3D : la carte verte à borniers, la petite carte son violette, les deux connecteurs orange, la colonne du capteur en haut"
@@ -493,25 +489,25 @@ export default async function UrneDeNoelPage() {
                       sizes="(max-width: 1024px) 100vw, 30vw"
                     />
                   </div>
-                  <div className={`absolute top-8 -right-2 sm:-right-8 px-4 py-3 rounded-2xl bg-zinc-900/90 backdrop-blur-sm border border-white/10 shadow-xl ${machines.flotteLent}`}>
-                    <p className="text-xl font-bold text-white">13 × 13 cm</p>
-                    <p className="text-xs text-zinc-500">tout tient sous le toit</p>
+                  <div className={`absolute top-8 -right-2 sm:-right-8 px-4 py-3 rounded-2xl carte shadow-xl ${machines.flotteLent}`}>
+                    <p className="text-xl font-bold text-encre">13 × 13 cm</p>
+                    <p className="text-xs text-encre-2">tout tient sous le toit</p>
                   </div>
                 </div>
               </Reveal>
 
               <div>
                 <Reveal>
-                  <p className="text-sm uppercase tracking-widest text-[#00d4ff] mb-3">Sous le toit</p>
-                  <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
-                    La carte électronique, <span className="gradient-text">celle que personne ne voit</span>
+                  <p className="text-sm uppercase tracking-widest text-accent-3 mb-3">Sous le toit</p>
+                  <h2 className="text-3xl md:text-5xl font-bold text-encre mb-6 leading-tight">
+                    La carte électronique, <span className="titre-couleur">celle que personne ne voit</span>
                   </h2>
-                  <p className="text-zinc-400 leading-relaxed mb-4 max-w-2xl">
+                  <p className="text-encre-2 leading-relaxed mb-4 max-w-2xl">
                     Les enfants n&apos;y pensent pas une seconde, et c&apos;est très bien. Derrière la fente, il y a une
                     platine noire grande comme la main, imprimée à l&apos;atelier. Dessus, tout ce qui fait vivre la
                     maison, à sa place, clipsé, repéré.
                   </p>
-                  <p className="text-zinc-500 leading-relaxed mb-10 max-w-2xl">
+                  <p className="text-encre-2 leading-relaxed mb-10 max-w-2xl">
                     Elle a été dessinée trois fois. À la deuxième, les câbles sortaient du côté où tombent les dessins :
                     une feuille aurait fini par s&apos;y accrocher. On a tout retourné, et on a recommencé.
                   </p>
@@ -521,17 +517,17 @@ export default async function UrneDeNoelPage() {
                   {organes.map((o, i) => (
                     <Reveal key={o.title} delay={(i % 2) * 110} className="h-full">
                       <article
-                        className={`${machines.carte} h-full rounded-3xl bg-zinc-950 p-6`}
-                        style={{ '--teinte': i % 3 === 0 ? '#00d4ff' : i % 3 === 1 ? '#7928ca' : '#ff2d55' } as React.CSSProperties}
+                        className={`${machines.carte} h-full rounded-3xl carte p-6`}
+                        style={{ '--teinte': i % 3 === 0 ? '#1f7a5c' : i % 3 === 1 ? '#f2a900' : '#e8442e' } as React.CSSProperties}
                       >
                         <div className="flex items-center gap-3 mb-3">
-                          <span className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
-                            <Icon icon={o.icon} className="text-white" width={22} />
+                          <span className="w-11 h-11 rounded-xl pave flex items-center justify-center">
+                            <Icon icon={o.icon} className="text-encre" width={22} />
                           </span>
-                          <h3 className="text-xl font-semibold text-white">{o.title}</h3>
+                          <h3 className="text-xl font-semibold text-encre">{o.title}</h3>
                         </div>
-                        <p className="text-sm text-zinc-400 leading-relaxed mb-4">{o.text}</p>
-                        <span className="text-xs px-2.5 py-1 rounded-full bg-white/5 text-zinc-500">{o.note}</span>
+                        <p className="text-sm text-encre-2 leading-relaxed mb-4">{o.text}</p>
+                        <span className="text-xs px-2.5 py-1 rounded-full bg-voile text-encre-2">{o.note}</span>
                       </article>
                     </Reveal>
                   ))}
@@ -542,7 +538,7 @@ export default async function UrneDeNoelPage() {
             {/* L'établi */}
             <div className="mt-16 grid md:grid-cols-[1.25fr_0.75fr] gap-6">
               <Reveal className="h-full">
-                <figure className="relative h-full min-h-[340px] rounded-3xl overflow-hidden border border-white/10">
+                <figure className="relative h-full min-h-[340px] rounded-3xl overflow-hidden border border-trait">
                   <Image
                     src={`${A}/carte-table.webp`}
                     alt="Le premier montage sur la table : la carte verte, la carte son, le capteur au bout de ses fils, les connecteurs orange et l'arrivée de courant"
@@ -550,11 +546,11 @@ export default async function UrneDeNoelPage() {
                     className="object-cover object-[center_72%]"
                     sizes="(max-width: 768px) 100vw, 60vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-                  <figcaption className="absolute bottom-0 left-0 right-0 p-7">
-                    <span className="block text-xs uppercase tracking-widest text-[#00d4ff] mb-2">Avant</span>
-                    <span className="block text-2xl font-bold text-white mb-2">D&apos;abord sur la table</span>
-                    <span className="block text-zinc-300 leading-relaxed max-w-lg">
+                  <div className="absolute inset-0 bg-gradient-to-t from-nuit via-nuit/30 to-transparent" />
+                  <figcaption className="nuit absolute bottom-0 left-0 right-0 p-7">
+                    <span className="block text-xs uppercase tracking-widest text-ambre mb-2">Avant</span>
+                    <span className="block text-2xl font-bold text-encre mb-2">D&apos;abord sur la table</span>
+                    <span className="block text-encre leading-relaxed max-w-lg">
                       Une pièce à la fois : la carte seule, puis le son, puis l&apos;œil, puis la lumière. Des
                       soudures à refaire, un fil glissé à côté de sa vis. On a tout mesuré au testeur avant de fermer
                       le toit.
@@ -563,8 +559,8 @@ export default async function UrneDeNoelPage() {
                 </figure>
               </Reveal>
               <Reveal delay={120} className="h-full">
-                <figure className="h-full rounded-3xl overflow-hidden border border-white/10 bg-zinc-950 flex flex-col">
-                  <div className="relative aspect-[9/16] max-h-[420px] bg-black">
+                <figure className="h-full rounded-3xl overflow-hidden carte flex flex-col">
+                  <div className="relative aspect-[9/16] max-h-[420px] nuit bg-nuit">
                     <video
                       className="absolute inset-0 w-full h-full"
                       controls
@@ -577,8 +573,8 @@ export default async function UrneDeNoelPage() {
                     </video>
                   </div>
                   <figcaption className="p-6">
-                    <span className="block font-semibold text-white mb-1">Le premier essai dans la maison</span>
-                    <span className="block text-sm text-zinc-500 leading-relaxed">
+                    <span className="block font-semibold text-encre mb-1">Le premier essai dans la maison</span>
+                    <span className="block text-sm text-encre-2 leading-relaxed">
                       Une main passe devant l&apos;œil, la guirlande part en cascade, le lutin répond. 14 secondes,
                       avec le son.
                     </span>
@@ -590,14 +586,14 @@ export default async function UrneDeNoelPage() {
         </section>
 
         {/* Les étapes du montage */}
-        <section className="py-24 px-6 bg-zinc-900/30 border-y border-white/5 scroll-mt-24" id="montage">
+        <section className="py-24 px-6 bg-voile border-y border-trait scroll-mt-24" id="montage">
           <div className="max-w-6xl mx-auto">
             <Reveal className="max-w-2xl mb-16">
-              <p className="text-sm uppercase tracking-widest text-[#ff2d55] mb-3">Sept semaines</p>
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
-                Du premier trait <span className="gradient-text">au premier dessin</span>
+              <p className="text-sm uppercase tracking-widest text-accent mb-3">Sept semaines</p>
+              <h2 className="text-3xl md:text-5xl font-bold text-encre mb-4 leading-tight">
+                Du premier trait <span className="titre-couleur">au premier dessin</span>
               </h2>
-              <p className="text-zinc-400 leading-relaxed">
+              <p className="text-encre-2 leading-relaxed">
                 Du bois, de la colle, sept panneaux imprimés et une guirlande. Voici la maison, dans l&apos;ordre où
                 elle a grandi.
               </p>
@@ -608,8 +604,8 @@ export default async function UrneDeNoelPage() {
                 <Reveal key={e.n}>
                   <article className={`grid md:grid-cols-2 gap-8 md:gap-14 items-center ${i % 2 === 1 ? 'md:[&>*:first-child]:order-2' : ''}`}>
                     <div
-                      className={`relative rounded-3xl overflow-hidden border border-white/10 ${e.contain ? 'aspect-[16/10]' : 'aspect-[4/5] max-w-md w-full mx-auto'}`}
-                      style={{ backgroundColor: e.fond ?? '#0a0a0d' }}
+                      className={`relative rounded-3xl overflow-hidden border border-trait ${e.contain ? 'aspect-[16/10]' : 'aspect-[4/5] max-w-md w-full mx-auto'}`}
+                      style={{ backgroundColor: e.fond ?? '#1f0a1b' }}
                     >
                       <Image
                         src={`${A}/${e.image}`}
@@ -621,11 +617,11 @@ export default async function UrneDeNoelPage() {
                     </div>
                     <div>
                       <div className="flex items-center gap-4 mb-4">
-                        <span className="text-6xl md:text-7xl font-bold gradient-text leading-none">{e.n}</span>
-                        <span className="text-xs uppercase tracking-widest text-zinc-500">{e.quand}</span>
+                        <span className="text-6xl md:text-7xl font-bold titre-couleur leading-none">{e.n}</span>
+                        <span className="text-xs uppercase tracking-widest text-encre-2">{e.quand}</span>
                       </div>
-                      <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">{e.title}</h3>
-                      <p className="text-zinc-400 leading-relaxed max-w-lg">{e.text}</p>
+                      <h3 className="text-2xl md:text-3xl font-bold text-encre mb-4">{e.title}</h3>
+                      <p className="text-encre-2 leading-relaxed max-w-lg">{e.text}</p>
                     </div>
                   </article>
                 </Reveal>
@@ -639,11 +635,11 @@ export default async function UrneDeNoelPage() {
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
               <Reveal className="max-w-2xl">
-                <p className="text-sm uppercase tracking-widest text-[#00d4ff] mb-3">Le plan</p>
-                <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
-                  Douze étapes, <span className="gradient-text">une vis après l&apos;autre</span>
+                <p className="text-sm uppercase tracking-widest text-accent-3 mb-3">Le plan</p>
+                <h2 className="text-3xl md:text-5xl font-bold text-encre mb-4 leading-tight">
+                  Douze étapes, <span className="titre-couleur">une vis après l&apos;autre</span>
                 </h2>
-                <p className="text-zinc-400 leading-relaxed">
+                <p className="text-encre-2 leading-relaxed">
                   Avant de couper, on a monté la maison à l&apos;écran, pièce par pièce. À chaque étape : ce qu&apos;on
                   pose, où vont les vis, et l&apos;astuce qui évite de recommencer. C&apos;est le plan qu&apos;on a
                   suivi à l&apos;établi, tutoiement compris. Quelques cotes ont bougé une fois le mètre en main : on
@@ -655,11 +651,11 @@ export default async function UrneDeNoelPage() {
                   href={PLAN_PDF}
                   target="_blank"
                   rel="noopener"
-                  className="group inline-flex items-center gap-3 px-8 py-4 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all duration-300"
+                  className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bouton font-medium transition-all duration-300"
                 >
                   <Icon icon="solar:file-download-linear" width={22} />
                   Ouvrir le plan en PDF
-                  <span className="text-white/70 text-sm">12 pages · 3,6 Mo</span>
+                  <span className="text-encre/70 text-sm">12 pages · 3,6 Mo</span>
                 </a>
               </Reveal>
             </div>
@@ -671,7 +667,7 @@ export default async function UrneDeNoelPage() {
                     href={PLAN_PDF}
                     target="_blank"
                     rel="noopener"
-                    className="group block rounded-2xl overflow-hidden border border-white/10 bg-[#eef1f3] hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#00d4ff]/10 transition-all duration-300"
+                    className="group block rounded-2xl overflow-hidden border border-trait bg-[#eef1f3] hover:-translate-y-1 transition-all duration-300"
                   >
                     <div className="relative aspect-[1400/970]">
                       <Image
@@ -682,24 +678,24 @@ export default async function UrneDeNoelPage() {
                         sizes="(max-width: 1024px) 50vw, 25vw"
                       />
                     </div>
-                    <p className="px-4 py-3 text-xs font-medium text-zinc-700 bg-white border-t border-zinc-200">{p.label}</p>
+                    <p className="px-4 py-3 text-xs font-medium text-encre-3 bg-white border-t border-trait">{p.label}</p>
                   </a>
                 </Reveal>
               ))}
             </div>
 
             <Reveal>
-              <div className="rounded-3xl overflow-hidden border border-white/10 bg-[#12171c]">
-                <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-white/10">
-                  <p className="text-white font-semibold flex items-center gap-2">
-                    <Icon icon="solar:box-minimalistic-linear" width={20} className="text-[#00d4ff]" />
+              <div className="rounded-3xl overflow-hidden s-nuit">
+                <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-trait">
+                  <p className="text-encre font-semibold flex items-center gap-2">
+                    <Icon icon="solar:box-minimalistic-linear" width={20} className="text-accent-3" />
                     Le plan en 3D : tournez la maison, avancez d&apos;étape en étape
                   </p>
                   <a
                     href={`${A}/plan-montage.html`}
                     target="_blank"
                     rel="noopener"
-                    className="text-sm text-zinc-400 hover:text-white transition-colors inline-flex items-center gap-2"
+                    className="text-sm text-encre-2 hover:text-encre transition-colors inline-flex items-center gap-2"
                   >
                     L&apos;ouvrir en grand
                     <Icon icon="solar:arrow-right-up-linear" width={16} />
@@ -717,20 +713,20 @@ export default async function UrneDeNoelPage() {
         </section>
 
         {/* Les chiffres en direct */}
-        <section className="py-24 px-6 bg-zinc-900/30 border-y border-white/5 scroll-mt-24" id="chiffres">
+        <section className="py-24 px-6 bg-voile border-y border-trait scroll-mt-24" id="chiffres">
           <div className="max-w-6xl mx-auto">
             <Reveal className="max-w-2xl mb-12">
-              <p className="text-sm uppercase tracking-widest mb-3 flex items-center gap-2" style={{ color: OR }}>
+              <p className="text-sm uppercase tracking-widest mb-3 flex items-center gap-2 text-accent">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ backgroundColor: OR }} />
-                  <span className="relative inline-flex rounded-full h-2 w-2" style={{ backgroundColor: OR }} />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-tomate" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-tomate" />
                 </span>
                 En direct de Belfort
               </p>
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
-                La maison <span className="gradient-text">tient ses comptes</span>
+              <h2 className="text-3xl md:text-5xl font-bold text-encre mb-4 leading-tight">
+                La maison <span className="titre-couleur">tient ses comptes</span>
               </h2>
-              <p className="text-zinc-400 leading-relaxed">
+              <p className="text-encre-2 leading-relaxed">
                 Chaque dessin qui tombe s&apos;ajoute ici. Ces chiffres sont ceux que la banque peut consulter de son côté :
                 ils disent quel jour renforcer l&apos;équipe du chalet, et à quelle heure le père Noël n&apos;a plus
                 une minute à lui.
@@ -745,77 +741,79 @@ export default async function UrneDeNoelPage() {
                 { n: String(moyenne), label: "dessins par jour d'ouverture", icon: 'solar:calendar-linear' },
               ].map((t, i) => (
                 <Reveal key={t.label} delay={i * 80} className="h-full">
-                  <div className="h-full rounded-3xl bg-zinc-950 border border-white/10 p-6">
-                    <Icon icon={t.icon} width={24} style={{ color: OR }} />
-                    <p className="mt-4 text-4xl md:text-5xl font-bold text-white">{t.n}</p>
-                    <p className="mt-2 text-sm text-zinc-500">{t.label}</p>
+                  <div className="h-full rounded-3xl carte p-6">
+                    <Icon icon={t.icon} width={24} className="text-accent" />
+                    <p className="mt-4 text-4xl md:text-5xl font-bold text-encre">{t.n}</p>
+                    <p className="mt-2 text-sm text-encre-2">{t.label}</p>
                   </div>
                 </Reveal>
               ))}
             </div>
 
-            <div className="grid lg:grid-cols-[1.35fr_0.65fr] gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr] gap-6">
               {/* Par jour */}
               <Reveal className="h-full">
-                <div className="h-full rounded-3xl bg-zinc-950 border border-white/10 p-6 md:p-8">
+                <div className="h-full rounded-3xl carte p-6 md:p-8">
                   <div className="flex items-baseline justify-between gap-4 mb-8">
-                    <h3 className="text-xl font-semibold text-white">Jour après jour</h3>
-                    <p className="text-xs text-zinc-500">
+                    <h3 className="text-xl font-semibold text-encre">Jour après jour</h3>
+                    <p className="text-xs text-encre-2">
                       record : {JOURS_LONGS[recordLu.dow]} {recordLu.jour} {MOIS[recordLu.mois]}
                     </p>
                   </div>
-                  <div className="flex items-end gap-1.5 md:gap-2 h-56" role="img" aria-label={`Dessins postés par jour, de ${jours[0].nb} le premier jour à un record de ${record.nb}`}>
+                  <div className="overflow-x-auto pb-2">
+                  <div className="flex items-end gap-1.5 md:gap-2 h-56 min-w-[40rem] md:min-w-0" role="img" aria-label={`Dessins postés par jour, de ${jours[0].nb} le premier jour à un record de ${record.nb}`}>
                     {jours.map((j, i) => {
                       const lu = lireJour(j.jour);
                       const estRecord = j.jour === record.jour;
                       return (
                         <div key={j.jour} className="flex-1 min-w-0 h-full flex flex-col justify-end items-center gap-2">
-                          <span className={`text-[11px] md:text-xs font-semibold ${estRecord ? 'text-white' : 'text-zinc-500'}`}>{j.nb || ''}</span>
+                          <span className={`text-[11px] md:text-xs font-semibold ${estRecord ? 'text-encre' : 'text-encre-2'}`}>{j.nb || ''}</span>
                           <div
                             className={`${styles.barre} w-full rounded-t-lg`}
                             style={{
                               height: `${Math.max(j.nb ? 4 : 1, (j.nb / maxJour) * 78)}%`,
                               background: estRecord
-                                ? 'linear-gradient(180deg, #ffd27a, #ff2d55)'
+                                ? '#e8442e'
                                 : j.nb
-                                  ? 'linear-gradient(180deg, rgba(255,210,122,0.75), rgba(121,40,202,0.55))'
-                                  : 'rgba(255,255,255,0.08)',
+                                  ? '#f2a900'
+                                  : '#ead3c4',
                               '--delai': `${i * 60}ms`,
                             } as React.CSSProperties}
                           />
-                          <span className="text-[10px] md:text-[11px] text-zinc-500 leading-tight text-center">
+                          <span className="text-[10px] md:text-[11px] text-encre-2 leading-tight text-center">
                             {JOURS[lu.dow]}
-                            <span className="block text-zinc-600">{lu.jour}</span>
+                            <span className="block text-encre-3">{lu.jour}</span>
                           </span>
                         </div>
                       );
                     })}
+                  </div>
                   </div>
                 </div>
               </Reveal>
 
               {/* Par heure */}
               <Reveal delay={120} className="h-full">
-                <div className="h-full rounded-3xl bg-zinc-950 border border-white/10 p-6 md:p-8">
-                  <h3 className="text-xl font-semibold text-white mb-6">Heure par heure</h3>
+                <div className="h-full rounded-3xl carte p-6 md:p-8">
+                  <h3 className="text-xl font-semibold text-encre mb-6">Heure par heure</h3>
                   <ul className="space-y-2.5">
                     {heures.map((h) => (
                       <li key={h.h} className="flex items-center gap-3">
-                        <span className="w-9 text-xs text-zinc-500 text-right">{h.h} h</span>
-                        <span className="flex-1 h-4 rounded-full bg-white/5 overflow-hidden">
+                        <span className="w-9 text-xs text-encre-2 text-right">{h.h} h</span>
+                        <span className="flex-1 h-4 rounded-full bg-voile overflow-hidden">
                           <span
                             className="block h-full rounded-full"
                             style={{
                               width: `${(h.nb / maxHeure) * 100}%`,
-                              background: h.h === pointe.h ? 'linear-gradient(90deg, #ff2d55, #ffd27a)' : 'linear-gradient(90deg, #7928ca, #00d4ff)',
+                              background: h.h === pointe.h ? '#e8442e' : '#1f7a5c',
                             }}
                           />
                         </span>
-                        <span className={`w-7 text-xs font-semibold ${h.h === pointe.h ? 'text-white' : 'text-zinc-500'}`}>{h.nb}</span>
+                        <span className={`w-7 text-xs font-semibold ${h.h === pointe.h ? 'text-encre' : 'text-encre-2'}`}>{h.nb}</span>
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-6 text-sm text-zinc-500 leading-relaxed">
+                  <p className="mt-6 text-sm text-encre-2 leading-relaxed">
                     L&apos;heure du goûter se lit toute seule.
                   </p>
                 </div>
@@ -823,7 +821,7 @@ export default async function UrneDeNoelPage() {
             </div>
 
             {dernier && (
-              <p className="mt-6 text-sm text-zinc-500 text-center">
+              <p className="mt-6 text-sm text-encre-2 text-center">
                 Dernier dessin posté : {dernier}. Les chiffres se mettent à jour tout seuls.
               </p>
             )}
@@ -833,10 +831,10 @@ export default async function UrneDeNoelPage() {
         {/* Et pour vous */}
         <section className="py-24 px-6">
           <Reveal>
-            <div className="relative max-w-5xl mx-auto rounded-[2rem] p-10 md:p-16 overflow-hidden text-center border border-white/10 bg-zinc-950">
+            <div className="relative max-w-5xl mx-auto rounded-[2rem] p-10 md:p-16 overflow-hidden text-center encart">
               <div
                 className={`absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[420px] rounded-full blur-3xl ${machines.halo}`}
-                style={{ background: 'radial-gradient(closest-side, rgba(255,196,92,0.24), rgba(255,45,85,0.16), transparent)' }}
+                style={{ background: 'radial-gradient(closest-side, rgba(255,148,121,0.9), rgba(255,148,121,0.4), transparent)' }}
               />
               <div className="relative">
                 <div className="flex justify-center gap-2.5 mb-8" aria-hidden>
@@ -844,10 +842,10 @@ export default async function UrneDeNoelPage() {
                     <span key={i} className={styles.pointCascade} style={{ '--delai': `${i * 0.11}s` } as React.CSSProperties} />
                   ))}
                 </div>
-                <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
-                  Et la vôtre, <span className="gradient-text">elle dirait quoi ?</span>
+                <h2 className="text-3xl md:text-5xl font-bold text-encre mb-4 leading-tight">
+                  Et la vôtre, <span className="titre-couleur">elle dirait quoi ?</span>
                 </h2>
-                <p className="text-zinc-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+                <p className="text-encre-2 mb-8 max-w-2xl mx-auto leading-relaxed">
                   Une urne pour un jeu-concours, une boîte à idées qui remercie, une borne à vœux pour une cérémonie :
                   la forme, le décor, la voix et les phrases se décident avec vous. Racontez-nous la scène, on vous
                   montre l&apos;objet avant de le fabriquer.
@@ -856,7 +854,7 @@ export default async function UrneDeNoelPage() {
                   <Link
                     prefetch={false}
                     href="/contact"
-                    className="group px-8 py-4 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all duration-300 inline-flex items-center"
+                    className="group px-8 py-4 rounded-full bouton font-medium transition-all duration-300 inline-flex items-center"
                   >
                     Parlons de la vôtre
                     <Icon icon="solar:arrow-right-linear" className="ml-2 group-hover:translate-x-1 transition-transform" width={20} />
@@ -864,14 +862,14 @@ export default async function UrneDeNoelPage() {
                   <Link
                     prefetch={false}
                     href="/atelier/machines"
-                    className="px-8 py-4 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                    className="bouton-2 px-8 py-4 rounded-full font-medium transition-all duration-300 inline-flex items-center"
                   >
                     Voir les machines de l&apos;atelier
                   </Link>
                   <Link
                     prefetch={false}
                     href="/animations/village-givre"
-                    className="px-8 py-4 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                    className="bouton-2 px-8 py-4 rounded-full font-medium transition-all duration-300 inline-flex items-center"
                   >
                     Le Village Givré
                   </Link>

@@ -5,15 +5,13 @@ import { Icon } from '@iconify/react';
 import type { AnimationStep } from '@/lib/api';
 import MarkdownContent from './MarkdownContent';
 
-const glowColors = ['glow-pink', 'glow-purple', 'glow-cyan'];
-const accentColors = ['#ff2d55', '#7928ca', '#00d4ff'];
+const accentColors = ['#e8442e', '#b87700', '#1f7a5c'];
 
 function StepItem({ step, index, total }: { step: AnimationStep; index: number; total: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const isReversed = index % 2 !== 0;
   const colorIndex = index % 3;
   const accentColor = accentColors[colorIndex];
-  const glowClass = glowColors[colorIndex];
 
   useEffect(() => {
     const el = ref.current;
@@ -46,20 +44,20 @@ function StepItem({ step, index, total }: { step: AnimationStep; index: number; 
           {/* Step number */}
           <div className="flex items-center gap-4 mb-4">
             <span
-              className="text-6xl md:text-7xl font-black gradient-text opacity-30"
-              style={{ lineHeight: 1 }}
+              className="text-6xl md:text-7xl font-black titre"
+              style={{ lineHeight: 1, color: accentColor }}
             >
               {String(index + 1).padStart(2, '0')}
             </span>
-            <div className="h-px flex-1 bg-gradient-to-r from-zinc-700 to-transparent" />
+            <div className="h-px flex-1 bg-gradient-to-r from-voile to-transparent" />
           </div>
 
           {/* Title */}
-          <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">{step.title}</h3>
+          <h3 className="text-2xl md:text-3xl font-bold text-encre mb-4">{step.title}</h3>
 
           {/* Description (markdown) */}
           {step.description && (
-            <div className="text-zinc-400 leading-relaxed">
+            <div className="text-encre-2 leading-relaxed">
               <MarkdownContent content={step.description} />
             </div>
           )}
@@ -68,8 +66,8 @@ function StepItem({ step, index, total }: { step: AnimationStep; index: number; 
         {/* Photos side */}
         <div className={`step-photos ${isReversed ? 'md:order-1' : 'md:order-2'}`}>
           {step.photos.length === 1 && (
-            <div className={`relative ${glowClass} rounded-2xl overflow-hidden`}>
-              <div className="relative gradient-border rounded-2xl overflow-hidden">
+            <div className="relative rounded-2xl overflow-hidden">
+              <div className="relative rounded-2xl overflow-hidden">
                 <img
                   src={step.photos[0].url}
                   alt={step.photos[0].alt || step.title}
@@ -81,8 +79,8 @@ function StepItem({ step, index, total }: { step: AnimationStep; index: number; 
           {step.photos.length === 2 && (
             <div className="grid grid-cols-2 gap-4">
               {step.photos.map((photo, i) => (
-                <div key={i} className={`relative ${glowColors[(colorIndex + i) % 3]} rounded-2xl overflow-hidden`}>
-                  <div className="relative gradient-border rounded-2xl overflow-hidden">
+                <div key={i} className="relative rounded-2xl overflow-hidden">
+                  <div className="relative rounded-2xl overflow-hidden">
                     <img
                       src={photo.url}
                       alt={photo.alt || `${step.title} - ${i + 1}`}
@@ -95,8 +93,8 @@ function StepItem({ step, index, total }: { step: AnimationStep; index: number; 
           )}
           {step.photos.length >= 3 && (
             <div className="grid grid-cols-2 gap-4">
-              <div className={`col-span-2 relative ${glowColors[colorIndex]} rounded-2xl overflow-hidden`}>
-                <div className="relative gradient-border rounded-2xl overflow-hidden">
+              <div className="col-span-2 relative rounded-2xl overflow-hidden">
+                <div className="relative rounded-2xl overflow-hidden">
                   <img
                     src={step.photos[0].url}
                     alt={step.photos[0].alt || `${step.title} - 1`}
@@ -105,8 +103,8 @@ function StepItem({ step, index, total }: { step: AnimationStep; index: number; 
                 </div>
               </div>
               {step.photos.slice(1, 3).map((photo, i) => (
-                <div key={i} className={`relative ${glowColors[(colorIndex + i + 1) % 3]} rounded-2xl overflow-hidden`}>
-                  <div className="relative gradient-border rounded-2xl overflow-hidden">
+                <div key={i} className="relative rounded-2xl overflow-hidden">
+                  <div className="relative rounded-2xl overflow-hidden">
                     <img
                       src={photo.url}
                       alt={photo.alt || `${step.title} - ${i + 2}`}
@@ -118,9 +116,9 @@ function StepItem({ step, index, total }: { step: AnimationStep; index: number; 
             </div>
           )}
           {step.photos.length === 0 && (
-            <div className={`relative ${glowClass} rounded-2xl`}>
-              <div className="relative gradient-border rounded-2xl bg-zinc-900 aspect-[4/3] flex items-center justify-center">
-                <Icon icon="solar:camera-linear" className="text-zinc-700" width={48} />
+            <div className="relative rounded-2xl">
+              <div className="relative rounded-2xl carte aspect-[4/3] flex items-center justify-center">
+                <Icon icon="solar:camera-linear" className="text-encre-3" width={48} />
               </div>
             </div>
           )}
@@ -130,8 +128,8 @@ function StepItem({ step, index, total }: { step: AnimationStep; index: number; 
       {/* Connector line between steps */}
       {index < total - 1 && (
         <div className="step-connector hidden md:flex items-center justify-center mt-12 md:mt-16">
-          <div className="w-px h-12 bg-gradient-to-b from-zinc-700 to-transparent" />
-          <div className="absolute w-3 h-3 rounded-full bg-zinc-800 border-2 border-zinc-700" style={{ marginTop: '48px' }} />
+          <div className="w-px h-12 bg-gradient-to-b from-voile to-transparent" />
+          <div className="absolute w-4 h-4 rounded-[5px] rotate-12 bg-tomate" style={{ marginTop: '48px' }} />
         </div>
       )}
     </div>

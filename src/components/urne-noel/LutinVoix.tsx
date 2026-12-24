@@ -47,13 +47,13 @@ export default function LutinVoix({ phrases }: { phrases: string[] }) {
               aria-label={`${actif ? 'Arrêter' : 'Écouter'} : ${p}`}
               className={`group flex items-center gap-4 text-left p-4 rounded-2xl border transition-all duration-300 ${
                 actif
-                  ? 'bg-[#ffd27a]/10 border-[#ffd27a]/50 shadow-lg shadow-[#ffd27a]/10'
-                  : 'bg-zinc-900/60 border-white/10 hover:border-white/25 hover:bg-zinc-900'
+                  ? 'bg-moutarde/10 border-moutarde/50 shadow-lg'
+                  : 'bg-voile border-trait hover:border-trait hover:bg-voile'
               }`}
             >
               <span
                 className={`flex-shrink-0 w-11 h-11 rounded-full flex items-center justify-center transition-colors ${
-                  actif ? 'bg-[#ffd27a] text-black' : 'bg-white/10 text-white group-hover:bg-white/20'
+                  actif ? 'bg-moutarde text-aubergine' : 'bg-voile text-encre group-hover:bg-moutarde'
                 }`}
               >
                 {actif ? (
@@ -64,7 +64,7 @@ export default function LutinVoix({ phrases }: { phrases: string[] }) {
                   <Icon icon="solar:play-bold" width={18} />
                 )}
               </span>
-              <span className={`leading-snug ${actif ? 'text-white' : 'text-zinc-300'}`}>« {p} »</span>
+              <span className={`leading-snug ${actif ? 'text-encre' : 'text-encre'}`}>« {p} »</span>
             </button>
           );
         })}
@@ -73,7 +73,7 @@ export default function LutinVoix({ phrases }: { phrases: string[] }) {
         <button
           type="button"
           onClick={auHasard}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/10 text-white font-medium hover:bg-white/10 transition-all"
+          className="bouton-2 inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all"
         >
           <Icon icon="solar:shuffle-linear" width={18} />
           Une phrase au hasard, comme dans le chalet

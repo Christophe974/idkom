@@ -1,17 +1,17 @@
 import Link from 'next/link';
-import { Icon } from '@iconify/react';
-import { ArrowRightIcon } from '@/components/Icons';
+import Image from 'next/image';
 import { getHomepageData, getCityPages } from '@/lib/api';
+import { insecable } from '@/lib/typo';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
-import AmbientBackground from '@/components/AmbientBackground';
-import BentoGrid from '@/components/BentoGrid';
 import ProjetCard from '@/components/ProjetCard';
 import CTASection from '@/components/CTASection';
+import TestimonialCarousel from '@/components/TestimonialCarousel';
+import LogoGeant from '@/components/home/LogoGeant';
 import Nouveautes from '@/components/home/Nouveautes';
-import Marquee from '@/components/home/Marquee';
+import Picto, { type NomPicto } from '@/components/home/Picto';
 import Reveal from '@/components/home/Reveal';
-import SectionTitle from '@/components/home/SectionTitle';
+import s from '@/components/home/home.module.css';
 
 export const revalidate = 300; // Revalidate every 5 minutes
 
@@ -38,183 +38,222 @@ const faqs = [
   },
 ];
 
+const formats: { label: string; href: string; picto: NomPicto; fond: string; encre: string }[] = [
+  { label: 'Soirée à thème', href: '/animations/la-ruee-vers-l-or', picto: 'chapeau', fond: '#4a1942', encre: '#fff1dc' },
+  { label: 'Team building', href: '/team-building', picto: 'equipe', fond: '#fff1dc', encre: '#4a1942' },
+  { label: 'Blind test géant', href: '/animations/le-blind-test', picto: 'note', fond: '#f2a900', encre: '#4a1942' },
+  { label: 'Bar à goodies', href: '/animations/le-bar-goodies', picto: 'cadeau', fond: '#1f7a5c', encre: '#fff1dc' },
+];
+
+const savoirFaire = [
+  { titre: 'Événementiel', href: '/savoir-faire#events', teinte: '#ff7a59', texte: "De la scénographie à l'installation, on s'occupe de tout, du premier appel au dernier verre rangé." },
+  { titre: 'Stands BeMatrix', href: '/bematrix', teinte: '#e8442e', texte: 'Des stands modulaires livrés et montés, du 9 m² au grand espace.' },
+  { titre: 'Solutions digitales', href: '/savoir-faire#digital', teinte: '#f2a900', texte: 'Écrans interactifs, bornes tactiles et applications pour vos événements.' },
+  { titre: 'Créations et print', href: '/realisations?category=creations-print', teinte: '#1f7a5c', texte: "Design graphique et signalétique, de l'idée à la pose." },
+];
+
 export default async function Home() {
   const [data, cities] = await Promise.all([
     getHomepageData(),
     getCityPages(),
   ]);
 
+  const [une, ...suite] = data.featured_projets;
+  const chiffres = [
+    { fond: '#ff7a59', nombre: String(data.stats.years || 30), texte: 'ans de terrain' },
+    { fond: '#f2a900', nombre: `${data.stats.projects || 600}+`, texte: 'projets réalisés' },
+    { fond: '#fff1dc', nombre: (data.stats.goodies || 9389).toLocaleString('fr-FR'), texte: 'goodies distribués depuis 2025' },
+    { fond: '#8fd3b6', nombre: '7', texte: 'machines à l’atelier', href: '/atelier/machines' },
+  ];
+
   return (
     <>
-      <AmbientBackground />
       <NavbarServer />
 
-      <main className="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-16">
-        {/* Bento Grid Hero */}
-        <BentoGrid data={data} />
+      <main className="overflow-x-clip">
+        {/* Haut de page : le logo se pose, pièce par pièce */}
+        <section className="px-6 pt-28 md:pt-32">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid gap-x-14 gap-y-6 lg:grid-cols-[1.25fr_1fr] lg:items-end">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] text-encre">
+                Agence de communication événementielle à Montbéliard
+              </h1>
+              <div>
+                <p className="text-lg leading-relaxed">
+                  Animations de séminaires, soirées d&apos;entreprise, team building et assemblées générales, de Montbéliard
+                  à Besançon et partout en France.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link prefetch={false} href="/seminaire-soiree-entreprise" className="bouton inline-flex items-center px-6 py-3.5">
+                    Séminaires et soirées
+                  </Link>
+                  <Link prefetch={false} href="/realisations" className="bouton-2 inline-flex items-center px-6 py-3.5">
+                    Nos réalisations
+                  </Link>
+                </div>
+              </div>
+            </div>
+            <div className="mt-14 md:mt-20">
+              <LogoGeant />
+            </div>
+          </div>
+        </section>
 
-        {/* Bandeau défilant */}
-        <Marquee />
+        {/* La réalisation à la une, et les chiffres */}
+        <section className="s-nuit relative z-10 px-6 py-20 md:py-28">
+          <div className="max-w-7xl mx-auto">
+            {une && (
+              <Reveal>
+                <Link prefetch={false} href={`/realisations/${une.slug}`} className="group grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16">
+                  {une.image?.url && (
+                    <div className="relative aspect-[5/4] -rotate-2 overflow-hidden rounded-[1.75rem] transition-transform duration-500 group-hover:rotate-0">
+                      <Image src={une.image.url} alt={une.image.alt || une.title} fill sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" />
+                    </div>
+                  )}
+                  <div>
+                    <h2 className="text-3xl md:text-5xl font-bold leading-[1.08] text-encre">{insecable(une.title)}</h2>
+                    {une.excerpt && <p className="mt-5 text-lg leading-relaxed line-clamp-5">{une.excerpt}</p>}
+                    <span className="bouton mt-7 inline-flex items-center px-6 py-3.5">Voir la réalisation</span>
+                  </div>
+                </Link>
+              </Reveal>
+            )}
+            <div className="mt-16 grid grid-cols-2 gap-4 lg:grid-cols-4">
+              {chiffres.map((c) => {
+                const contenu = (
+                  <>
+                    <span className="titre block text-5xl lg:text-6xl font-bold leading-none">{c.nombre}</span>
+                    <span className="mt-2 block font-semibold leading-snug">{c.texte}</span>
+                  </>
+                );
+                const classe = `${s.bloc} block rounded-3xl p-5 md:p-6 text-aubergine`;
+                return c.href ? (
+                  <Link key={c.texte} prefetch={false} href={c.href} className={classe} style={{ background: c.fond }}>{contenu}</Link>
+                ) : (
+                  <div key={c.texte} className={classe} style={{ background: c.fond }}>{contenu}</div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
 
-        {/* Nouveautés */}
         <Nouveautes />
 
-        {/* Section Séminaires & soirées d'entreprise */}
-        <section id="seminaires" className="mt-24 scroll-mt-24">
-          <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#ff2d55]/10 via-[#7928ca]/10 to-transparent p-8 md:p-12">
-            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#ff2d55]/15 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-[#7928ca]/15 blur-3xl" />
-            <div className="relative grid gap-10 md:grid-cols-2 md:items-center">
-              <div>
-                <SectionTitle surtitre="Ce qu'on fait le mieux" titre={<>Séminaires et soirées d&apos;entreprise</>} />
-                <p className="mt-4 text-zinc-400 leading-relaxed">
-                  Deux jours de formation, puis un saloon à la place de la salle de réunion : roulette, duels,
-                  blind test, et des enchères à minuit. Soirées à thème, team building, assemblées générales :
-                  on écrit le déroulé, on apporte les écrans, le son et les jeux, et on anime jusqu&apos;au bout.
-                </p>
-                <Link
-                  prefetch={false}
-                  href="/seminaire-soiree-entreprise"
-                  className="group mt-7 inline-flex items-center gap-2 rounded-full gradient-bg px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
-                >
+        {/* Séminaires et soirées */}
+        <section id="seminaires" className="s-corail px-6 py-20 md:py-28 scroll-mt-16">
+          <div className="max-w-7xl mx-auto grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-bold leading-[1.06] text-encre">Séminaires et soirées d&apos;entreprise</h2>
+              <p className="mt-5 text-lg leading-relaxed">
+                Deux jours de formation, puis un saloon à la place de la salle de réunion : roulette, duels,
+                blind test, et des enchères à minuit. Soirées à thème, team building, assemblées générales :
+                on écrit le déroulé, on apporte les écrans, le son et les jeux, et on anime jusqu&apos;au bout.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link prefetch={false} href="/seminaire-soiree-entreprise" className="bouton inline-flex items-center px-6 py-3.5">
                   Animer mon séminaire ou ma soirée
-                  <ArrowRightIcon className="group-hover:translate-x-1 transition-transform" size={16} />
+                </Link>
+                <Link prefetch={false} href="/animations/pulse" className="inline-flex items-center px-2 py-3.5 font-semibold text-encre underline decoration-[3px] underline-offset-8 hover:decoration-creme">
+                  PULSE, le jeu de toute la soirée
                 </Link>
               </div>
-              <div className="grid grid-cols-2 gap-3">
-                <Link
-                  prefetch={false}
-                  href="/animations/pulse"
-                  className="group col-span-2 rounded-2xl border border-[#ff2d55]/30 bg-[#ff2d55]/[0.06] p-5 transition-all hover:border-[#ff2d55]/60 hover:bg-[#ff2d55]/10"
-                >
-                  <Icon icon="solar:gamepad-linear" className="text-[#ff2d55]" width={26} />
-                  <p className="mt-3 font-semibold text-white group-hover:text-[#ff2d55] transition-colors">PULSE, le jeu de toute la soirée</p>
-                  <p className="mt-1 text-sm text-zinc-400">Chacun joue sur son téléphone, jusqu&apos;aux enchères. Partout en France.</p>
-                </Link>
-                {[
-                  { icon: 'solar:moon-stars-linear', label: 'Soirée à thème', href: '/animations/la-ruee-vers-l-or' },
-                  { icon: 'solar:users-group-two-rounded-linear', label: 'Team building', href: '/team-building' },
-                  { icon: 'solar:music-notes-linear', label: 'Blind test géant', href: '/animations/le-blind-test' },
-                  { icon: 'solar:gift-linear', label: 'Bar à goodies', href: '/animations/le-bar-goodies' },
-                ].map((f) => (
-                  <Link
-                    key={f.href}
-                    prefetch={false}
-                    href={f.href}
-                    className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all hover:border-[#ff2d55]/40 hover:bg-white/[0.06]"
-                  >
-                    <Icon icon={f.icon} className="text-[#ff2d55]" width={26} />
-                    <p className="mt-3 font-semibold text-white group-hover:text-[#ff2d55] transition-colors">{f.label}</p>
-                  </Link>
-                ))}
-              </div>
             </div>
-          </div>
-          </Reveal>
-        </section>
-
-        {/* Section Projets */}
-        <section id="projets" className="mt-24 scroll-mt-24">
-          <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-            <SectionTitle
-              surtitre="Sur le terrain"
-              titre="Nos dernières réalisations"
-              texte={<>Soirées, séminaires, assemblées générales et stands : ce qui s&apos;y est passé</>}
-            />
-            <Link
-              prefetch={false}
-              href="/realisations"
-              className="text-sm text-zinc-400 hover:text-white transition-colors duration-300 flex items-center gap-2 group"
-            >
-              Voir tous les projets
-              <ArrowRightIcon className="group-hover:translate-x-1 transition-transform" size={16} />
-            </Link>
-          </div>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {/* La première réalisation à la une est déjà dans le haut de page : on montre les trois suivantes */}
-            {data.featured_projets.slice(1, 4).map((projet, index) => (
-              <Reveal key={projet.id} delay={index * 90} className="grid">
-                <ProjetCard projet={projet} index={index} />
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        {/* Section Animations par ville */}
-        {cities.length > 0 && (
-          <section className="mt-24">
-            <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-              <SectionTitle
-                surtitre="Sur la route"
-                titre={<>Animations d&apos;entreprise près de chez vous</>}
-                texte="Soirées, team building, blind test, bar à goodies : de Montbéliard à Strasbourg"
-              />
-              <Link
-                prefetch={false}
-                href="/animations-evenementielles"
-                className="text-sm text-zinc-400 hover:text-white transition-colors duration-300 flex items-center gap-2 group"
-              >
-                Toutes nos villes
-                <ArrowRightIcon className="group-hover:translate-x-1 transition-transform" size={16} />
-              </Link>
-            </div>
-            </Reveal>
-
-            <Reveal>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-              {cities.slice(0, 6).map((city) => (
+            <div className="grid grid-cols-2 gap-4">
+              {formats.map((f) => (
                 <Link
-                  key={city.slug}
-                  href={`/animations-evenementielles/${city.slug}`}
+                  key={f.href}
                   prefetch={false}
-                  className="group p-4 rounded-2xl bg-zinc-900/50 border border-white/10 hover:border-[#ff2d55]/40 hover:-translate-y-1 hover:bg-[#ff2d55]/[0.05] transition-all duration-300 text-center"
+                  href={f.href}
+                  className={`${s.bloc} titre flex min-h-40 md:min-h-48 flex-col justify-between gap-5 rounded-[1.75rem] p-5 md:p-7 text-xl md:text-2xl font-bold leading-tight`}
+                  style={{ background: f.fond, color: f.encre }}
                 >
-                  <Icon icon="solar:map-point-linear" className="text-[#ff2d55] mx-auto mb-2" width={24} />
-                  <p className="text-white font-medium text-sm group-hover:text-[#ff2d55] transition-colors">{city.city_name}</p>
-                  <p className="text-zinc-600 text-xs">{city.department_code}</p>
+                  <Picto nom={f.picto} className="h-12 md:h-16 w-auto self-start" />
+                  {f.label}
                 </Link>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Réalisations et savoir-faire */}
+        <section id="projets" className="s-blanc px-6 py-20 md:py-28 scroll-mt-16">
+          <div className="max-w-7xl mx-auto">
+            <Reveal>
+              <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+                <h2 className="text-4xl md:text-5xl font-bold text-encre">Nos dernières réalisations</h2>
+                <Link prefetch={false} href="/realisations" className="text-lg font-semibold text-encre underline decoration-tomate decoration-[3px] underline-offset-8">
+                  Voir tous les projets
+                </Link>
+              </div>
             </Reveal>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* La première réalisation à la une est déjà plus haut : on montre les trois suivantes */}
+              {suite.slice(0, 3).map((projet, index) => (
+                <Reveal key={projet.id} delay={index * 90} className="grid">
+                  <ProjetCard projet={projet} index={index} />
+                </Reveal>
+              ))}
+            </div>
+
+            <div className="mt-20 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              {savoirFaire.map((f) => (
+                <Link key={f.titre} prefetch={false} href={f.href} className="group block border-t-8 pt-5" style={{ borderColor: f.teinte }}>
+                  <h3 className="text-2xl font-bold text-encre group-hover:underline decoration-[3px] underline-offset-4">{f.titre}</h3>
+                  <p className="mt-2 leading-relaxed">{f.texte}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Témoignages */}
+        {data.testimonials.length > 0 && (
+          <section className="px-6 py-20 md:py-28">
+            <div className="max-w-4xl mx-auto">
+              <TestimonialCarousel testimonials={data.testimonials} interval={9000} />
+            </div>
+          </section>
+        )}
+
+        {/* Villes */}
+        {cities.length > 0 && (
+          <section className="s-vert px-6 py-20 md:py-28">
+            <div className="max-w-7xl mx-auto">
+              <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+                <h2 className="text-3xl md:text-4xl font-bold text-encre">Animations d&apos;entreprise près de chez vous</h2>
+                <Link prefetch={false} href="/animations-evenementielles" className="text-lg font-semibold text-encre underline decoration-moutarde decoration-[3px] underline-offset-8">
+                  Toutes nos villes
+                </Link>
+              </div>
+              <ul className="titre flex flex-wrap gap-x-9 gap-y-2 text-4xl md:text-6xl font-bold leading-[1.15]">
+                {cities.slice(0, 6).map((city) => (
+                  <li key={city.slug}>
+                    <Link href={`/animations-evenementielles/${city.slug}`} prefetch={false} className="text-encre transition-colors hover:text-moutarde">
+                      {city.city_name}
+                      <span className="ml-1.5 align-super font-sans text-base font-semibold">{city.department_code}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
         )}
 
         {/* FAQ */}
-        <section id="faq" className="mt-24 max-w-3xl mx-auto">
-          <div className="mb-10">
-            <SectionTitle
-              centre
-              surtitre="Avant de nous appeler"
-              titre="Questions fréquentes"
-              texte={<>Animations, séminaires, délais, zone d&apos;intervention : l&apos;essentiel en quelques réponses</>}
-            />
-          </div>
-          <div className="space-y-3">
-            {faqs.map((f, i) => (
-              <details
-                key={i}
-                className="group rounded-2xl bg-zinc-900/50 border border-white/10 p-5 transition-colors duration-300 hover:border-white/20 open:border-[#ff2d55]/30 open:bg-[#ff2d55]/[0.04] [&_summary::-webkit-details-marker]:hidden"
-              >
-                <summary className="flex items-center justify-between cursor-pointer list-none text-white font-medium">
-                  {f.q}
-                  <Icon
-                    icon="solar:alt-arrow-down-linear"
-                    width={20}
-                    className="text-zinc-500 transition-transform group-open:rotate-180"
-                  />
-                </summary>
-                <p className="text-zinc-400 mt-3 leading-relaxed">{f.a}</p>
-              </details>
-            ))}
+        <section id="faq" className="px-6 py-20 md:py-28 scroll-mt-16">
+          <div className="max-w-7xl mx-auto grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+            <h2 className="text-4xl md:text-5xl font-bold leading-[1.06] text-encre">Avant de nous appeler</h2>
+            <div className="space-y-3">
+              {faqs.map((f, i) => (
+                <details key={f.q} open={i === 0} className={`${s.question} carte rounded-3xl`}>
+                  <summary className="titre flex cursor-pointer items-center justify-between gap-5 px-6 py-5 text-xl font-bold leading-snug text-encre">{insecable(f.q)}</summary>
+                  <p className="px-6 pb-6 leading-relaxed">{f.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* CTA Final */}
         <CTASection phone={data.site.phone} />
       </main>
 

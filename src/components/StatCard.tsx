@@ -34,26 +34,23 @@ export default function StatCard({ label, value, index }: StatCardProps) {
   return (
     <div
       ref={ref}
-      className={`group relative bg-zinc-900 border border-zinc-800 rounded-xl p-4 text-center transition-all duration-700 ease-out
+      className={`group relative bg-voile border border-trait rounded-xl p-4 text-center transition-all duration-700 ease-out
         ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}
-        hover:border-[#7928ca]/50`}
+        hover:border-aubergine/50`}
     >
-      {/* Glow hover */}
-      <div className="absolute -inset-px rounded-xl bg-gradient-to-r from-[#ff2d55]/0 via-[#7928ca]/0 to-[#00d4ff]/0 group-hover:from-[#ff2d55]/20 group-hover:via-[#7928ca]/20 group-hover:to-[#00d4ff]/20 transition-all duration-500 blur-sm pointer-events-none" />
-
       <div className="relative">
-        <p className="text-2xl font-bold gradient-text">
+        <p className="text-2xl font-bold titre-couleur">
           {typeof value === 'number' ? (
             <Counter
               target={value}
-              className="text-2xl font-bold gradient-text"
+              className="text-2xl font-bold titre-couleur"
               suffix="+"
             />
           ) : (
             value
           )}
         </p>
-        <p className="text-zinc-500 text-sm capitalize mt-1">{label.replace(/_/g, ' ')}</p>
+        <p className="text-encre-2 text-sm capitalize mt-1">{label.replace(/_/g, ' ')}</p>
       </div>
     </div>
   );

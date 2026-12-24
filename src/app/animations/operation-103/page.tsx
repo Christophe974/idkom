@@ -1,10 +1,10 @@
+import { insecable } from '@/lib/typo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Icon } from '@iconify/react';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
-import AmbientBackground from '@/components/AmbientBackground';
 import ProjetCard from '@/components/ProjetCard';
 import { getHomepageData, getProjetBySlug, type Projet } from '@/lib/api';
 
@@ -175,41 +175,40 @@ export default async function Operation103Page() {
 
   return (
     <>
-      <AmbientBackground />
       <NavbarServer />
 
       <main className="relative z-10 min-h-screen">
         {/* Hero */}
-        <section className="pt-32 pb-20 px-6">
+        <section className="s-nuit pt-32 pb-20 px-6">
           <div className="max-w-7xl mx-auto">
-            <nav className="flex items-center gap-2 text-sm text-zinc-500 mb-8">
-              <Link prefetch={false} href="/" className="hover:text-white transition-colors">Accueil</Link>
+            <nav className="flex items-center gap-2 text-sm text-encre-2 mb-8">
+              <Link prefetch={false} href="/" className="hover:text-encre transition-colors">Accueil</Link>
               <Icon icon="solar:arrow-right-linear" width={14} />
-              <Link prefetch={false} href="/animations" className="hover:text-white transition-colors">Animations</Link>
+              <Link prefetch={false} href="/animations" className="hover:text-encre transition-colors">Animations</Link>
               <Icon icon="solar:arrow-right-linear" width={14} />
-              <span className="text-zinc-300">Opération 103</span>
+              <span className="text-encre">Opération 103</span>
             </nav>
 
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="animate-fade-in-up">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ff2d55]/10 border border-[#ff2d55]/20 text-sm text-[#ff2d55] mb-6">
+                <div className="inline-flex items-center gap-2 px-4 py-2 etiquette text-sm mb-6">
                   <Icon icon="solar:shield-keyhole-linear" width={18} />
                   Réservé aux entreprises · Belfort
                 </div>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-encre leading-tight mb-6">
                   Opération 103
                   <br />
-                  <span className="gradient-text">l&apos;escape game d&apos;entreprise</span>
-                  <span className="block mt-3 text-2xl md:text-3xl font-semibold text-zinc-300">
+                  <span className="titre-couleur">l&apos;escape game d&apos;entreprise</span>
+                  <span className="block mt-3 text-2xl md:text-3xl font-semibold text-encre">
                     dans les rues de Belfort
                   </span>
                 </h1>
-                <p className="text-lg text-zinc-400 mb-4 max-w-xl leading-relaxed">
+                <p className="text-lg text-encre-2 mb-4 max-w-xl leading-relaxed">
                   Un matin, un message arrive. « Bonjour. J&apos;ai craqué les codes de votre coffre. Et j&apos;y ai
                   laissé un virus. » Le code qui l&apos;annule existe : il est caché dehors, en morceaux, dans Belfort.
                   Assiégée, la ville a tenu 103 jours. Votre équipe, elle, a 75 minutes.
                 </p>
-                <p className="text-zinc-500 mb-8 max-w-xl leading-relaxed">
+                <p className="text-encre-2 mb-8 max-w-xl leading-relaxed">
                   Opération 103 est un escape game écrit pour souder une équipe : quatre ou cinq par équipe, le
                   téléphone en main, le centre-ville pour terrain de jeu. On écrit l&apos;histoire avec vous, on repère
                   le parcours, et deux animateurs suivent la partie jusqu&apos;au retour.
@@ -218,7 +217,7 @@ export default async function Operation103Page() {
                   <Link
                     prefetch={false}
                     href="/contact"
-                    className="group px-8 py-4 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all duration-300 inline-flex items-center"
+                    className="group px-8 py-4 rounded-full bouton font-medium transition-all duration-300 inline-flex items-center"
                   >
                     Lancer l&apos;opération
                     <Icon icon="solar:arrow-right-linear" className="ml-2 group-hover:translate-x-1 transition-transform" width={20} />
@@ -226,7 +225,7 @@ export default async function Operation103Page() {
                   <Link
                     prefetch={false}
                     href="/team-building"
-                    className="px-8 py-4 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                    className="bouton-2 px-8 py-4 rounded-full font-medium transition-all duration-300 inline-flex items-center"
                   >
                     <Icon icon="solar:users-group-two-rounded-linear" className="mr-2" width={20} />
                     Nos autres team buildings
@@ -235,7 +234,7 @@ export default async function Operation103Page() {
               </div>
 
               <div className="relative animate-fade-in-up delay-200">
-                <div className="aspect-[16/9] rounded-3xl bg-gradient-to-br from-zinc-800/50 to-zinc-900/50 border border-white/10 overflow-hidden relative">
+                <div className="aspect-[16/9] rounded-3xl carte overflow-hidden relative">
                   <Image
                     src={HERO_IMAGE}
                     alt="Écran du teaser Opération 103 : « Assiégée, Belfort a tenu 103 jours. En 1870-1871. Et sans wifi. »"
@@ -245,14 +244,14 @@ export default async function Operation103Page() {
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
                 </div>
-                <div className="absolute -bottom-6 left-4 sm:-left-6 p-4 rounded-2xl bg-zinc-900/90 backdrop-blur-sm border border-white/10 shadow-xl">
+                <div className="absolute -bottom-6 left-4 sm:-left-6 p-4 rounded-2xl carte shadow-xl">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center">
-                      <Icon icon="solar:stopwatch-linear" className="text-white" width={24} />
+                    <div className="w-12 h-12 rounded-xl pave flex items-center justify-center">
+                      <Icon icon="solar:stopwatch-linear" className="text-encre" width={24} />
                     </div>
                     <div>
-                      <p className="text-2xl font-bold text-white">75 minutes</p>
-                      <p className="text-xs text-zinc-500">pour retrouver le code</p>
+                      <p className="text-2xl font-bold text-encre">75 minutes</p>
+                      <p className="text-xs text-encre-2">pour retrouver le code</p>
                     </div>
                   </div>
                 </div>
@@ -262,19 +261,19 @@ export default async function Operation103Page() {
         </section>
 
         {/* Le message */}
-        <section className="py-20 px-6 border-y border-white/5 bg-zinc-900/30">
+        <section className="s-nuit py-20 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                Tout commence par <span className="gradient-text">un message</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+                Tout commence par <span className="titre-couleur">un message</span>
               </h2>
-              <p className="text-zinc-400 leading-relaxed">
+              <p className="text-encre-2 leading-relaxed">
                 Le pirate n&apos;en veut ni aux comptes ni aux données : seulement au coffre, et à ce qu&apos;il contient.
                 Il a le sens de l&apos;humour, un faible pour l&apos;histoire locale, et il déteste gagner trop facilement.
               </p>
             </div>
             <div className="max-w-4xl mx-auto">
-              <div className="relative aspect-video rounded-3xl overflow-hidden border border-white/10 bg-black">
+              <div className="relative aspect-video rounded-3xl overflow-hidden nuit bg-nuit">
                 <video
                   className="absolute inset-0 w-full h-full"
                   controls
@@ -286,7 +285,7 @@ export default async function Operation103Page() {
                   <source src={TEASER_VIDEO} type="video/mp4" />
                 </video>
               </div>
-              <p className="mt-4 text-center text-sm text-zinc-500">34 secondes · mettez le son</p>
+              <p className="mt-4 text-center text-sm text-encre-2">34 secondes · mettez le son</p>
             </div>
           </div>
         </section>
@@ -295,15 +294,15 @@ export default async function Operation103Page() {
         <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                Pourquoi <span className="gradient-text">103</span> ?
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+                Pourquoi <span className="titre-couleur">103</span> ?
               </h2>
-              <p className="text-zinc-400 leading-relaxed mb-4">
+              <p className="text-encre-2 leading-relaxed mb-4">
                 Pendant l&apos;hiver 1870-1871, Belfort est encerclée. La ville tient 103 jours, et ne dépose les armes
                 que sur ordre du gouvernement. Quelques années plus tard, Bartholdi sculpte son Lion sous la citadelle,
                 pour que personne n&apos;oublie.
               </p>
-              <p className="text-zinc-500 leading-relaxed mb-8">
+              <p className="text-encre-2 leading-relaxed mb-8">
                 C&apos;est cette ville-là que vos équipes traversent. Elles lèvent la tête, lisent ce que plus personne
                 ne lit, se trompent de rue : en une matinée, elles regardent Belfort comme elles ne l&apos;avaient
                 jamais regardée, et elles le font ensemble.
@@ -311,18 +310,18 @@ export default async function Operation103Page() {
               <ul className="space-y-4">
                 {belfort.map((item) => (
                   <li key={item.title} className="flex items-start gap-4">
-                    <span className="flex-shrink-0 w-11 h-11 rounded-xl bg-[#ff2d55]/10 border border-[#ff2d55]/20 flex items-center justify-center">
-                      <Icon icon={item.icon} className="text-[#ff2d55]" width={22} />
+                    <span className="pave flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center">
+                      <Icon icon={item.icon} className="text-accent" width={22} />
                     </span>
                     <span>
-                      <span className="block font-semibold text-white">{item.title}</span>
-                      <span className="block text-sm text-zinc-500 leading-relaxed">{item.text}</span>
+                      <span className="block font-semibold text-encre">{item.title}</span>
+                      <span className="block text-sm text-encre-2 leading-relaxed">{item.text}</span>
                     </span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="relative aspect-video rounded-3xl overflow-hidden border border-white/10">
+            <div className="relative aspect-video rounded-3xl overflow-hidden border border-trait">
               <Image
                 src={`${ASSETS}/operation-103-75-minutes.webp`}
                 alt="Écran du teaser Opération 103 : le chrono de 75 minutes vient de partir"
@@ -335,13 +334,13 @@ export default async function Operation103Page() {
         </section>
 
         {/* Déroulé */}
-        <section className="py-24 px-6 bg-gradient-to-b from-transparent via-[#7928ca]/5 to-transparent">
+        <section className="s-vert py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Le déroulé <span className="gradient-text">d&apos;une opération</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Le déroulé <span className="titre-couleur">d&apos;une opération</span>
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 Une matinée suffit. Le reste de la journée, on en reparle.
               </p>
             </div>
@@ -350,15 +349,15 @@ export default async function Operation103Page() {
               {steps.map((step, index) => (
                 <div
                   key={step.title}
-                  className="relative p-8 rounded-3xl bg-zinc-900/50 backdrop-blur-sm border border-white/10 animate-fade-in-up"
+                  className="relative p-8 rounded-3xl carte animate-fade-in-up"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <span className="absolute top-6 right-6 text-5xl font-bold text-white/5">{index + 1}</span>
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#ff2d55]/20 to-[#7928ca]/20 border border-white/10 flex items-center justify-center mb-5">
-                    <Icon icon={step.icon} className="text-white" width={28} />
+                  <span className="absolute top-6 right-6 text-5xl font-bold text-encre/15">{index + 1}</span>
+                  <div className="w-14 h-14 rounded-2xl pave flex items-center justify-center mb-5">
+                    <Icon icon={step.icon} className="text-encre" width={28} />
                   </div>
-                  <h3 className="text-xl font-semibold text-white mb-3">{step.title}</h3>
-                  <p className="text-zinc-500 text-sm leading-relaxed">{step.description}</p>
+                  <h3 className="text-xl font-semibold text-encre mb-3">{step.title}</h3>
+                  <p className="text-encre-2 text-sm leading-relaxed">{step.description}</p>
                 </div>
               ))}
             </div>
@@ -367,11 +366,11 @@ export default async function Operation103Page() {
 
         {/* Belfort et ailleurs */}
         <section className="py-16 px-6">
-          <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-br from-[#ff2d55]/10 via-[#7928ca]/10 to-transparent border border-white/10 p-8 md:p-12 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+          <div className="max-w-5xl mx-auto rounded-3xl encart p-8 md:p-12 text-center">
+            <h2 className="text-2xl md:text-3xl font-bold text-encre mb-4">
               À Belfort, à un quart d&apos;heure de l&apos;atelier. Ou dans votre ville.
             </h2>
-            <p className="text-zinc-400 max-w-2xl mx-auto mb-6">
+            <p className="text-encre-2 max-w-2xl mx-auto mb-6">
               Chaque ville a son histoire, et le pirate les connaît toutes. À Montbéliard, il s&apos;en prend à la Cité
               des Princes. Chez vous, il trouvera autre chose : on vient repérer le parcours à pied, puis on écrit.
             </p>
@@ -379,7 +378,7 @@ export default async function Operation103Page() {
               <Link
                 prefetch={false}
                 href="/animations-evenementielles/belfort"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bouton font-medium transition-all"
               >
                 Séminaires et soirées d&apos;entreprise à Belfort
                 <Icon icon="solar:arrow-right-linear" width={18} />
@@ -387,7 +386,7 @@ export default async function Operation103Page() {
               <Link
                 prefetch={false}
                 href="/realisations/operation-code-wurtemberg-escape-game-montbeliard"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all"
+                className="bouton-2 inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all"
               >
                 L&apos;escape game de la Mairie de Montbéliard
                 <Icon icon="solar:arrow-right-linear" width={18} />
@@ -398,19 +397,19 @@ export default async function Operation103Page() {
 
         {/* Réalisations */}
         {projets.length > 0 && (
-          <section className="py-24 px-6 bg-zinc-900/30">
+          <section className="s-blanc py-24 px-6">
             <div className="max-w-7xl mx-auto">
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
                 <div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-white">
-                    Le même jeu à Montbéliard, <span className="gradient-text">et d&apos;autres journées d&apos;équipe</span>
+                  <h2 className="text-3xl md:text-4xl font-bold text-encre">
+                    Le même jeu à Montbéliard, <span className="titre-couleur">et d&apos;autres journées d&apos;équipe</span>
                   </h2>
-                  <p className="text-zinc-500 mt-2">Ce qui s&apos;est déjà joué, à Belfort et autour.</p>
+                  <p className="text-encre-2 mt-2">Ce qui s&apos;est déjà joué, à Belfort et autour.</p>
                 </div>
                 <Link
                   prefetch={false}
                   href="/team-building"
-                  className="text-sm text-zinc-400 hover:text-white transition-colors flex items-center gap-2 group"
+                  className="text-sm text-encre-2 hover:text-encre transition-colors flex items-center gap-2 group"
                 >
                   Tous nos team buildings
                   <Icon icon="solar:arrow-right-linear" className="group-hover:translate-x-1 transition-transform" width={16} />
@@ -429,24 +428,24 @@ export default async function Operation103Page() {
         <section className="py-24 px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Questions <span className="gradient-text">fréquentes</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Questions <span className="titre-couleur">fréquentes</span>
               </h2>
-              <p className="text-zinc-400">Effectif, durée, météo, autres villes : les réponses courtes.</p>
+              <p className="text-encre-2">Effectif, durée, météo, autres villes : les réponses courtes.</p>
             </div>
 
             <div className="space-y-4">
               {faqs.map((faq) => (
-                <details key={faq.question} className="group rounded-2xl bg-zinc-900/50 border border-white/10 overflow-hidden">
-                  <summary className="flex items-center justify-between cursor-pointer p-6 text-white font-medium hover:bg-white/5 transition-colors">
-                    <span className="pr-4">{faq.question}</span>
+                <details key={faq.question} className="group rounded-2xl carte overflow-hidden">
+                  <summary className="flex items-center justify-between cursor-pointer p-6 text-encre font-medium hover:bg-voile transition-colors">
+                    <span className="pr-4">{insecable(faq.question)}</span>
                     <Icon
                       icon="solar:alt-arrow-down-linear"
-                      className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-zinc-500"
+                      className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-encre-2"
                       width={20}
                     />
                   </summary>
-                  <div className="px-6 pb-6 text-zinc-400 leading-relaxed">{faq.answer}</div>
+                  <div className="px-6 pb-6 text-encre-2 leading-relaxed">{faq.answer}</div>
                 </details>
               ))}
             </div>
@@ -454,19 +453,19 @@ export default async function Operation103Page() {
         </section>
 
         {/* CTA final */}
-        <section className="py-24 px-6 border-t border-white/5">
+        <section className="s-moutarde py-24 px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Et si la prochaine équipe, <span className="gradient-text">c&apos;était la vôtre</span>&nbsp;?
+            <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+              Et si la prochaine équipe, <span className="titre-couleur">c&apos;était la vôtre</span>&nbsp;?
             </h2>
-            <p className="text-zinc-400 mb-8 max-w-2xl mx-auto">
+            <p className="text-encre-2 mb-8 max-w-2xl mx-auto">
               Dites-nous combien vous serez, dans quelle ville et à quelle date. On revient avec une histoire et un prix.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
                 prefetch={false}
                 href="/contact"
-                className="group px-10 py-5 rounded-full gradient-bg font-semibold text-lg text-white hover:shadow-xl hover:shadow-[#7928ca]/30 transition-all duration-300 inline-flex items-center"
+                className="group px-10 py-5 rounded-full bouton font-semibold text-lg transition-all duration-300 inline-flex items-center"
               >
                 Lancer l&apos;opération
                 <Icon icon="solar:arrow-right-linear" className="ml-3 group-hover:translate-x-2 transition-transform" width={24} />
@@ -474,7 +473,7 @@ export default async function Operation103Page() {
               <Link
                 prefetch={false}
                 href="/rendez-vous"
-                className="px-10 py-5 rounded-full bg-white/5 border border-white/10 font-semibold text-lg text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                className="bouton-2 px-10 py-5 rounded-full font-semibold text-lg transition-all duration-300 inline-flex items-center"
               >
                 <Icon icon="solar:calendar-linear" className="mr-3" width={24} />
                 Réserver un créneau

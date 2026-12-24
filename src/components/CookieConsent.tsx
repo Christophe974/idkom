@@ -45,6 +45,36 @@ export default function CookieConsent() {
 
   if (!isVisible) return null;
 
+  // Site public : habillage 2027. Les pages clients (sans barre de navigation
+  // publique) gardent le bandeau d'origine, plus bas.
+  if (document.querySelector('[data-site-public]')) {
+    return (
+      <div
+        role="region"
+        aria-label="Cookies"
+        className={`carte fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:max-w-sm z-50 rounded-3xl p-5 shadow-2xl shadow-aubergine/30 transition-all duration-300 ${
+          isLeaving ? 'opacity-0 translate-y-4' : 'opacity-100 translate-y-0'
+        }`}
+      >
+        <p className="titre text-xl font-bold text-encre">On parle cookies ? 🍪</p>
+        <p className="mt-1 text-sm leading-relaxed text-encre-2">
+          Pas ceux qu&apos;on mange, malheureusement ! Juste quelques-uns pour améliorer votre visite.{' '}
+          <Link prefetch={false} href="/confidentialite" className="font-semibold text-accent underline underline-offset-2">
+            En savoir plus
+          </Link>
+        </p>
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <button onClick={handleDecline} className="cursor-pointer rounded-xl bg-moutarde px-4 py-2.5 text-sm font-semibold text-aubergine transition-transform hover:-rotate-1">
+            Refuser
+          </button>
+          <button onClick={handleAccept} className="cursor-pointer rounded-xl bg-aubergine px-4 py-2.5 text-sm font-semibold text-creme transition-transform hover:rotate-1">
+            Accepter
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       className={`fixed bottom-6 left-6 right-6 md:left-auto md:right-6 md:max-w-md z-50 transition-all duration-300 ${

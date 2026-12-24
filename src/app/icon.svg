@@ -1,16 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg id="Calque_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 200 200">
-  <!-- Generator: Adobe Illustrator 30.2.1, SVG Export Plug-In . SVG Version: 2.1.1 Build 1)  -->
-  <defs>
-    <style>
-      .st0 {
-        fill: url(#Dégradé_sans_nom_3);
-      }
-    </style>
-    <linearGradient id="Dégradé_sans_nom_3" data-name="Dégradé sans nom 3" x1="35.8" y1="162.9" x2="166.8" y2="36.7" gradientTransform="translate(0 200.7) scale(1 -1)" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ff2d55"/>
-      <stop offset="1" stop-color="#7928ca"/>
-    </linearGradient>
-  </defs>
-  <path class="st0" d="M101.2,10.4C49.1,10.4,6.9,50.9,6.9,100.8s42.2,90.4,94.3,90.4,94.3-40.5,94.3-90.4S153.3,10.4,101.2,10.4ZM143.2,142.8H59.2V58.9h83.9v83.9Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-26 -4.5 64 64">
+  <rect x="-26" y="-4.5" width="64" height="64" rx="15" fill="#fff1dc"/>
+  <path fill="#e8442e" d="M0.5 28A5.5 5.5 0 0 1 11.5 28L11.5 50A5.5 5.5 0 0 1 0.5 50Z"/>
+  <path fill="#f2a900" d="M4.802 -0.389L10.671 0.859A3.5 3.5 0 0 1 13.367 5.01L12.119 10.879A3.5 3.5 0 0 1 7.968 13.575L2.099 12.327A3.5 3.5 0 0 1 -0.597 8.176L0.651 2.307A3.5 3.5 0 0 1 4.802 -0.389Z"/>
 </svg>

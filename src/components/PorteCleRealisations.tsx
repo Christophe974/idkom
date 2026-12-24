@@ -65,12 +65,8 @@ export default function PorteCleRealisations() {
         {row.map(([src, name], i) => (
           <div
             key={i}
-            className="group relative w-[210px] shrink-0 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-zinc-900 to-black p-5 transition-all duration-300 hover:border-[#ff2d55]/40 hover:shadow-[0_0_45px_rgba(255,45,85,0.25)] sm:w-[240px]"
+            className="group relative w-[210px] shrink-0 overflow-hidden rounded-3xl s-nuit p-5 transition-transform duration-300 hover:-translate-y-1"
           >
-            <div
-              className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-              style={{ background: 'radial-gradient(60% 55% at 50% 42%, rgba(255,45,85,0.20), transparent)' }}
-            />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               data-rk
@@ -79,7 +75,7 @@ export default function PorteCleRealisations() {
               className="relative aspect-square w-full object-contain drop-shadow-[0_18px_34px_rgba(0,0,0,0.55)] transition-transform duration-300 will-change-transform group-hover:scale-[1.12]"
               loading="lazy"
             />
-            <p className="relative mt-1 text-center text-sm font-semibold text-zinc-300">{name}</p>
+            <p className="relative mt-1 text-center text-sm font-semibold text-encre">{name}</p>
           </div>
         ))}
       </div>

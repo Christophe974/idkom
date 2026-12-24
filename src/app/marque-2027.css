@@ -1,0 +1,185 @@
+/* ============================================================
+   Habillage iDkom 2027 : cinq couleurs, une encre, des grosses pièces.
+
+   Le principe : une « surface » (crème, blanc, nuit, vert, corail, moutarde,
+   carte…) fixe l'encre de tout ce qu'elle contient. Dans les pages, on écrit
+   text-encre, text-encre-2, border-trait… et la couleur suit la surface.
+
+   Les pages privées des clients (cartes, BAT, mariage, espace partenaire…)
+   n'ont pas la barre de navigation publique : elles gardent leur habillage.
+   ============================================================ */
+
+@theme {
+  --color-creme: #fff1dc;
+  --color-aubergine: #4a1942;
+  --color-nuit: #1f0a1b;
+  --color-tomate: #e8442e;
+  --color-moutarde: #f2a900;
+  --color-corail: #ff7a59;
+  --color-vert: #1f7a5c;
+
+  --color-encre: #4a1942;
+  --color-encre-2: #6b4164;
+  --color-encre-3: #7f5a78;
+  --color-trait: #ead3c4;
+  --color-voile: #f8e3cd;
+  --color-accent: #c2321d;
+  --color-accent-2: #7a2e6b;
+  --color-accent-3: #1a6a50;
+  --color-ambre: #8a5600;
+  --couleur-titre: #e8442e;
+  --couleur-carte: #ffffff;
+}
+
+/* ---------- Surfaces ---------- */
+.s-creme, .s-blanc, .carte, .encart-clair {
+  --color-encre: #4a1942;
+  --color-encre-2: #6b4164;
+  --color-encre-3: #7f5a78;
+  --color-trait: #ead3c4;
+  --color-voile: #f8e3cd;
+  --color-accent: #c2321d;
+  --color-accent-2: #7a2e6b;
+  --color-accent-3: #1a6a50;
+  --color-ambre: #8a5600;
+  --couleur-titre: #e8442e;
+  color: var(--color-encre-2);
+}
+.s-creme { --couleur-carte: #ffffff; background: #fff1dc; }
+.s-blanc { --couleur-carte: #fff1dc; background: #ffffff; }
+.carte { background: var(--couleur-carte); }
+
+.s-nuit, .nuit {
+  --color-encre: #fff1dc;
+  --color-encre-2: #ecd3cb;
+  --color-encre-3: #cfb0b6;
+  --color-trait: #71466a;
+  --color-voile: #5e2c55;
+  --color-accent: #ff9d85;
+  --color-accent-2: #f7bf3d;
+  --color-accent-3: #8fd3b6;
+  --color-ambre: #ffc94d;
+  --couleur-titre: #f2a900;
+  --couleur-carte: #fff1dc;
+  color: var(--color-encre-2);
+}
+.s-nuit { background: #4a1942; }
+
+.s-vert {
+  --color-encre: #fff1dc;
+  --color-encre-2: #fff1dc;
+  --color-encre-3: #fff1dc;
+  --color-trait: #4f9a80;
+  --color-voile: #2f8769;
+  --color-accent: #ffe08a;
+  --color-accent-2: #ffe08a;
+  --color-accent-3: #fff1dc;
+  --color-ambre: #ffe08a;
+  --couleur-titre: #ffc94d;
+  --couleur-carte: #fff1dc;
+  background: #1f7a5c;
+  color: var(--color-encre-2);
+}
+
+.s-corail, .s-moutarde, .encart {
+  --color-encre: #4a1942;
+  --color-encre-2: #4a1942;
+  --color-encre-3: #4a1942;
+  --color-accent: #4a1942;
+  --color-accent-2: #4a1942;
+  --color-accent-3: #4a1942;
+  --color-ambre: #4a1942;
+  --couleur-titre: #4a1942;
+  --couleur-carte: #fff1dc;
+  color: var(--color-encre-2);
+}
+.s-corail, .encart { --color-trait: #d95c40; --color-voile: #ff9479; background: #ff7a59; }
+.s-moutarde { --color-trait: #cf8f00; --color-voile: #ffc344; background: #f2a900; }
+
+/* ---------- Titres et chiffres en couleur ---------- */
+.titre-couleur { color: var(--couleur-titre); }
+
+/* ---------- Boutons ---------- */
+.bouton, .bouton-2 {
+  border-radius: 0.95rem !important;
+  font-weight: 600;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease;
+}
+.bouton { --color-encre: #fff1dc; background: #4a1942; color: #fff1dc; }
+.bouton-2 { --color-encre: #4a1942; background: #f2a900; color: #4a1942; }
+.s-nuit .bouton, .nuit .bouton, .s-vert .bouton { --color-encre: #4a1942; background: #f2a900; color: #4a1942; }
+.s-nuit .bouton-2, .nuit .bouton-2, .s-vert .bouton-2, .s-moutarde .bouton-2, .encart .bouton-2 {
+  --color-encre: #4a1942; background: #fff1dc; color: #4a1942;
+}
+.s-nuit .carte .bouton, .s-vert .carte .bouton { --color-encre: #fff1dc; background: #4a1942; color: #fff1dc; }
+.s-nuit .carte .bouton-2, .s-vert .carte .bouton-2 { background: #f2a900; }
+.bouton:hover, .bouton-2:hover { transform: rotate(-1.5deg) scale(1.02); }
+.bouton:disabled, .bouton-2:disabled { transform: none; }
+
+/* ---------- Pavé : le point du « i », posé un peu de travers ---------- */
+.pave {
+  --color-encre: #fff1dc;
+  --color-encre-2: currentColor;
+  --color-accent: currentColor;
+  --color-accent-2: currentColor;
+  --color-accent-3: currentColor;
+  --color-ambre: currentColor;
+  background: #e8442e;
+  color: #fff1dc;
+  transform: rotate(-6deg);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.group:hover .pave, a:hover > .pave { transform: rotate(8deg); }
+.grid > :nth-child(5n + 2) .pave { --color-encre: #4a1942; background: #f2a900; color: #4a1942; transform: rotate(5deg); }
+.grid > :nth-child(5n + 3) .pave { --color-encre: #fff1dc; background: #1f7a5c; color: #fff1dc; transform: rotate(-4deg); }
+.grid > :nth-child(5n + 4) .pave { --color-encre: #4a1942; background: #ff7a59; color: #4a1942; transform: rotate(7deg); }
+.grid > :nth-child(5n + 5) .pave { --color-encre: #fff1dc; background: #4a1942; color: #fff1dc; transform: rotate(-7deg); }
+/* Sur un fond déjà coloré, le pavé reste aubergine pour ne pas s'y noyer. */
+.grid > :nth-child(n) .encart .pave, .encart .pave, .s-moutarde .grid > :nth-child(n) .pave { --color-encre: #fff1dc; background: #4a1942; color: #fff1dc; }
+
+/* ---------- Étiquettes (petit surtitre au-dessus d'un titre) ---------- */
+.etiquette {
+  --color-encre: #4a1942;
+  background: #f2a900;
+  color: #4a1942;
+  border-radius: 0.7rem;
+  font-weight: 600;
+  transform: rotate(-1deg);
+}
+.s-moutarde .etiquette { background: #fff1dc; }
+
+/* ---------- Le reste ne vaut que sur les pages publiques ---------- */
+@font-face {
+  font-family: 'Figtree';
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('/polices/figtree.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Gabarito';
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/polices/gabarito.woff2') format('woff2');
+}
+
+html:has([data-site-public]) { background: #fff1dc; scroll-padding-top: 5rem; scrollbar-color: #4a1942 #fff1dc; }
+body:has([data-site-public]) {
+  background: #fff1dc;
+  color: #6b4164;
+  font-family: 'Figtree', system-ui, sans-serif;
+  overflow-x: clip;
+}
+body:has([data-site-public]) :is(h1, h2, h3, h4, .titre) {
+  font-family: 'Gabarito', 'Figtree', system-ui, sans-serif;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+body:has([data-site-public]) .titre-couleur { font-family: 'Gabarito', 'Figtree', system-ui, sans-serif; }
+body:has([data-site-public]) :focus-visible { outline: 3px solid #e8442e; outline-offset: 3px; border-radius: 0.4rem; }
+body:has([data-site-public]) ::selection { background: #f2a900; color: #4a1942; }
+body:has([data-site-public]) .bento-card:hover { box-shadow: none; transform: translateY(-4px) rotate(-0.5deg); }
+body:has([data-site-public]) :is(.timeline-line, .steps-line) { background: #f2a900; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bouton, .bouton-2, .pave { transition: none; }
+}

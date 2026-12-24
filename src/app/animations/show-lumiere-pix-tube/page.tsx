@@ -1,10 +1,10 @@
+import { insecable } from '@/lib/typo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Icon } from '@iconify/react';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
-import AmbientBackground from '@/components/AmbientBackground';
 import TubesCanvas, { type Effet, type Tube } from '@/components/pix-tube/TubesCanvas';
 import { getHomepageData } from '@/lib/api';
 
@@ -193,41 +193,40 @@ export default async function ShowLumierePixTubePage() {
 
   return (
     <>
-      <AmbientBackground />
       <NavbarServer />
 
       <main className="relative z-10 min-h-screen">
         {/* Hero */}
-        <section className="pt-32 pb-20 px-6">
+        <section className="s-nuit pt-32 pb-20 px-6">
           <div className="max-w-7xl mx-auto">
-            <nav className="flex items-center gap-2 text-sm text-zinc-500 mb-8">
-              <Link prefetch={false} href="/" className="hover:text-white transition-colors">Accueil</Link>
+            <nav className="flex items-center gap-2 text-sm text-encre-2 mb-8">
+              <Link prefetch={false} href="/" className="hover:text-encre transition-colors">Accueil</Link>
               <Icon icon="solar:arrow-right-linear" width={14} />
-              <Link prefetch={false} href="/animations" className="hover:text-white transition-colors">Animations</Link>
+              <Link prefetch={false} href="/animations" className="hover:text-encre transition-colors">Animations</Link>
               <Icon icon="solar:arrow-right-linear" width={14} />
-              <span className="text-zinc-300">Show de lumière</span>
+              <span className="text-encre">Show de lumière</span>
             </nav>
 
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="animate-fade-in-up">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ff2d55]/10 border border-[#ff2d55]/20 text-sm text-[#ff2d55] mb-6">
+                <div className="inline-flex items-center gap-2 px-4 py-2 etiquette text-sm mb-6">
                   <Icon icon="solar:lightbulb-bolt-linear" width={18} />
                   Dévoilement · soirée · quiz
                 </div>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-encre leading-tight mb-6">
                   Le noir. Un battement.
                   <br />
-                  <span className="gradient-text">Puis la lumière.</span>
-                  <span className="block mt-3 text-2xl md:text-3xl font-semibold text-zinc-300">
+                  <span className="titre-couleur">Puis la lumière.</span>
+                  <span className="block mt-3 text-2xl md:text-3xl font-semibold text-encre">
                     Douze tubes, une seule histoire
                   </span>
                 </h1>
-                <p className="text-lg text-zinc-400 mb-4 max-w-xl leading-relaxed">
+                <p className="text-lg text-encre-2 mb-4 max-w-xl leading-relaxed">
                   La salle s&apos;éteint. Autour de la voiture, une lueur se met à battre comme un cœur. Elle monte,
                   elle tourne, elle s&apos;affole, elle disparaît. Trois secondes de noir. Et tout s&apos;allume en
                   blanc, au moment exact où la musique repart.
                 </p>
-                <p className="text-zinc-500 mb-8 max-w-xl leading-relaxed">
+                <p className="text-encre-2 mb-8 max-w-xl leading-relaxed">
                   C&apos;est un show de lumière écrit pour votre événement : douze tubes sans fil, posés où vous
                   voulez, qui jouent ensemble à la seconde près. Sur votre film, sur votre musique, ou sur le jeu de la
                   soirée.
@@ -236,14 +235,14 @@ export default async function ShowLumierePixTubePage() {
                   <Link
                     prefetch={false}
                     href="/contact"
-                    className="group px-8 py-4 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all duration-300 inline-flex items-center"
+                    className="group px-8 py-4 rounded-full bouton font-medium transition-all duration-300 inline-flex items-center"
                   >
                     Parler de votre événement
                     <Icon icon="solar:arrow-right-linear" className="ml-2 group-hover:translate-x-1 transition-transform" width={20} />
                   </Link>
                   <a
                     href="#simulation"
-                    className="px-8 py-4 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                    className="bouton-2 px-8 py-4 rounded-full font-medium transition-all duration-300 inline-flex items-center"
                   >
                     <Icon icon="solar:play-circle-linear" className="mr-2" width={20} />
                     Voir les tubes jouer
@@ -252,7 +251,7 @@ export default async function ShowLumierePixTubePage() {
               </div>
 
               <div className="relative animate-fade-in-up delay-200">
-                <div className="aspect-[16/9] rounded-3xl bg-black border border-white/10 overflow-hidden relative">
+                <div className="aspect-[16/9] rounded-3xl nuit bg-nuit overflow-hidden relative">
                   <Image
                     src={HERO_IMAGE}
                     alt="Douze tubes de lumière bleus, violets et roses en couronne autour d’une voiture, dans le noir (simulation 3D)"
@@ -269,14 +268,14 @@ export default async function ShowLumierePixTubePage() {
                     className="hidden lg:block absolute inset-0 w-full h-full"
                   />
                 </div>
-                <div className="absolute -bottom-6 left-4 sm:-left-6 p-4 rounded-2xl bg-zinc-900/90 backdrop-blur-sm border border-white/10 shadow-xl">
+                <div className="absolute -bottom-6 left-4 sm:-left-6 p-4 rounded-2xl carte shadow-xl">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center">
-                      <Icon icon="solar:lightbulb-bolt-linear" className="text-white" width={24} />
+                    <div className="w-12 h-12 rounded-xl pave flex items-center justify-center">
+                      <Icon icon="solar:lightbulb-bolt-linear" className="text-encre" width={24} />
                     </div>
                     <div>
-                      <p className="text-2xl font-bold text-white">12 tubes</p>
-                      <p className="text-xs text-zinc-500">sans fil, à la seconde près</p>
+                      <p className="text-2xl font-bold text-encre">12 tubes</p>
+                      <p className="text-xs text-encre-2">sans fil, à la seconde près</p>
                     </div>
                   </div>
                 </div>
@@ -286,20 +285,20 @@ export default async function ShowLumierePixTubePage() {
         </section>
 
         {/* Simulation */}
-        <section id="simulation" className="py-20 px-6 border-y border-white/5 bg-zinc-900/30 scroll-mt-24">
+        <section id="simulation" className="py-20 px-6 border-y border-trait bg-voile scroll-mt-24">
           <div className="max-w-7xl mx-auto">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                Regardez-les <span className="gradient-text">jouer ensemble</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+                Regardez-les <span className="titre-couleur">jouer ensemble</span>
               </h2>
-              <p className="text-zinc-400 leading-relaxed">
+              <p className="text-encre-2 leading-relaxed">
                 Une voiture dans le noir, douze tubes en couronne, un écran géant, cinquante-quatre secondes, la musique à fond : lumière, image, son et voix tombent ensemble. Ce que vous voyez ici est
                 calculé exactement comme ce que reçoivent les vrais tubes : c&apos;est aussi comme ça que l&apos;on vous
                 montre votre show avant le jour J.
               </p>
             </div>
             <div className="max-w-5xl mx-auto">
-              <div className="relative aspect-[4/5] sm:aspect-video rounded-3xl overflow-hidden border border-white/10 bg-black">
+              <div className="relative aspect-[4/5] sm:aspect-video rounded-3xl overflow-hidden nuit bg-nuit">
                 <iframe
                   src="/pix-tube/simulation.html"
                   title="Simulation 3D : douze Pix Tube 360 synchronisés autour d’une voiture"
@@ -307,9 +306,9 @@ export default async function ShowLumierePixTubePage() {
                   className="absolute inset-0 w-full h-full"
                 />
               </div>
-              <p className="mt-4 text-center text-sm text-zinc-500">
+              <p className="mt-4 text-center text-sm text-encre-2">
                 Simulation 3D, voiture volontairement neutre. En haut de la démo : 1, activez le son, 2, démarrez le show. Vous pouvez aussi cliquer sur un moment pour y aller ·{' '}
-                <a href="/pix-tube/simulation.html" target="_blank" rel="noopener" className="text-[#ff2d55] hover:underline">
+                <a href="/pix-tube/simulation.html" target="_blank" rel="noopener" className="text-accent hover:underline">
                   ouvrir en grand
                 </a>
               </p>
@@ -318,13 +317,13 @@ export default async function ShowLumierePixTubePage() {
         </section>
 
         {/* Les six moments */}
-        <section className="py-24 px-6 bg-gradient-to-b from-transparent via-[#7928ca]/5 to-transparent">
+        <section className="s-vert py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Une lumière qui <span className="gradient-text">raconte quelque chose</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Une lumière qui <span className="titre-couleur">raconte quelque chose</span>
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 Pas une guirlande qui clignote : des moments, dans un ordre, avec un début et une fin.
               </p>
             </div>
@@ -333,16 +332,16 @@ export default async function ShowLumierePixTubePage() {
               {moments.map((m, index) => (
                 <div
                   key={m.title}
-                  className="relative p-8 rounded-3xl bg-zinc-900/50 backdrop-blur-sm border border-white/10 animate-fade-in-up"
+                  className="relative p-8 rounded-3xl carte animate-fade-in-up"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <span className="absolute top-6 right-6 text-5xl font-bold text-white/5">{index + 1}</span>
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#ff2d55]/20 to-[#7928ca]/20 border border-white/10 flex items-center justify-center mb-5">
-                    <Icon icon={m.icon} className="text-white" width={28} />
+                  <span className="absolute top-6 right-6 text-5xl font-bold text-encre/15">{index + 1}</span>
+                  <div className="w-14 h-14 rounded-2xl pave flex items-center justify-center mb-5">
+                    <Icon icon={m.icon} className="text-encre" width={28} />
                   </div>
-                  <h3 className="text-xl font-semibold text-white mb-3">{m.title}</h3>
-                  <p className="text-zinc-500 text-sm leading-relaxed">{m.text}</p>
-                  <div className="mt-6 rounded-2xl bg-black/60 border border-white/5 px-3">
+                  <h3 className="text-xl font-semibold text-encre mb-3">{m.title}</h3>
+                  <p className="text-encre-2 text-sm leading-relaxed">{m.text}</p>
+                  <div className="mt-6 rounded-2xl nuit bg-nuit px-3">
                     <TubesCanvas width={360} height={84} effet={m.effet} halo={9} className="w-full h-auto block" />
                   </div>
                 </div>
@@ -355,24 +354,24 @@ export default async function ShowLumierePixTubePage() {
         <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                Autour d&apos;une voiture, <span className="gradient-text">ou de toute une salle</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+                Autour d&apos;une voiture, <span className="titre-couleur">ou de toute une salle</span>
               </h2>
-              <p className="text-zinc-400 leading-relaxed mb-8">
+              <p className="text-encre-2 leading-relaxed mb-8">
                 Les mêmes douze tubes changent de rôle d&apos;un événement à l&apos;autre. En couronne pour un
                 dévoilement, en rang le long d&apos;une allée, de part et d&apos;autre d&apos;une scène.
               </p>
               <ul className="space-y-6">
                 {usages.map((u) => (
                   <li key={u.title} className="flex items-start gap-4">
-                    <span className="flex-shrink-0 w-11 h-11 rounded-xl bg-[#ff2d55]/10 border border-[#ff2d55]/20 flex items-center justify-center">
-                      <Icon icon={u.icon} className="text-[#ff2d55]" width={22} />
+                    <span className="pave flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center">
+                      <Icon icon={u.icon} className="text-accent" width={22} />
                     </span>
                     <span>
-                      <span className="block font-semibold text-white">{u.title}</span>
-                      <span className="block text-sm text-zinc-500 leading-relaxed">{u.text}</span>
+                      <span className="block font-semibold text-encre">{u.title}</span>
+                      <span className="block text-sm text-encre-2 leading-relaxed">{u.text}</span>
                       {u.href && (
-                        <Link prefetch={false} href={u.href} className="inline-flex items-center gap-1 mt-1 text-sm text-[#ff2d55] hover:underline">
+                        <Link prefetch={false} href={u.href} className="inline-flex items-center gap-1 mt-1 text-sm text-accent hover:underline">
                           {u.cta} <Icon icon="solar:arrow-right-linear" width={14} />
                         </Link>
                       )}
@@ -383,7 +382,7 @@ export default async function ShowLumierePixTubePage() {
             </div>
             <figure>
               <div className="grid grid-cols-2 gap-4">
-                <div className="relative aspect-[3/4] rounded-3xl overflow-hidden border border-white/10">
+                <div className="relative aspect-[3/4] rounded-3xl overflow-hidden border border-trait">
                   <Image
                     src={`${CITY_ASSETS}/mulhouse-cite-du-train-tables-tubes-lumiere.webp`}
                     alt="Tables dressées pour une soirée d’entreprise à la Cité du Train de Mulhouse, tubes de lumière roses le long des voitures anciennes"
@@ -392,7 +391,7 @@ export default async function ShowLumierePixTubePage() {
                     sizes="(max-width: 1024px) 50vw, 25vw"
                   />
                 </div>
-                <div className="relative aspect-[3/4] rounded-3xl overflow-hidden border border-white/10">
+                <div className="relative aspect-[3/4] rounded-3xl overflow-hidden border border-trait">
                   <Image
                     src={`${CITY_ASSETS}/mulhouse-cite-du-train-locomotive-tubes-lumiere.webp`}
                     alt="Tubes de lumière iDkom alignés le long d’une locomotive à vapeur à la Cité du Train de Mulhouse"
@@ -402,7 +401,7 @@ export default async function ShowLumierePixTubePage() {
                   />
                 </div>
               </div>
-              <figcaption className="mt-4 text-center text-sm text-zinc-500">
+              <figcaption className="mt-4 text-center text-sm text-encre-2">
                 Cité du Train, Mulhouse : les tubes le long des quais, avant l&apos;arrivée des invités.
               </figcaption>
             </figure>
@@ -410,13 +409,13 @@ export default async function ShowLumierePixTubePage() {
         </section>
 
         {/* La télécommande */}
-        <section className="py-24 px-6 border-y border-white/5 bg-zinc-900/30">
+        <section className="s-nuit py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="max-w-3xl mx-auto text-center mb-14">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                Toute la salle <span className="gradient-text">dans une main</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+                Toute la salle <span className="titre-couleur">dans une main</span>
               </h2>
-              <p className="text-zinc-400 leading-relaxed">
+              <p className="text-encre-2 leading-relaxed">
                 Pendant la soirée, l&apos;animateur a ses ambiances sous le pouce : une touche par moment, à vos
                 couleurs, préparées avec vous avant le jour J. Et quand le jeu s&apos;en mêle, la lumière réagit toute
                 seule : une arrivée, une bonne réponse, une victoire.
@@ -431,7 +430,7 @@ export default async function ShowLumierePixTubePage() {
                 ].map((p, i) => (
                   <div
                     key={p.src}
-                    className={`relative w-[46%] max-w-[230px] aspect-[390/844] rounded-[2rem] overflow-hidden border-4 border-zinc-800 bg-black shadow-2xl shadow-[#7928ca]/20 ${i === 1 ? 'mt-10' : ''}`}
+                    className={`relative w-[46%] max-w-[230px] aspect-[390/844] rounded-[2rem] overflow-hidden border-4 border-trait nuit bg-nuit shadow-2xl ${i === 1 ? 'mt-10' : ''}`}
                   >
                     <Image src={p.src} alt={p.alt} fill className="object-cover" sizes="230px" />
                     <TubesCanvas width={1170} height={2532} tubes={p.tubes} couperSous={p.couper || undefined} fond="#0b0809" halo={26} className="absolute inset-0 w-full h-full object-cover" />
@@ -439,7 +438,7 @@ export default async function ShowLumierePixTubePage() {
                 ))}
               </div>
               <div className="lg:col-span-7">
-                <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/50">
+                <div className="relative rounded-2xl overflow-hidden border border-trait">
                   <Image
                     src={`${IMG}/appli-pulse-lumiere-mac.webp`}
                     alt="Pulse Lumière sur le Mac de régie : en marche, boîtier SoloLink relié, aperçu des douze tubes en arc-en-ciel, événement relié et journal"
@@ -452,7 +451,7 @@ export default async function ShowLumierePixTubePage() {
                 </div>
               </div>
             </div>
-            <p className="mt-8 text-center text-sm text-zinc-500">
+            <p className="mt-8 text-center text-sm text-encre-2">
               Pulse Lumière, notre télécommande maison, sur le téléphone de l&apos;animateur et sur le Mac de régie.
               Écrans réels, soirée d&apos;exemple : les tubes y bougent comme pendant une soirée, et les deux écrans montrent la même chose au même instant.
             </p>
@@ -464,33 +463,33 @@ export default async function ShowLumierePixTubePage() {
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-12 items-start">
               <div>
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                  En coulisses : <span className="gradient-text">un seul boîtier</span>
+                <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+                  En coulisses : <span className="titre-couleur">un seul boîtier</span>
                 </h2>
-                <p className="text-zinc-400 leading-relaxed mb-4">
+                <p className="text-encre-2 leading-relaxed mb-4">
                   Nos tubes sont des Pix Tube 360 de Phocea Light. Ils sont pilotés sans fil par un boîtier SoloLink,
                   branché sur le Mac de régie. À lui seul, il parle aux douze
                   tubes en même temps.
                 </p>
-                <p className="text-zinc-500 leading-relaxed mb-4">
+                <p className="text-encre-2 leading-relaxed mb-4">
                   Ce matériel, d&apos;autres l&apos;ont. Ce que l&apos;on y ajoute, c&apos;est la main : nous avons
                   écrit notre propre télécommande pour dire à chaque segment de chaque tube quoi faire, à chaque
                   instant. C&apos;est ce qui permet de suivre un film au dixième de seconde, ou de faire réagir la
                   salle à un jeu.
                 </p>
-                <p className="text-zinc-500 leading-relaxed">
+                <p className="text-encre-2 leading-relaxed">
                   Vous n&apos;avez rien à connaître de tout ça. Vous nous dites ce que vous voulez faire ressentir, on
                   s&apos;occupe du reste.
                 </p>
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 {coulisses.map((c) => (
-                  <div key={c.title} className="p-6 rounded-2xl bg-zinc-900/50 border border-white/10">
-                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#ff2d55]/20 to-[#7928ca]/20 border border-white/10 flex items-center justify-center mb-4">
-                      <Icon icon={c.icon} className="text-white" width={22} />
+                  <div key={c.title} className="p-6 rounded-2xl carte">
+                    <div className="w-11 h-11 rounded-xl pave flex items-center justify-center mb-4">
+                      <Icon icon={c.icon} className="text-encre" width={22} />
                     </div>
-                    <h3 className="font-semibold text-white mb-2">{c.title}</h3>
-                    <p className="text-sm text-zinc-500 leading-relaxed">{c.text}</p>
+                    <h3 className="font-semibold text-encre mb-2">{c.title}</h3>
+                    <p className="text-sm text-encre-2 leading-relaxed">{c.text}</p>
                   </div>
                 ))}
               </div>
@@ -499,27 +498,27 @@ export default async function ShowLumierePixTubePage() {
         </section>
 
         {/* FAQ */}
-        <section className="py-24 px-6 bg-zinc-900/30">
+        <section className="s-blanc py-24 px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Questions <span className="gradient-text">fréquentes</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Questions <span className="titre-couleur">fréquentes</span>
               </h2>
-              <p className="text-zinc-400">La salle, la batterie, votre film, la location : les réponses courtes.</p>
+              <p className="text-encre-2">La salle, la batterie, votre film, la location : les réponses courtes.</p>
             </div>
 
             <div className="space-y-4">
               {faqs.map((faq) => (
-                <details key={faq.question} className="group rounded-2xl bg-zinc-900/50 border border-white/10 overflow-hidden">
-                  <summary className="flex items-center justify-between cursor-pointer p-6 text-white font-medium hover:bg-white/5 transition-colors">
-                    <span className="pr-4">{faq.question}</span>
+                <details key={faq.question} className="group rounded-2xl carte overflow-hidden">
+                  <summary className="flex items-center justify-between cursor-pointer p-6 text-encre font-medium hover:bg-voile transition-colors">
+                    <span className="pr-4">{insecable(faq.question)}</span>
                     <Icon
                       icon="solar:alt-arrow-down-linear"
-                      className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-zinc-500"
+                      className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-encre-2"
                       width={20}
                     />
                   </summary>
-                  <div className="px-6 pb-6 text-zinc-400 leading-relaxed">{faq.answer}</div>
+                  <div className="px-6 pb-6 text-encre-2 leading-relaxed">{faq.answer}</div>
                 </details>
               ))}
             </div>
@@ -527,12 +526,12 @@ export default async function ShowLumierePixTubePage() {
         </section>
 
         {/* CTA final */}
-        <section className="py-24 px-6 border-t border-white/5">
+        <section className="s-moutarde py-24 px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Qu&apos;est-ce que vous voulez <span className="gradient-text">faire apparaître</span>&nbsp;?
+            <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+              Qu&apos;est-ce que vous voulez <span className="titre-couleur">faire apparaître</span>&nbsp;?
             </h2>
-            <p className="text-zinc-400 mb-8 max-w-2xl mx-auto">
+            <p className="text-encre-2 mb-8 max-w-2xl mx-auto">
               Dites-nous ce qu&apos;il y a sous la housse, où ça se passe et à quelle date. On revient avec une idée
               de lumière et un prix.
             </p>
@@ -540,7 +539,7 @@ export default async function ShowLumierePixTubePage() {
               <Link
                 prefetch={false}
                 href="/contact"
-                className="group px-10 py-5 rounded-full gradient-bg font-semibold text-lg text-white hover:shadow-xl hover:shadow-[#7928ca]/30 transition-all duration-300 inline-flex items-center"
+                className="group px-10 py-5 rounded-full bouton font-semibold text-lg transition-all duration-300 inline-flex items-center"
               >
                 Parler de votre événement
                 <Icon icon="solar:arrow-right-linear" className="ml-3 group-hover:translate-x-2 transition-transform" width={24} />
@@ -548,7 +547,7 @@ export default async function ShowLumierePixTubePage() {
               <Link
                 prefetch={false}
                 href="/rendez-vous"
-                className="px-10 py-5 rounded-full bg-white/5 border border-white/10 font-semibold text-lg text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                className="bouton-2 px-10 py-5 rounded-full font-semibold text-lg transition-all duration-300 inline-flex items-center"
               >
                 <Icon icon="solar:calendar-linear" className="mr-3" width={24} />
                 Réserver un créneau

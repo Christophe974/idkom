@@ -1,10 +1,10 @@
+import { insecable } from '@/lib/typo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Icon } from '@iconify/react';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
-import AmbientBackground from '@/components/AmbientBackground';
 import Counter from '@/components/Counter';
 import { getHomepageData } from '@/lib/api';
 
@@ -62,31 +62,26 @@ export default async function BematrixPage() {
       icon: 'solar:widget-linear',
       title: 'Modularité totale',
       description: 'Parois droites, angles complexes, structures suspendues. Notre parc technique répond à chaque défi architectural.',
-      color: '#ff2d55',
     },
     {
       icon: 'solar:monitor-linear',
       title: 'Technologie LEDskin®',
       description: '12 m² de modules LED haute résolution intégrés directement dans les cadres pour un rendu ultra-moderne.',
-      color: '#7928ca',
     },
     {
       icon: 'solar:leaf-linear',
       title: 'Éco-conception',
       description: 'Solution durable, réutilisable et infiniment recyclable. Limitez l\'empreinte carbone de vos événements.',
-      color: '#00d4ff',
     },
     {
       icon: 'solar:bolt-linear',
       title: 'Montage rapide',
       description: 'Système "Quick-and-Easy" pour un montage express. Réduisez vos coûts de main-d\'œuvre.',
-      color: '#22c55e',
     },
     {
       icon: 'solar:lamp-linear',
       title: 'Éclairage intégré',
       description: 'Systèmes d\'éclairage LED encastrés dans les cadres BeMatrix. Spots, bandeaux et rétro-éclairage pour sublimer votre stand.',
-      color: '#f59e0b',
     },
   ];
 
@@ -113,7 +108,6 @@ export default async function BematrixPage() {
 
   return (
     <>
-      <AmbientBackground />
       <NavbarServer />
 
       <main className="relative z-10 min-h-screen">
@@ -122,29 +116,29 @@ export default async function BematrixPage() {
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="animate-fade-in-up">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ff2d55]/10 border border-[#ff2d55]/20 text-sm text-[#ff2d55] mb-6">
+                <div className="inline-flex items-center gap-2 px-4 py-2 etiquette text-sm mb-6">
                   <Icon icon="solar:verified-check-linear" width={18} />
                   Partenaire BeMatrix
                 </div>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
-                  Standiste <span className="gradient-text">BeMatrix</span> en France
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-encre leading-tight mb-6">
+                  Standiste <span className="titre-couleur">BeMatrix</span> en France
                   <br />
-                  <span className="text-zinc-400 text-3xl md:text-4xl lg:text-5xl">+4 000 pièces en stock</span>
+                  <span className="text-encre-2 text-3xl md:text-4xl lg:text-5xl">+4 000 pièces en stock</span>
                 </h1>
-                <p className="text-lg text-zinc-400 mb-8 max-w-xl leading-relaxed">
+                <p className="text-lg text-encre-2 mb-8 max-w-xl leading-relaxed">
                   Votre partenaire stand BeMatrix pour salons et événements.
                   Location, conception sur-mesure et installation clé en main
                   avec la référence mondiale du cadre aluminium.
-                  Découvrez <Link href="/savoir-faire" className="text-[#ff2d55] hover:underline">notre savoir-faire</Link>,
-                  notre <Link href="/atelier" className="text-[#ff2d55] hover:underline">atelier de fabrication</Link> et
-                  nos <Link href="/animations-evenementielles" className="text-[#ff2d55] hover:underline">animations événementielles</Link>.
-                  Dans le Nord Franche-Comté, voyez aussi notre <Link href="/location-stand-montbeliard-belfort" className="text-[#ff2d55] hover:underline">location de stand et de matériel à Montbéliard et Belfort</Link>.
+                  Découvrez <Link href="/savoir-faire" className="text-accent hover:underline">notre savoir-faire</Link>,
+                  notre <Link href="/atelier" className="text-accent hover:underline">atelier de fabrication</Link> et
+                  nos <Link href="/animations-evenementielles" className="text-accent hover:underline">animations événementielles</Link>.
+                  Dans le Nord Franche-Comté, voyez aussi notre <Link href="/location-stand-montbeliard-belfort" className="text-accent hover:underline">location de stand et de matériel à Montbéliard et Belfort</Link>.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Link
                     prefetch={false}
                     href="/contact"
-                    className="group px-8 py-4 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all duration-300 inline-flex items-center"
+                    className="group px-8 py-4 rounded-full bouton font-medium transition-all duration-300 inline-flex items-center"
                   >
                     Contactez-nous
                     <Icon icon="solar:arrow-right-linear" className="ml-2 group-hover:translate-x-1 transition-transform" width={20} />
@@ -152,7 +146,7 @@ export default async function BematrixPage() {
                   <Link
                     prefetch={false}
                     href="/catalogue"
-                    className="px-8 py-4 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                    className="bouton-2 px-8 py-4 rounded-full font-medium transition-all duration-300 inline-flex items-center"
                   >
                     <Icon icon="solar:box-linear" className="mr-2" width={20} />
                     Voir notre stock
@@ -162,7 +156,7 @@ export default async function BematrixPage() {
 
               {/* Hero Image */}
               <div className="relative animate-fade-in-up delay-200">
-                <div className="aspect-[4/3] rounded-3xl bg-gradient-to-br from-zinc-800/50 to-zinc-900/50 border border-white/10 overflow-hidden relative">
+                <div className="aspect-[4/3] rounded-3xl carte overflow-hidden relative">
                   <Image
                     src="/images/bematrix-hero.jpg"
                     alt="Stand BeMatrix par iDkom"
@@ -171,19 +165,18 @@ export default async function BematrixPage() {
                     priority
                   />
                   {/* Gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent"></div>
                 </div>
                 {/* Floating stats */}
-                <div className="absolute -bottom-6 -left-6 p-4 rounded-2xl bg-zinc-900/90 backdrop-blur-sm border border-white/10 shadow-xl">
+                <div className="absolute -bottom-6 -left-6 p-4 rounded-2xl carte shadow-xl">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center">
-                      <Icon icon="solar:box-linear" className="text-white" width={24} />
+                    <div className="w-12 h-12 rounded-xl pave flex items-center justify-center">
+                      <Icon icon="solar:box-linear" className="text-encre" width={24} />
                     </div>
                     <div>
-                      <p className="text-2xl font-bold text-white">
+                      <p className="text-2xl font-bold text-encre">
                         <Counter target={bematrixStats.total_pieces} />
                       </p>
-                      <p className="text-xs text-zinc-500">pièces en stock</p>
+                      <p className="text-xs text-encre-2">pièces en stock</p>
                     </div>
                   </div>
                 </div>
@@ -193,32 +186,32 @@ export default async function BematrixPage() {
         </section>
 
         {/* Stats Banner */}
-        <section className="py-12 px-6 border-y border-white/5 bg-zinc-900/30">
+        <section className="s-nuit py-12 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <div className="text-center">
-                <p className="text-4xl md:text-5xl font-bold gradient-text mb-2">
+                <p className="text-4xl md:text-5xl font-bold titre-couleur mb-2">
                   <Counter target={bematrixStats.total_pieces} />
                 </p>
-                <p className="text-sm text-zinc-500">Pièces en stock</p>
+                <p className="text-sm text-encre-2">Pièces en stock</p>
               </div>
               <div className="text-center">
-                <p className="text-4xl md:text-5xl font-bold gradient-text mb-2">
+                <p className="text-4xl md:text-5xl font-bold titre-couleur mb-2">
                   <Counter target={12} /> m²
                 </p>
-                <p className="text-sm text-zinc-500">LEDskin® disponible</p>
+                <p className="text-sm text-encre-2">LEDskin® disponible</p>
               </div>
               <div className="text-center">
-                <p className="text-4xl md:text-5xl font-bold gradient-text mb-2">
+                <p className="text-4xl md:text-5xl font-bold titre-couleur mb-2">
                   <Counter target={30} /> ans
                 </p>
-                <p className="text-sm text-zinc-500">D'expertise</p>
+                <p className="text-sm text-encre-2">D'expertise</p>
               </div>
               <div className="text-center">
-                <p className="text-4xl md:text-5xl font-bold gradient-text mb-2">
+                <p className="text-4xl md:text-5xl font-bold titre-couleur mb-2">
                   <Counter target={600} />+
                 </p>
-                <p className="text-sm text-zinc-500">Projets réalisés</p>
+                <p className="text-sm text-encre-2">Projets réalisés</p>
               </div>
             </div>
           </div>
@@ -228,10 +221,10 @@ export default async function BematrixPage() {
         <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Pourquoi choisir <span className="gradient-text">BeMatrix</span> ?
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Pourquoi choisir <span className="titre-couleur">BeMatrix</span> ?
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 Le système BeMatrix n'est pas qu'une simple structure, c'est un canevas pour votre créativité.
                 Légèreté de l'aluminium et robustesse de l'ingénierie pour des espaces uniques.
               </p>
@@ -241,32 +234,31 @@ export default async function BematrixPage() {
               {features.map((feature, index) => (
                 <div
                   key={feature.title}
-                  className="group p-6 rounded-3xl bg-zinc-900/50 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-500 hover:-translate-y-2 animate-fade-in-up"
+                  className="group p-6 rounded-3xl carte transition-all duration-500 hover:-translate-y-2 animate-fade-in-up"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
                   <div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-transform duration-500 group-hover:scale-110"
-                    style={{ backgroundColor: `${feature.color}15`, borderColor: `${feature.color}30`, borderWidth: 1 }}
+                    className="pave w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-transform duration-500 group-hover:scale-110"
                   >
-                    <Icon icon={feature.icon} style={{ color: feature.color }} width={28} />
+                    <Icon icon={feature.icon} width={28} />
                   </div>
-                  <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-[#ff2d55] transition-colors">
+                  <h3 className="text-xl font-semibold text-encre mb-2 group-hover:text-accent transition-colors">
                     {feature.title}
                   </h3>
-                  <p className="text-zinc-500 text-sm leading-relaxed">
+                  <p className="text-encre-2 text-sm leading-relaxed">
                     {feature.description}
                   </p>
                 </div>
               ))}
             </div>
 
-            <p className="mt-10 text-center text-sm text-zinc-400">
+            <p className="mt-10 text-center text-sm text-encre-2">
               Pour aller plus loin :{' '}
-              <Link prefetch={false} href="/blog/eclairage-stand-bematrix" className="text-white underline decoration-[#ff2d55]/60 underline-offset-4 hover:text-[#ff2d55] transition-colors">
+              <Link prefetch={false} href="/blog/eclairage-stand-bematrix" className="text-encre underline decoration-tomate/60 underline-offset-4 hover:text-accent transition-colors">
                 l&apos;éclairage d&apos;un stand BeMatrix (LEDskin®, rétroéclairage, lightbox)
               </Link>
               {' '}et{' '}
-              <Link prefetch={false} href="/blog/catalogue-bematrix-cadres-accessoires" className="text-white underline decoration-[#ff2d55]/60 underline-offset-4 hover:text-[#ff2d55] transition-colors">
+              <Link prefetch={false} href="/blog/catalogue-bematrix-cadres-accessoires" className="text-encre underline decoration-tomate/60 underline-offset-4 hover:text-accent transition-colors">
                 les cadres et accessoires du catalogue BeMatrix
               </Link>
               .
@@ -275,12 +267,12 @@ export default async function BematrixPage() {
         </section>
 
         {/* LEDskin Section */}
-        <section className="py-24 px-6 bg-gradient-to-b from-transparent via-[#7928ca]/5 to-transparent">
+        <section className="s-vert py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               {/* Image Placeholder */}
               <div className="relative order-2 lg:order-1 animate-fade-in-up">
-                <div className="aspect-video rounded-3xl bg-gradient-to-br from-[#7928ca]/20 to-zinc-900/50 border border-[#7928ca]/20 overflow-hidden relative">
+                <div className="aspect-video rounded-3xl bg-gradient-to-br from-moutarde/20 to-voile border border-aubergine/20 overflow-hidden relative">
                   <iframe
                     src="https://www.youtube.com/embed/Kgrgai_Dp_Y"
                     title="LEDskin® - Intégration BeMatrix par iDkom"
@@ -289,48 +281,46 @@ export default async function BematrixPage() {
                     className="absolute inset-0 w-full h-full"
                   />
                 </div>
-                {/* Glow effect */}
-                <div className="absolute -inset-4 bg-[#7928ca]/20 rounded-3xl blur-3xl -z-10"></div>
               </div>
 
               <div className="order-1 lg:order-2 animate-fade-in-up delay-200">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#7928ca]/10 border border-[#7928ca]/20 text-sm text-[#7928ca] mb-6">
+                <div className="inline-flex items-center gap-2 px-4 py-2 etiquette text-sm mb-6">
                   <Icon icon="solar:star-shine-linear" width={18} />
                   12 m² en stock
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                  Intégration <span className="gradient-text">LEDskin®</span>
+                <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+                  Intégration <span className="titre-couleur">LEDskin®</span>
                 </h2>
-                <p className="text-zinc-400 mb-8 leading-relaxed">
-                  Nous avons <strong className="text-white">12 m² de modules LEDskin®</strong> en stock.
+                <p className="text-encre-2 mb-8 leading-relaxed">
+                  Nous avons <strong className="text-encre">12 m² de modules LEDskin®</strong> en stock.
                   Ces écrans LED haute résolution s'intègrent directement dans les cadres BeMatrix pour un rendu spectaculaire.
                 </p>
                 <ul className="space-y-4">
                   <li className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-[#7928ca]/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Icon icon="solar:check-circle-linear" className="text-[#7928ca]" width={16} />
+                    <div className="w-6 h-6 rounded-full bg-aubergine/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Icon icon="solar:check-circle-linear" className="text-accent-2" width={16} />
                     </div>
                     <div>
-                      <p className="text-white font-medium">Vidéo native</p>
-                      <p className="text-zinc-500 text-sm">Écrans LED haute résolution intégrés aux cadres</p>
+                      <p className="text-encre font-medium">Vidéo native</p>
+                      <p className="text-encre-2 text-sm">Écrans LED haute résolution intégrés aux cadres</p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-[#7928ca]/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Icon icon="solar:check-circle-linear" className="text-[#7928ca]" width={16} />
+                    <div className="w-6 h-6 rounded-full bg-aubergine/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Icon icon="solar:check-circle-linear" className="text-accent-2" width={16} />
                     </div>
                     <div>
-                      <p className="text-white font-medium">Finition parfaite</p>
-                      <p className="text-zinc-500 text-sm">Aucun cadre d'écran visible, rendu ultra-moderne</p>
+                      <p className="text-encre font-medium">Finition parfaite</p>
+                      <p className="text-encre-2 text-sm">Aucun cadre d'écran visible, rendu ultra-moderne</p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-[#7928ca]/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Icon icon="solar:check-circle-linear" className="text-[#7928ca]" width={16} />
+                    <div className="w-6 h-6 rounded-full bg-aubergine/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Icon icon="solar:check-circle-linear" className="text-accent-2" width={16} />
                     </div>
                     <div>
-                      <p className="text-white font-medium">Impact visuel maximum</p>
-                      <p className="text-zinc-500 text-sm">Boostez votre visibilité avec des contenus animés</p>
+                      <p className="text-encre font-medium">Impact visuel maximum</p>
+                      <p className="text-encre-2 text-sm">Boostez votre visibilité avec des contenus animés</p>
                     </div>
                   </li>
                 </ul>
@@ -343,10 +333,10 @@ export default async function BematrixPage() {
         <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Nos <span className="gradient-text">services</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Nos <span className="titre-couleur">services</span>
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 De la location au stand clé en main, nous accompagnons exposants et agences événementielles.
               </p>
             </div>
@@ -355,17 +345,17 @@ export default async function BematrixPage() {
               {services.map((service, index) => (
                 <div
                   key={service.title}
-                  className="group p-8 rounded-3xl bg-zinc-900/50 backdrop-blur-sm border border-white/10 hover:border-[#ff2d55]/30 transition-all duration-500 hover:-translate-y-2 animate-fade-in-up"
+                  className="group p-8 rounded-3xl carte hover:border-tomate/30 transition-all duration-500 hover:-translate-y-2 animate-fade-in-up"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#ff2d55]/20 to-[#7928ca]/20 border border-white/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
-                    <Icon icon={service.icon} className="text-white" width={32} />
+                  <div className="w-16 h-16 rounded-2xl pave flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+                    <Icon icon={service.icon} className="text-encre" width={32} />
                   </div>
-                  <p className="text-xs uppercase tracking-widest text-[#ff2d55] mb-2">{service.subtitle}</p>
-                  <h3 className="text-xl font-semibold text-white mb-3 group-hover:gradient-text transition-all">
+                  <p className="text-xs uppercase tracking-widest text-accent mb-2">{service.subtitle}</p>
+                  <h3 className="text-xl font-semibold text-encre mb-3 group-hover:titre-couleur transition-all">
                     {service.title}
                   </h3>
-                  <p className="text-zinc-500 text-sm leading-relaxed">
+                  <p className="text-encre-2 text-sm leading-relaxed">
                     {service.description}
                   </p>
                 </div>
@@ -375,13 +365,13 @@ export default async function BematrixPage() {
         </section>
 
         {/* Gallery Section */}
-        <section className="py-24 px-6 bg-zinc-900/30">
+        <section className="s-blanc py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Nos <span className="gradient-text">réalisations</span> BeMatrix
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Nos <span className="titre-couleur">réalisations</span> BeMatrix
               </h2>
-              <p className="text-zinc-400">
+              <p className="text-encre-2">
                 Découvrez quelques-uns de nos projets réalisés avec le système BeMatrix.
               </p>
             </div>
@@ -400,7 +390,7 @@ export default async function BematrixPage() {
               ].map((image, i) => (
                 <div
                   key={i}
-                  className={`rounded-2xl bg-zinc-800/50 border border-white/10 overflow-hidden group cursor-pointer ${image.span}`}
+                  className={`rounded-2xl carte overflow-hidden group cursor-pointer ${image.span}`}
                 >
                   <div className="relative w-full h-full">
                     <Image
@@ -410,7 +400,6 @@ export default async function BematrixPage() {
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                       sizes="(max-width: 768px) 50vw, 25vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                   </div>
                 </div>
               ))}
@@ -420,7 +409,7 @@ export default async function BematrixPage() {
               <Link
                 prefetch={false}
                 href="/realisations"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all"
+                className="bouton-2 inline-flex items-center gap-2 px-6 py-3 rounded-full transition-all"
               >
                 Voir toutes nos réalisations
                 <Icon icon="solar:arrow-right-linear" width={18} />
@@ -432,48 +421,44 @@ export default async function BematrixPage() {
         {/* Stock CTA Section */}
         <section className="py-24 px-6">
           <div className="max-w-5xl mx-auto">
-            <div className="relative rounded-3xl bg-gradient-to-br from-[#ff2d55]/10 via-[#7928ca]/10 to-transparent backdrop-blur-sm border border-white/10 p-8 md:p-12 overflow-hidden">
+            <div className="relative rounded-3xl encart backdrop-blur-sm p-8 md:p-12 overflow-hidden">
               <div className="relative z-10 text-center">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-zinc-400 mb-6">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-voile border border-trait text-sm text-encre-2 mb-6">
                   <span className="flex h-2 w-2 relative">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-vert opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-vert"></span>
                   </span>
                   Stock disponible en temps réel
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                  Consultez notre <span className="gradient-text">inventaire BeMatrix</span>
+                <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                  Consultez notre <span className="titre-couleur">inventaire BeMatrix</span>
                 </h2>
-                <p className="text-zinc-400 max-w-2xl mx-auto mb-8">
+                <p className="text-encre-2 max-w-2xl mx-auto mb-8">
                   Des milliers de pièces disponibles : cadres, connecteurs, finitions et accessoires.
                   Composez votre demande de devis directement en ligne.
                 </p>
                 <Link
                   prefetch={false}
                   href="/catalogue"
-                  className="group px-8 py-4 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all duration-300 inline-flex items-center"
+                  className="group px-8 py-4 rounded-full bouton font-medium transition-all duration-300 inline-flex items-center"
                 >
                   <Icon icon="solar:box-linear" className="mr-2" width={20} />
                   Explorer le catalogue
                   <Icon icon="solar:arrow-right-linear" className="ml-2 group-hover:translate-x-1 transition-transform" width={20} />
                 </Link>
               </div>
-
-              {/* Decorative elements */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#ff2d55]/20 rounded-full blur-3xl"></div>
-              <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#7928ca]/20 rounded-full blur-3xl"></div>
             </div>
           </div>
         </section>
 
         {/* FAQ Section */}
-        <section className="py-24 px-6 bg-zinc-900/30">
+        <section className="s-blanc py-24 px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Questions fréquentes sur <span className="gradient-text">BeMatrix</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Questions fréquentes sur <span className="titre-couleur">BeMatrix</span>
               </h2>
-              <p className="text-zinc-400">
+              <p className="text-encre-2">
                 Tout ce que vous devez savoir sur nos solutions de stands modulaires BeMatrix.
               </p>
             </div>
@@ -511,17 +496,17 @@ export default async function BematrixPage() {
               ].map((faq, index) => (
                 <details
                   key={index}
-                  className="group rounded-2xl bg-zinc-900/50 border border-white/10 overflow-hidden"
+                  className="group rounded-2xl carte overflow-hidden"
                 >
-                  <summary className="flex items-center justify-between cursor-pointer p-6 text-white font-medium hover:bg-white/5 transition-colors">
-                    <span className="pr-4">{faq.question}</span>
+                  <summary className="flex items-center justify-between cursor-pointer p-6 text-encre font-medium hover:bg-voile transition-colors">
+                    <span className="pr-4">{insecable(faq.question)}</span>
                     <Icon
                       icon="solar:alt-arrow-down-linear"
-                      className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-zinc-500"
+                      className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-encre-2"
                       width={20}
                     />
                   </summary>
-                  <div className="px-6 pb-6 text-zinc-400 leading-relaxed">
+                  <div className="px-6 pb-6 text-encre-2 leading-relaxed">
                     {faq.answer}
                   </div>
                 </details>
@@ -531,19 +516,19 @@ export default async function BematrixPage() {
         </section>
 
         {/* Final CTA */}
-        <section className="py-24 px-6 border-t border-white/5">
+        <section className="s-moutarde py-24 px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Besoin d'un <span className="gradient-text">stand modulable</span> BeMatrix ?
+            <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+              Besoin d'un <span className="titre-couleur">stand modulable</span> BeMatrix ?
             </h2>
-            <p className="text-zinc-400 mb-8 max-w-2xl mx-auto">
+            <p className="text-encre-2 mb-8 max-w-2xl mx-auto">
               Faire appel à IDKOM, c'est l'assurance d'un stock maîtrisé
               pour ne jamais manquer de la pièce critique qui fera la différence sur votre montage.
             </p>
             <Link
               prefetch={false}
               href="/contact"
-              className="group px-10 py-5 rounded-full gradient-bg font-semibold text-lg text-white hover:shadow-xl hover:shadow-[#7928ca]/30 transition-all duration-300 inline-flex items-center"
+              className="group px-10 py-5 rounded-full bouton font-semibold text-lg transition-all duration-300 inline-flex items-center"
             >
               Contactez-nous
               <Icon icon="solar:arrow-right-linear" className="ml-3 group-hover:translate-x-2 transition-transform" width={24} />

@@ -1,11 +1,11 @@
 import { notFound } from 'next/navigation';
+import { couleurEtiquette } from '@/lib/couleurs';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import { getBlogArticleBySlug, getHomepageData } from '@/lib/api';
 import { pageTitle } from '@/lib/seo';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
-import AmbientBackground from '@/components/AmbientBackground';
 import GlowingImageFrame from '@/components/GlowingImageFrame';
 import MarkdownContent from '@/components/MarkdownContent';
 import BlogViewTracker from '@/components/BlogViewTracker';
@@ -80,17 +80,16 @@ export default async function ArticlePage({ params }: PageProps) {
   return (
     <>
       <BlogViewTracker slug={article.slug} />
-      <AmbientBackground />
       <NavbarServer />
 
       <main className="relative z-10 max-w-4xl mx-auto px-6 pt-28 pb-16">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-zinc-500 mb-8">
-          <Link prefetch={false} href="/" className="hover:text-white transition-colors">Accueil</Link>
+        <nav className="flex items-center gap-2 text-sm text-encre-2 mb-8">
+          <Link prefetch={false} href="/" className="hover:text-encre transition-colors">Accueil</Link>
           <Icon icon="solar:arrow-right-linear" width={14} />
-          <Link prefetch={false} href="/blog" className="hover:text-white transition-colors">Blog</Link>
+          <Link prefetch={false} href="/blog" className="hover:text-encre transition-colors">Blog</Link>
           <Icon icon="solar:arrow-right-linear" width={14} />
-          <span className="text-zinc-300 truncate max-w-[200px]">{article.title}</span>
+          <span className="text-encre truncate max-w-[200px]">{article.title}</span>
         </nav>
 
         {/* Category & Meta */}
@@ -98,12 +97,12 @@ export default async function ArticlePage({ params }: PageProps) {
           {article.category && (
             <span
               className="px-3 py-1 rounded-full text-sm font-medium"
-              style={{ backgroundColor: `${article.category.color}20`, color: article.category.color }}
+              style={couleurEtiquette(article.category.color)}
             >
               {article.category.name}
             </span>
           )}
-          <div className="flex items-center gap-4 text-sm text-zinc-500">
+          <div className="flex items-center gap-4 text-sm text-encre-2">
             {article.reading_time && (
               <span className="flex items-center gap-1">
                 <Icon icon="solar:clock-circle-linear" width={16} />
@@ -119,13 +118,13 @@ export default async function ArticlePage({ params }: PageProps) {
         </div>
 
         {/* Title */}
-        <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+        <h1 className="text-4xl md:text-5xl font-bold text-encre mb-6 leading-tight">
           {article.title}
         </h1>
 
         {/* Excerpt */}
         {article.excerpt && (
-          <p className="text-xl text-zinc-400 mb-10 leading-relaxed">
+          <p className="text-xl text-encre-2 mb-10 leading-relaxed">
             {article.excerpt}
           </p>
         )}
@@ -135,7 +134,7 @@ export default async function ArticlePage({ params }: PageProps) {
           <GlowingImageFrame
             src={article.featured_image?.url}
             alt={article.featured_image?.alt || article.title}
-            fallbackIcon={<Icon icon="solar:gallery-wide-linear" className="text-zinc-700" width={64} />}
+            fallbackIcon={<Icon icon="solar:gallery-wide-linear" className="text-encre-3" width={64} />}
           />
         </div>
 
@@ -148,31 +147,31 @@ export default async function ArticlePage({ params }: PageProps) {
 
         {/* Author */}
         {article.author_name && (
-          <div className="mt-12 pt-8 border-t border-zinc-800">
-            <p className="text-zinc-500">
-              Écrit par <span className="text-white font-medium">{article.author_name}</span>
+          <div className="mt-12 pt-8 border-t border-trait">
+            <p className="text-encre-2">
+              Écrit par <span className="text-encre font-medium">{article.author_name}</span>
             </p>
           </div>
         )}
 
         {/* Share & Navigation */}
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-zinc-800">
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-trait">
           <Link
             prefetch={false}
             href="/blog"
-            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
+            className="flex items-center gap-2 text-encre-2 hover:text-encre transition-colors"
           >
             <Icon icon="solar:arrow-left-linear" width={16} />
             Retour au blog
           </Link>
 
           <div className="flex items-center gap-3">
-            <span className="text-zinc-500 text-sm">Partager</span>
+            <span className="text-encre-2 text-sm">Partager</span>
             <a
               href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://www.idkom.fr/blog/${article.slug}`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 bg-zinc-800 text-zinc-400 rounded-lg hover:text-white hover:bg-[#1877f2] transition-colors"
+              className="p-2 bg-voile text-encre-2 rounded-lg hover:text-creme hover:bg-aubergine transition-colors"
               title="Partager sur Facebook"
             >
               <Icon icon="mdi:facebook" width={18} />
@@ -181,7 +180,7 @@ export default async function ArticlePage({ params }: PageProps) {
               href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(article.title)}&url=${encodeURIComponent(`https://www.idkom.fr/blog/${article.slug}`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 bg-zinc-800 text-zinc-400 rounded-lg hover:text-white hover:bg-black transition-colors"
+              className="p-2 bg-voile text-encre-2 rounded-lg hover:text-creme hover:bg-aubergine transition-colors"
               title="Partager sur X"
             >
               <Icon icon="ri:twitter-x-fill" width={18} />
@@ -190,7 +189,7 @@ export default async function ArticlePage({ params }: PageProps) {
               href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://www.idkom.fr/blog/${article.slug}`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 bg-zinc-800 text-zinc-400 rounded-lg hover:text-white hover:bg-[#0077b5] transition-colors"
+              className="p-2 bg-voile text-encre-2 rounded-lg hover:text-creme hover:bg-aubergine transition-colors"
               title="Partager sur LinkedIn"
             >
               <Icon icon="mdi:linkedin" width={18} />

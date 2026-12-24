@@ -1,10 +1,10 @@
+import { insecable } from '@/lib/typo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Icon } from '@iconify/react';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
-import AmbientBackground from '@/components/AmbientBackground';
 import Counter from '@/components/Counter';
 import ProjetCard from '@/components/ProjetCard';
 import { getHomepageData, getProjetBySlug, type Projet } from '@/lib/api';
@@ -73,7 +73,6 @@ const formats = [
       "Un 421, un chamboule-tout, un petit bac par équipe : un quart d'heure, et on retourne travailler. Chez Orange, huit équipes ont joué ainsi toute la journée sans prendre une minute aux séances.",
     href: '/animations/revival-90',
     linkLabel: 'Revival 90',
-    color: '#22c55e',
   },
   {
     icon: 'solar:key-minimalistic-square-linear',
@@ -82,7 +81,6 @@ const formats = [
       "Une énigme qui parle de votre entreprise, jouée dans vos murs ou dans les rues de la ville. À Montbéliard, 25 nouveaux agents ont 70 minutes pour sauver la ville, et finissent la journée en équipe.",
     href: '/animations/operation-103',
     linkLabel: 'Opération 103, à Belfort',
-    color: '#7928ca',
   },
   {
     icon: 'solar:moon-stars-linear',
@@ -91,7 +89,6 @@ const formats = [
       "Shérifs, Hors-la-loi, Chercheurs d'or et Apaches : chaque équipe gagne des pépites à la roulette, au tir laser, au blind test, puis tout se joue aux enchères. 53 cowboys, une seule équipe gagnante.",
     href: '/animations/la-ruee-vers-l-or',
     linkLabel: "La Ruée vers l'Or",
-    color: '#f59e0b',
   },
   {
     icon: 'solar:gamepad-linear',
@@ -100,7 +97,6 @@ const formats = [
       "De vrais ateliers de jeu, des défis lancés entre collègues, un classement qui bouge en direct. Même les plus discrets finissent par se prendre au jeu, et le final aux enchères fait le reste.",
     href: '/animations/la-kermesse-2-0',
     linkLabel: 'La Kermesse 2.0',
-    color: '#00d4ff',
   },
   {
     icon: 'solar:music-notes-linear',
@@ -109,7 +105,6 @@ const formats = [
       "Chacun joue pour son équipe sur son téléphone, puis un finaliste par table monte face à la salle. Un morceau, un éliminé. Les collègues retiennent leur souffle, ou soufflent très fort.",
     href: '/animations/le-blind-test',
     linkLabel: 'Le blind test',
-    color: '#ff2d55',
   },
   {
     icon: 'solar:sun-2-linear',
@@ -118,7 +113,6 @@ const formats = [
       "Tir laser, cornhole, jeux d'adresse sur la pelouse : on sort de la salle, on se défie au chrono, et les scores remontent au classement des équipes.",
     href: '/realisations/la-ruee-vers-l-or-soiree-western-swapn-domaine-des-12-ponts',
     linkLabel: 'La soirée SWAPN',
-    color: '#ec4899',
   },
 ];
 
@@ -220,7 +214,6 @@ export default async function TeamBuildingPage() {
 
   return (
     <>
-      <AmbientBackground />
       <NavbarServer />
 
       <main className="relative z-10 min-h-screen">
@@ -229,23 +222,23 @@ export default async function TeamBuildingPage() {
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="animate-fade-in-up">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#22c55e]/10 border border-[#22c55e]/20 text-sm text-[#22c55e] mb-6">
+                <div className="inline-flex items-center gap-2 px-4 py-2 etiquette text-sm mb-6">
                   <Icon icon="solar:users-group-two-rounded-linear" width={18} />
                   Séminaires, soirées, intégration · partout en France
                 </div>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-encre leading-tight mb-6">
                   Team building
                   <br />
-                  <span className="gradient-text">qui mélange vraiment vos équipes</span>
+                  <span className="titre-couleur">qui mélange vraiment vos équipes</span>
                 </h1>
-                <p className="text-lg text-zinc-400 mb-4 max-w-xl leading-relaxed">
+                <p className="text-lg text-encre-2 mb-4 max-w-xl leading-relaxed">
                   Entre deux séances de travail, la salle de séminaire devient une cour de récré
                   pendant un quart d&apos;heure : un 421 sur une table, un chamboule-tout au fond,
                   un petit bac par équipe. Quelqu&apos;un propose « Orange » comme ville de France.
                   Refusé. Le soir, l&apos;équipe VHS remporte la finale sur « Foule sentimentale »,
                   et plus personne ne se souvient de qui venait de quelle région.
                 </p>
-                <p className="text-zinc-500 mb-8 max-w-xl leading-relaxed">
+                <p className="text-encre-2 mb-8 max-w-xl leading-relaxed">
                   Des équipes tirées au sort, des jeux courts que tout le monde peut gagner, un
                   classement qui bouge sur grand écran : on écrit le jeu, on apporte tout, et on
                   l&apos;anime jusqu&apos;à la remise des prix.
@@ -254,7 +247,7 @@ export default async function TeamBuildingPage() {
                   <Link
                     prefetch={false}
                     href="/contact"
-                    className="group px-8 py-4 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all duration-300 inline-flex items-center"
+                    className="group px-8 py-4 rounded-full bouton font-medium transition-all duration-300 inline-flex items-center"
                   >
                     Raconter mon séminaire
                     <Icon icon="solar:arrow-right-linear" className="ml-2 group-hover:translate-x-1 transition-transform" width={20} />
@@ -262,7 +255,7 @@ export default async function TeamBuildingPage() {
                   <Link
                     prefetch={false}
                     href="/realisations/revival-90-seminaire-orange-domaine-les-12-ponts"
-                    className="px-8 py-4 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                    className="bouton-2 px-8 py-4 rounded-full font-medium transition-all duration-300 inline-flex items-center"
                   >
                     <Icon icon="solar:play-circle-linear" className="mr-2" width={20} />
                     Le séminaire Orange
@@ -271,7 +264,7 @@ export default async function TeamBuildingPage() {
               </div>
 
               <div className="relative animate-fade-in-up delay-200">
-                <div className="aspect-[4/3] rounded-3xl bg-gradient-to-br from-zinc-800/50 to-zinc-900/50 border border-white/10 overflow-hidden relative">
+                <div className="aspect-[4/3] rounded-3xl carte overflow-hidden relative">
                   <Image
                     src={HERO_IMAGE}
                     alt="Deux équipes s'affrontent sur la pelouse du Domaine les 12 Ponts pendant le séminaire SWAPN"
@@ -280,16 +273,15 @@ export default async function TeamBuildingPage() {
                     priority
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent"></div>
                 </div>
-                <div className="absolute -bottom-6 -left-6 p-4 rounded-2xl bg-zinc-900/90 backdrop-blur-sm border border-white/10 shadow-xl">
+                <div className="absolute -bottom-6 -left-6 p-4 rounded-2xl carte shadow-xl">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center">
-                      <Icon icon="solar:users-group-rounded-linear" className="text-white" width={24} />
+                    <div className="w-12 h-12 rounded-xl pave flex items-center justify-center">
+                      <Icon icon="solar:users-group-rounded-linear" className="text-encre" width={24} />
                     </div>
                     <div>
-                      <p className="text-2xl font-bold text-white">91 défis</p>
-                      <p className="text-xs text-zinc-500">lancés entre collègues en un séminaire</p>
+                      <p className="text-2xl font-bold text-encre">91 défis</p>
+                      <p className="text-xs text-encre-2">lancés entre collègues en un séminaire</p>
                     </div>
                   </div>
                 </div>
@@ -299,24 +291,24 @@ export default async function TeamBuildingPage() {
         </section>
 
         {/* Chiffres */}
-        <section className="py-12 px-6 border-y border-white/5 bg-zinc-900/30">
+        <section className="s-nuit py-12 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <div className="text-center">
-                <p className="text-4xl md:text-5xl font-bold gradient-text mb-2"><Counter target={59} /></p>
-                <p className="text-sm text-zinc-500">Managers Orange répartis en 8 équipes</p>
+                <p className="text-4xl md:text-5xl font-bold titre-couleur mb-2"><Counter target={59} /></p>
+                <p className="text-sm text-encre-2">Managers Orange répartis en 8 équipes</p>
               </div>
               <div className="text-center">
-                <p className="text-4xl md:text-5xl font-bold gradient-text mb-2"><Counter target={77} /></p>
-                <p className="text-sm text-zinc-500">Duels joués en une soirée western</p>
+                <p className="text-4xl md:text-5xl font-bold titre-couleur mb-2"><Counter target={77} /></p>
+                <p className="text-sm text-encre-2">Duels joués en une soirée western</p>
               </div>
               <div className="text-center">
-                <p className="text-4xl md:text-5xl font-bold gradient-text mb-2"><Counter target={70} /> min</p>
-                <p className="text-sm text-zinc-500">Pour que 25 nouveaux agents fassent équipe</p>
+                <p className="text-4xl md:text-5xl font-bold titre-couleur mb-2"><Counter target={70} /> min</p>
+                <p className="text-sm text-encre-2">Pour que 25 nouveaux agents fassent équipe</p>
               </div>
               <div className="text-center">
-                <p className="text-4xl md:text-5xl font-bold gradient-text mb-2"><Counter target={15} /> min</p>
-                <p className="text-sm text-zinc-500">Par jeu, entre deux séances de travail</p>
+                <p className="text-4xl md:text-5xl font-bold titre-couleur mb-2"><Counter target={15} /> min</p>
+                <p className="text-sm text-encre-2">Par jeu, entre deux séances de travail</p>
               </div>
             </div>
           </div>
@@ -326,10 +318,10 @@ export default async function TeamBuildingPage() {
         <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Six façons de <span className="gradient-text">faire équipe</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Six façons de <span className="titre-couleur">faire équipe</span>
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 Un quart d&apos;heure, une matinée ou une soirée : chaque format a déjà été joué
                 par de vraies équipes, et se réécrit à votre nom.
               </p>
@@ -339,21 +331,20 @@ export default async function TeamBuildingPage() {
               {formats.map((item, index) => (
                 <div
                   key={item.title}
-                  className="group p-6 rounded-3xl bg-zinc-900/50 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-500 hover:-translate-y-2 animate-fade-in-up flex flex-col"
+                  className="group p-6 rounded-3xl carte transition-all duration-500 hover:-translate-y-2 animate-fade-in-up flex flex-col"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
                   <div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-transform duration-500 group-hover:scale-110"
-                    style={{ backgroundColor: `${item.color}15`, borderColor: `${item.color}30`, borderWidth: 1 }}
+                    className="pave w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-transform duration-500 group-hover:scale-110"
                   >
-                    <Icon icon={item.icon} style={{ color: item.color }} width={28} />
+                    <Icon icon={item.icon} width={28} />
                   </div>
-                  <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                  <p className="text-zinc-500 text-sm leading-relaxed flex-1">{item.description}</p>
+                  <h3 className="text-xl font-semibold text-encre mb-2">{item.title}</h3>
+                  <p className="text-encre-2 text-sm leading-relaxed flex-1">{item.description}</p>
                   <Link
                     prefetch={false}
                     href={item.href}
-                    className="mt-4 inline-flex items-center gap-2 text-sm text-zinc-300 hover:text-[#ff2d55] transition-colors"
+                    className="mt-4 inline-flex items-center gap-2 text-sm text-encre hover:text-accent transition-colors"
                   >
                     {item.linkLabel}
                     <Icon icon="solar:arrow-right-linear" width={16} />
@@ -365,18 +356,18 @@ export default async function TeamBuildingPage() {
             <Link
               prefetch={false}
               href="/animations/pulse"
-              className="group mt-10 flex flex-col md:flex-row md:items-center gap-4 p-6 md:p-8 rounded-3xl bg-gradient-to-r from-[#ff2d55]/10 via-[#7928ca]/10 to-transparent border border-white/10 hover:border-[#ff2d55]/40 transition-colors"
+              className="group mt-10 flex flex-col md:flex-row md:items-center gap-4 p-6 md:p-8 rounded-3xl encart transition-colors"
             >
-              <div className="w-14 h-14 rounded-2xl gradient-bg flex items-center justify-center flex-shrink-0">
-                <Icon icon="solar:gamepad-linear" className="text-white" width={28} />
+              <div className="w-14 h-14 rounded-2xl pave flex items-center justify-center flex-shrink-0">
+                <Icon icon="solar:gamepad-linear" className="text-encre" width={28} />
               </div>
               <div className="flex-1">
-                <p className="text-xl font-semibold text-white">Ce qui relie tous ces jeux : PULSE</p>
-                <p className="text-zinc-400 text-sm mt-1">
+                <p className="text-xl font-semibold text-encre">Ce qui relie tous ces jeux : PULSE</p>
+                <p className="text-encre-2 text-sm mt-1">
                   Un seul jeu sur le téléphone de chacun : l&apos;équipe tirée au sort à l&apos;arrivée, les points de chaque épreuve, les duels et le classement en direct sur grand écran.
                 </p>
               </div>
-              <span className="inline-flex items-center gap-2 text-sm text-zinc-300 group-hover:text-[#ff2d55] transition-colors">
+              <span className="inline-flex items-center gap-2 text-sm text-encre group-hover:text-accent transition-colors">
                 Découvrir PULSE
                 <Icon icon="solar:arrow-right-linear" className="group-hover:translate-x-1 transition-transform" width={16} />
               </span>
@@ -385,13 +376,13 @@ export default async function TeamBuildingPage() {
         </section>
 
         {/* La recette */}
-        <section className="py-24 px-6 bg-gradient-to-b from-transparent via-[#22c55e]/5 to-transparent">
+        <section className="s-vert py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Pourquoi vos équipes <span className="gradient-text">se tutoient le lendemain</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Pourquoi vos équipes <span className="titre-couleur">se tutoient le lendemain</span>
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 Trois règles qu&apos;on applique à chaque team building, du séminaire de managers à la journée d&apos;intégration.
               </p>
             </div>
@@ -400,14 +391,14 @@ export default async function TeamBuildingPage() {
               {recipe.map((item, index) => (
                 <div
                   key={item.title}
-                  className="p-8 rounded-3xl bg-zinc-900/50 backdrop-blur-sm border border-white/10 animate-fade-in-up"
+                  className="p-8 rounded-3xl carte animate-fade-in-up"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#22c55e]/20 to-[#00d4ff]/20 border border-white/10 flex items-center justify-center mb-6">
-                    <Icon icon={item.icon} className="text-white" width={32} />
+                  <div className="w-16 h-16 rounded-2xl pave flex items-center justify-center mb-6">
+                    <Icon icon={item.icon} className="text-encre" width={32} />
                   </div>
-                  <h3 className="text-xl font-semibold text-white mb-3">{item.title}</h3>
-                  <p className="text-zinc-500 text-sm leading-relaxed">{item.description}</p>
+                  <h3 className="text-xl font-semibold text-encre mb-3">{item.title}</h3>
+                  <p className="text-encre-2 text-sm leading-relaxed">{item.description}</p>
                 </div>
               ))}
             </div>
@@ -418,10 +409,10 @@ export default async function TeamBuildingPage() {
         <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Vous réunissez, <span className="gradient-text">on fait jouer</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Vous réunissez, <span className="titre-couleur">on fait jouer</span>
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 Pas de prestataires à coordonner : les jeux, l&apos;écran, le son et l&apos;animateur viennent ensemble.
               </p>
             </div>
@@ -430,33 +421,33 @@ export default async function TeamBuildingPage() {
               {steps.map((step, index) => (
                 <div
                   key={step.title}
-                  className="relative p-8 rounded-3xl bg-zinc-900/50 backdrop-blur-sm border border-white/10 animate-fade-in-up"
+                  className="relative p-8 rounded-3xl carte animate-fade-in-up"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <span className="absolute top-6 right-6 text-5xl font-bold text-white/5">{index + 1}</span>
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#ff2d55]/20 to-[#7928ca]/20 border border-white/10 flex items-center justify-center mb-6">
-                    <Icon icon={step.icon} className="text-white" width={32} />
+                  <span className="absolute top-6 right-6 text-5xl font-bold text-encre/15">{index + 1}</span>
+                  <div className="w-16 h-16 rounded-2xl pave flex items-center justify-center mb-6">
+                    <Icon icon={step.icon} className="text-encre" width={32} />
                   </div>
-                  <h3 className="text-xl font-semibold text-white mb-3">{step.title}</h3>
-                  <p className="text-zinc-500 text-sm leading-relaxed">{step.description}</p>
+                  <h3 className="text-xl font-semibold text-encre mb-3">{step.title}</h3>
+                  <p className="text-encre-2 text-sm leading-relaxed">{step.description}</p>
                 </div>
               ))}
             </div>
 
             <div className="mt-12 text-center">
-              <p className="text-zinc-400 mb-4">On vient chez vous :</p>
+              <p className="text-encre-2 mb-4">On vient chez vous :</p>
               <div className="flex flex-wrap justify-center gap-3">
                 {cities.map((city) => (
                   <Link
                     key={city.name}
                     prefetch={false}
                     href={city.href}
-                    className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-zinc-300 hover:border-[#ff2d55]/30 hover:text-[#ff2d55] transition-colors"
+                    className="px-4 py-2 rounded-full bg-voile border border-trait text-sm text-encre hover:border-tomate/30 hover:text-accent transition-colors"
                   >
                     {city.name}
                   </Link>
                 ))}
-                <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-zinc-500">
+                <span className="px-4 py-2 rounded-full bg-voile border border-trait text-sm text-encre-2">
                   et partout en France
                 </span>
               </div>
@@ -466,19 +457,19 @@ export default async function TeamBuildingPage() {
 
         {/* Réalisations */}
         {projets.length > 0 && (
-          <section className="py-24 px-6 bg-zinc-900/30">
+          <section className="s-blanc py-24 px-6">
             <div className="max-w-7xl mx-auto">
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
                 <div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-white">
-                    Des équipes <span className="gradient-text">qui en parlent encore</span>
+                  <h2 className="text-3xl md:text-4xl font-bold text-encre">
+                    Des équipes <span className="titre-couleur">qui en parlent encore</span>
                   </h2>
-                  <p className="text-zinc-500 mt-2">Un séminaire de managers, une soirée western, une matinée d&apos;intégration : ce qui s&apos;y est joué.</p>
+                  <p className="text-encre-2 mt-2">Un séminaire de managers, une soirée western, une matinée d&apos;intégration : ce qui s&apos;y est joué.</p>
                 </div>
                 <Link
                   prefetch={false}
                   href="/realisations"
-                  className="text-sm text-zinc-400 hover:text-white transition-colors flex items-center gap-2 group"
+                  className="text-sm text-encre-2 hover:text-encre transition-colors flex items-center gap-2 group"
                 >
                   Toutes nos réalisations
                   <Icon icon="solar:arrow-right-linear" className="group-hover:translate-x-1 transition-transform" width={16} />
@@ -495,15 +486,15 @@ export default async function TeamBuildingPage() {
 
         {/* Vers la page séminaires */}
         <section className="py-16 px-6">
-          <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-br from-[#ff2d55]/10 via-[#7928ca]/10 to-transparent border border-white/10 p-8 md:p-12 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Le team building s&apos;inscrit dans un séminaire ?</h2>
-            <p className="text-zinc-400 max-w-2xl mx-auto mb-6">
+          <div className="max-w-5xl mx-auto rounded-3xl encart p-8 md:p-12 text-center">
+            <h2 className="text-2xl md:text-3xl font-bold text-encre mb-4">Le team building s&apos;inscrit dans un séminaire ?</h2>
+            <p className="text-encre-2 max-w-2xl mx-auto mb-6">
               Les jeux de la journée, la soirée à thème, l&apos;assemblée générale du lendemain : on écrit le séminaire en entier, avec un seul fil rouge.
             </p>
             <Link
               prefetch={false}
               href="/seminaire-soiree-entreprise"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bouton font-medium transition-all"
             >
               Animation de séminaire et soirée d&apos;entreprise
               <Icon icon="solar:arrow-right-linear" width={18} />
@@ -515,24 +506,24 @@ export default async function TeamBuildingPage() {
         <section className="py-24 px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Questions <span className="gradient-text">fréquentes</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Questions <span className="titre-couleur">fréquentes</span>
               </h2>
-              <p className="text-zinc-400">Activités, nombre de participants, durée, lieux : les réponses courtes.</p>
+              <p className="text-encre-2">Activités, nombre de participants, durée, lieux : les réponses courtes.</p>
             </div>
 
             <div className="space-y-4">
               {faqs.map((faq) => (
-                <details key={faq.question} className="group rounded-2xl bg-zinc-900/50 border border-white/10 overflow-hidden">
-                  <summary className="flex items-center justify-between cursor-pointer p-6 text-white font-medium hover:bg-white/5 transition-colors">
-                    <span className="pr-4">{faq.question}</span>
+                <details key={faq.question} className="group rounded-2xl carte overflow-hidden">
+                  <summary className="flex items-center justify-between cursor-pointer p-6 text-encre font-medium hover:bg-voile transition-colors">
+                    <span className="pr-4">{insecable(faq.question)}</span>
                     <Icon
                       icon="solar:alt-arrow-down-linear"
-                      className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-zinc-500"
+                      className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-encre-2"
                       width={20}
                     />
                   </summary>
-                  <div className="px-6 pb-6 text-zinc-400 leading-relaxed">{faq.answer}</div>
+                  <div className="px-6 pb-6 text-encre-2 leading-relaxed">{faq.answer}</div>
                 </details>
               ))}
             </div>
@@ -540,19 +531,19 @@ export default async function TeamBuildingPage() {
         </section>
 
         {/* CTA final */}
-        <section className="py-24 px-6 border-t border-white/5">
+        <section className="s-moutarde py-24 px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Combien serez-vous, <span className="gradient-text">et où</span> ?
+            <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+              Combien serez-vous, <span className="titre-couleur">et où</span> ?
             </h2>
-            <p className="text-zinc-400 mb-8 max-w-2xl mx-auto">
+            <p className="text-encre-2 mb-8 max-w-2xl mx-auto">
               Dites-nous le nombre de participants, le lieu et le temps dont vous disposez. On revient avec un déroulé et un prix.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
                 prefetch={false}
                 href="/contact"
-                className="group px-10 py-5 rounded-full gradient-bg font-semibold text-lg text-white hover:shadow-xl hover:shadow-[#7928ca]/30 transition-all duration-300 inline-flex items-center"
+                className="group px-10 py-5 rounded-full bouton font-semibold text-lg transition-all duration-300 inline-flex items-center"
               >
                 Raconter mon séminaire
                 <Icon icon="solar:arrow-right-linear" className="ml-3 group-hover:translate-x-2 transition-transform" width={24} />
@@ -560,7 +551,7 @@ export default async function TeamBuildingPage() {
               <Link
                 prefetch={false}
                 href="/rendez-vous"
-                className="px-10 py-5 rounded-full bg-white/5 border border-white/10 font-semibold text-lg text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                className="bouton-2 px-10 py-5 rounded-full font-semibold text-lg transition-all duration-300 inline-flex items-center"
               >
                 <Icon icon="solar:calendar-linear" className="mr-3" width={24} />
                 Réserver un créneau

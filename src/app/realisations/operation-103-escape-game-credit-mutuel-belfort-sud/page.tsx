@@ -1,10 +1,10 @@
+import { insecable } from '@/lib/typo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Icon } from '@iconify/react';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
-import AmbientBackground from '@/components/AmbientBackground';
 import ProjetCard from '@/components/ProjetCard';
 import { getHomepageData, getProjetBySlug, type Projet } from '@/lib/api';
 
@@ -117,10 +117,10 @@ const epreuves = [
 
 // Frise réelle de la matinée (minutes après 9 h 15) : [épreuve, début, fin, mauvaises réponses]
 const course: { team: string; score: number; players: number; color: string; steps: [number, number, number, number][] }[] = [
-  { team: 'Les Résistants', score: 900, players: 5, color: '#c58bff', steps: [[3, 1.4, 30.3, 1], [4, 30.3, 33.6, 0], [5, 33.6, 49.4, 0], [6, 49.4, 57.1, 0], [7, 57.1, 74.2, 0], [8, 74.2, 82.3, 0], [9, 82.3, 89.9, 5], [1, 89.9, 94.3, 0], [2, 94.3, 95.1, 0]] },
-  { team: 'Team Fatigue', score: 885, players: 4, color: '#5fd8ff', steps: [[7, 3.4, 57.0, 1], [8, 57.0, 60.1, 0], [9, 60.1, 67.2, 2], [1, 67.2, 72.2, 1], [2, 72.2, 73.2, 0], [3, 73.2, 78.0, 0], [4, 78.0, 82.1, 1], [5, 82.1, 96.2, 0], [6, 96.2, 100.5, 0]] },
-  { team: 'Les Apprenties Aventurières', score: 895, players: 4, color: '#ffb000', steps: [[5, 20.7, 41.5, 0], [6, 41.5, 44.5, 0], [7, 44.5, 77.1, 0], [8, 77.1, 81.8, 0], [9, 81.8, 87.9, 0], [1, 87.9, 91.5, 0], [2, 91.5, 92.4, 0], [3, 92.4, 111.7, 1], [4, 111.7, 113.6, 0]] },
-  { team: 'Les Lions', score: 900, players: 5, color: '#b6f35a', steps: [[1, 24.0, 31.2, 0], [2, 31.2, 32.6, 0], [3, 32.6, 42.3, 0], [4, 42.3, 48.1, 1], [5, 48.1, 68.6, 0], [6, 68.6, 76.7, 0], [7, 76.7, 112.2, 7], [8, 112.2, 115.2, 0], [9, 115.2, 123.2, 4]] },
+  { team: 'Les Résistants', score: 900, players: 5, color: '#ff8f73', steps: [[3, 1.4, 30.3, 1], [4, 30.3, 33.6, 0], [5, 33.6, 49.4, 0], [6, 49.4, 57.1, 0], [7, 57.1, 74.2, 0], [8, 74.2, 82.3, 0], [9, 82.3, 89.9, 5], [1, 89.9, 94.3, 0], [2, 94.3, 95.1, 0]] },
+  { team: 'Team Fatigue', score: 885, players: 4, color: '#3fae88', steps: [[7, 3.4, 57.0, 1], [8, 57.0, 60.1, 0], [9, 60.1, 67.2, 2], [1, 67.2, 72.2, 1], [2, 72.2, 73.2, 0], [3, 73.2, 78.0, 0], [4, 78.0, 82.1, 1], [5, 82.1, 96.2, 0], [6, 96.2, 100.5, 0]] },
+  { team: 'Les Apprenties Aventurières', score: 895, players: 4, color: '#f2a900', steps: [[5, 20.7, 41.5, 0], [6, 41.5, 44.5, 0], [7, 44.5, 77.1, 0], [8, 77.1, 81.8, 0], [9, 81.8, 87.9, 0], [1, 87.9, 91.5, 0], [2, 91.5, 92.4, 0], [3, 92.4, 111.7, 1], [4, 111.7, 113.6, 0]] },
+  { team: 'Les Lions', score: 900, players: 5, color: '#fff1dc', steps: [[1, 24.0, 31.2, 0], [2, 31.2, 32.6, 0], [3, 32.6, 42.3, 0], [4, 42.3, 48.1, 1], [5, 48.1, 68.6, 0], [6, 68.6, 76.7, 0], [7, 76.7, 112.2, 7], [8, 112.2, 115.2, 0], [9, 115.2, 123.2, 4]] },
 ];
 const COURSE_MAX = 125;
 const ticks = [
@@ -187,40 +187,39 @@ export default async function Operation103CreditMutuelPage() {
 
   return (
     <>
-      <AmbientBackground />
       <NavbarServer />
 
       <main className="relative z-10 min-h-screen">
         {/* Hero */}
-        <section className="pt-32 pb-16 px-6">
+        <section className="s-nuit pt-32 pb-16 px-6">
           <div className="max-w-7xl mx-auto">
-            <nav className="flex flex-wrap items-center gap-2 text-sm text-zinc-500 mb-8">
-              <Link prefetch={false} href="/" className="hover:text-white transition-colors">Accueil</Link>
+            <nav className="flex flex-wrap items-center gap-2 text-sm text-encre-2 mb-8">
+              <Link prefetch={false} href="/" className="hover:text-encre transition-colors">Accueil</Link>
               <Icon icon="solar:arrow-right-linear" width={14} />
-              <Link prefetch={false} href="/realisations" className="hover:text-white transition-colors">Réalisations</Link>
+              <Link prefetch={false} href="/realisations" className="hover:text-encre transition-colors">Réalisations</Link>
               <Icon icon="solar:arrow-right-linear" width={14} />
-              <span className="text-zinc-300">Opération 103 · Crédit Mutuel Belfort Sud</span>
+              <span className="text-encre">Opération 103 · Crédit Mutuel Belfort Sud</span>
             </nav>
 
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="animate-fade-in-up">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ffb000]/10 border border-[#ffb000]/25 text-sm text-[#ffb000] mb-6">
+                <div className="inline-flex items-center gap-2 px-4 py-2 etiquette text-sm mb-6">
                   <Icon icon="solar:shield-keyhole-linear" width={18} />
                   Réalisation · Belfort · décembre 2026
                 </div>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-encre leading-tight mb-6">
                   On a piraté une banque.
-                  <span className="block gradient-text">Avec son accord.</span>
-                  <span className="block mt-4 text-xl md:text-2xl font-semibold text-zinc-300">
+                  <span className="block titre-couleur">Avec son accord.</span>
+                  <span className="block mt-4 text-xl md:text-2xl font-semibold text-encre">
                     Opération 103, l&apos;escape game de cohésion d&apos;équipe du Crédit Mutuel Belfort Sud
                   </span>
                 </h1>
-                <p className="text-lg text-zinc-400 mb-4 max-w-xl leading-relaxed">
+                <p className="text-lg text-encre-2 mb-4 max-w-xl leading-relaxed">
                   Un vendredi matin de décembre, 18 collaborateurs de la caisse ont appris qu&apos;un pirate avait
                   verrouillé le coffre de l&apos;agence. Le code qui l&apos;annule était caché en morceaux dans le
                   centre de Belfort. Quatre équipes, neuf épreuves, une cérémonie devant le coffre.
                 </p>
-                <p className="text-zinc-500 mb-8 max-w-xl leading-relaxed">
+                <p className="text-encre-2 mb-8 max-w-xl leading-relaxed">
                   Rien de ce jeu n&apos;existait avant eux : l&apos;histoire, les énigmes, les accessoires et le
                   rapport de mission ont été écrits et fabriqués pour cette équipe. Voici comment, de A à Z.
                 </p>
@@ -228,7 +227,7 @@ export default async function Operation103CreditMutuelPage() {
                   <Link
                     prefetch={false}
                     href="/contact"
-                    className="group px-8 py-4 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all duration-300 inline-flex items-center"
+                    className="group px-8 py-4 rounded-full bouton font-medium transition-all duration-300 inline-flex items-center"
                   >
                     Organiser le vôtre
                     <Icon icon="solar:arrow-right-linear" className="ml-2 group-hover:translate-x-1 transition-transform" width={20} />
@@ -236,7 +235,7 @@ export default async function Operation103CreditMutuelPage() {
                   <Link
                     prefetch={false}
                     href="/animations/operation-103"
-                    className="px-8 py-4 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                    className="bouton-2 px-8 py-4 rounded-full font-medium transition-all duration-300 inline-flex items-center"
                   >
                     <Icon icon="solar:play-circle-linear" className="mr-2" width={20} />
                     Le concept et le teaser
@@ -245,7 +244,7 @@ export default async function Operation103CreditMutuelPage() {
               </div>
 
               <div className="relative animate-fade-in-up delay-200">
-                <div className="aspect-[16/9] rounded-3xl border border-[#ffb000]/30 overflow-hidden relative shadow-2xl shadow-[#ffb000]/10">
+                <div className="aspect-[16/9] rounded-3xl border border-moutarde/30 overflow-hidden relative shadow-2xl">
                   <Image
                     src={HERO}
                     alt="Opération 103 : le Lion de Belfort et la citadelle en néon ambre, écran d'intrusion du pirate"
@@ -255,14 +254,14 @@ export default async function Operation103CreditMutuelPage() {
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
                 </div>
-                <div className="absolute -bottom-6 left-4 sm:-left-6 p-4 rounded-2xl bg-zinc-900/90 backdrop-blur-sm border border-white/10 shadow-xl">
+                <div className="absolute -bottom-6 left-4 sm:-left-6 p-4 rounded-2xl carte shadow-xl">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center">
-                      <Icon icon="solar:safe-square-linear" className="text-white" width={24} />
+                    <div className="w-12 h-12 rounded-xl pave flex items-center justify-center">
+                      <Icon icon="solar:safe-square-linear" className="text-encre" width={24} />
                     </div>
                     <div>
-                      <p className="text-2xl font-bold text-white">Code 1962</p>
-                      <p className="text-xs text-zinc-500">accès autorisé, virus éradiqué</p>
+                      <p className="text-2xl font-bold text-encre">Code 1962</p>
+                      <p className="text-xs text-encre-2">accès autorisé, virus éradiqué</p>
                     </div>
                   </div>
                 </div>
@@ -272,12 +271,12 @@ export default async function Operation103CreditMutuelPage() {
         </section>
 
         {/* Chiffres */}
-        <section className="py-14 px-6 border-y border-white/5 bg-zinc-900/30">
+        <section className="s-nuit py-14 px-6">
           <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4">
             {stats.map((s) => (
-              <div key={s.label} className="rounded-2xl bg-zinc-900/60 border border-white/10 p-5 text-center">
-                <p className="text-3xl md:text-4xl font-bold gradient-text">{s.value}</p>
-                <p className="mt-1 text-sm text-zinc-400">{s.label}</p>
+              <div key={s.label} className="rounded-2xl carte p-5 text-center">
+                <p className="text-3xl md:text-4xl font-bold titre-couleur">{s.value}</p>
+                <p className="mt-1 text-sm text-encre-2">{s.label}</p>
               </div>
             ))}
           </div>
@@ -286,10 +285,10 @@ export default async function Operation103CreditMutuelPage() {
         {/* Le brief */}
         <section className="py-24 px-6">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Le brief : <span className="gradient-text">sortir de l&apos;agence, et jouer ensemble</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+              Le brief : <span className="titre-couleur">sortir de l&apos;agence, et jouer ensemble</span>
             </h2>
-            <div className="space-y-4 text-zinc-400 leading-relaxed">
+            <div className="space-y-4 text-encre-2 leading-relaxed">
               <p>
                 La demande du directeur tenait en une phrase : offrir à son équipe une matinée qu&apos;elle n&apos;oublierait
                 pas, dehors, dans sa ville. Une équipe soudée, qui se connaît par cœur : il fallait la surprendre.
@@ -303,13 +302,13 @@ export default async function Operation103CreditMutuelPage() {
             </div>
             <div className="mt-10 grid md:grid-cols-3 gap-4">
               {[
-                { icon: 'solar:close-circle-linear', color: 'text-rose-400', text: 'Pas un scénario générique sorti d’un catalogue' },
-                { icon: 'solar:close-circle-linear', color: 'text-rose-400', text: 'Pas une salle fermée à trente minutes de route' },
-                { icon: 'solar:check-circle-linear', color: 'text-emerald-400', text: 'Leur ville, leur métier, leur histoire' },
+                { icon: 'solar:close-circle-linear', color: 'text-accent', text: 'Pas un scénario générique sorti d’un catalogue' },
+                { icon: 'solar:close-circle-linear', color: 'text-accent', text: 'Pas une salle fermée à trente minutes de route' },
+                { icon: 'solar:check-circle-linear', color: 'text-accent-3', text: 'Leur ville, leur métier, leur histoire' },
               ].map((b) => (
-                <div key={b.text} className="flex items-start gap-3 rounded-2xl bg-zinc-900/50 border border-white/10 p-5">
+                <div key={b.text} className="flex items-start gap-3 rounded-2xl carte p-5">
                   <Icon icon={b.icon} className={`${b.color} flex-shrink-0 mt-0.5`} width={22} />
-                  <span className="text-white">{b.text}</span>
+                  <span className="text-encre">{b.text}</span>
                 </div>
               ))}
             </div>
@@ -317,22 +316,22 @@ export default async function Operation103CreditMutuelPage() {
         </section>
 
         {/* Sur mesure */}
-        <section className="py-24 px-6 bg-gradient-to-b from-transparent via-[#ffb000]/[0.04] to-transparent">
+        <section className="s-vert py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-14">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Chaque énigme <span className="gradient-text">parle d&apos;eux</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Chaque énigme <span className="titre-couleur">parle d&apos;eux</span>
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 C&apos;est ce qui sépare un team building d&apos;une sortie : les joueurs se reconnaissent dans le jeu.
               </p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {surMesure.map((c) => (
-                <div key={c.title} className="rounded-3xl bg-zinc-900/60 border border-[#ffb000]/20 p-7">
-                  <p className="text-5xl font-bold text-[#ffb000] mb-3" style={{ textShadow: '0 0 24px rgba(255,176,0,.35)' }}>{c.big}</p>
-                  <h3 className="text-lg font-semibold text-white mb-2">{c.title}</h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed">{c.text}</p>
+                <div key={c.title} className="rounded-3xl carte border-moutarde/20 p-7">
+                  <p className="text-5xl font-bold text-ambre mb-3">{c.big}</p>
+                  <h3 className="text-lg font-semibold text-encre mb-2">{c.title}</h3>
+                  <p className="text-sm text-encre-2 leading-relaxed">{c.text}</p>
                 </div>
               ))}
             </div>
@@ -343,10 +342,10 @@ export default async function Operation103CreditMutuelPage() {
         <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="max-w-3xl mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                9 épreuves dans Belfort, <span className="gradient-text">zéro salle fermée</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                9 épreuves dans Belfort, <span className="titre-couleur">zéro salle fermée</span>
               </h2>
-              <p className="text-zinc-400 leading-relaxed">
+              <p className="text-encre-2 leading-relaxed">
                 Les équipes partent à quelques minutes d&apos;écart, chacune sur une épreuve différente, puis font le
                 tour complet. Square, parking, vieilles enseignes, monument, vitrine : le patrimoine du centre-ville
                 devient le plateau de jeu. Chaque visuel d&apos;épreuve est traité comme un « fichier piraté ».
@@ -354,18 +353,18 @@ export default async function Operation103CreditMutuelPage() {
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {epreuves.map((e) => (
-                <figure key={e.title} className="rounded-3xl overflow-hidden bg-zinc-900/60 border border-white/10">
+                <figure key={e.title} className="rounded-3xl overflow-hidden carte">
                   <div className="relative aspect-[4/3]">
                     <Image src={`${A}/${e.img}.webp`} alt={`Opération 103, épreuve « ${e.title} » : visuel ambre du jeu`} fill className="object-cover" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" />
                   </div>
                   <figcaption className="p-5">
-                    <p className="font-semibold text-white">{e.title}</p>
-                    <p className="text-sm text-zinc-500 mt-1 leading-relaxed">{e.text}</p>
+                    <p className="font-semibold text-encre">{e.title}</p>
+                    <p className="text-sm text-encre-2 mt-1 leading-relaxed">{e.text}</p>
                   </figcaption>
                 </figure>
               ))}
             </div>
-            <p className="mt-6 text-sm text-zinc-500">
+            <p className="mt-6 text-sm text-encre-2">
               Et aussi : un quiz photo de la ville, le quiz mutualiste, un poème obligatoire, un selfie d&apos;équipe et
               un dernier contrôle devant le Monument des Trois Sièges.
             </p>
@@ -373,43 +372,43 @@ export default async function Operation103CreditMutuelPage() {
         </section>
 
         {/* Atelier */}
-        <section className="py-24 px-6 bg-zinc-900/30 border-y border-white/5">
+        <section className="s-nuit py-24 px-6">
           <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                Les accessoires sortent <span className="gradient-text">de notre atelier</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+                Les accessoires sortent <span className="titre-couleur">de notre atelier</span>
               </h2>
-              <p className="text-zinc-400 leading-relaxed mb-4">
+              <p className="text-encre-2 leading-relaxed mb-4">
                 Dans un escape game en ville, ce qu&apos;on tient dans les mains fait la différence. La boîte à
                 cadenas de la première épreuve a été dessinée pour l&apos;opération et imprimée en 3D en PLA noir,
                 couvercle orné du Lion et de la citadelle. Le mot secret qu&apos;elle renferme est imprimé lui aussi.
               </p>
-              <p className="text-zinc-400 leading-relaxed mb-8">
+              <p className="text-encre-2 leading-relaxed mb-8">
                 Pour l&apos;apéritif, des planches en bambou gravées au laser : le Lion de Belfort et la citadelle en
                 premier passage, le logo de la caisse en second. Le souvenir reste sur la table, bien après la partie.
               </p>
               <div className="flex flex-wrap gap-3">
-                <Link prefetch={false} href="/atelier" className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all text-sm">
+                <Link prefetch={false} href="/atelier" className="bouton-2 inline-flex items-center gap-2 px-5 py-3 rounded-full transition-all text-sm">
                   <Icon icon="solar:printer-minimalistic-linear" width={18} /> Notre atelier
                 </Link>
-                <Link prefetch={false} href="/gravure" className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all text-sm">
+                <Link prefetch={false} href="/gravure" className="bouton-2 inline-flex items-center gap-2 px-5 py-3 rounded-full transition-all text-sm">
                   <Icon icon="solar:pen-new-square-linear" width={18} /> La gravure laser
                 </Link>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-4">
-                <figure className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#f4f4f4] border border-white/10">
+                <figure className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#f4f4f4] border border-trait">
                   <Image src={`${A}/boite-fermee.webp`} alt="Boîte à cadenas Opération 103 imprimée en 3D en PLA noir, couvercle orné du Lion de Belfort" fill className="object-contain" sizes="(max-width: 1024px) 50vw, 25vw" />
                 </figure>
-                <figure className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#f4f4f4] border border-white/10">
+                <figure className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#f4f4f4] border border-trait">
                   <Image src={`${A}/boite-ouverte.webp`} alt="La boîte à cadenas ouverte, avec son loquet pour cadenas" fill className="object-contain" sizes="(max-width: 1024px) 50vw, 25vw" />
                 </figure>
-                <figure className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10">
+                <figure className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-trait">
                   <Image src={`${A}/planche-laser.webp`} alt="Planche apéro en bambou posée dans la machine de gravure laser" fill className="object-cover" sizes="(max-width: 1024px) 50vw, 25vw" />
                 </figure>
               </div>
-              <figure className="relative rounded-2xl overflow-hidden bg-[#1a140c] border border-white/10 flex items-center justify-center p-4">
+              <figure className="relative rounded-2xl overflow-hidden bg-[#1a140c] border border-trait flex items-center justify-center p-4">
                 <Image src={`${A}/planche-maquette.webp`} alt="Planche apéro Opération 103 gravée au laser : Lion de Belfort, citadelle, QR code et logo Crédit Mutuel" width={680} height={1480} className="w-full h-auto" sizes="(max-width: 1024px) 50vw, 25vw" />
               </figure>
             </div>
@@ -420,10 +419,10 @@ export default async function Operation103CreditMutuelPage() {
         <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="max-w-3xl mb-10">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Au QG, <span className="gradient-text">on voit tout en direct</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Au QG, <span className="titre-couleur">on voit tout en direct</span>
               </h2>
-              <p className="text-zinc-400 leading-relaxed">
+              <p className="text-encre-2 leading-relaxed">
                 Le jeu tourne sur le téléphone de chaque équipe, sans application. Au QG, un écran suit la partie :
                 énigme en cours, temps passé, essais ratés, dernière position GPS. Une équipe bloque depuis plus de cinq
                 minutes ? Elle s&apos;allume en orange, et un animateur la relance avant qu&apos;elle n&apos;appelle.
@@ -431,11 +430,11 @@ export default async function Operation103CreditMutuelPage() {
               </p>
             </div>
 
-            <div className="rounded-3xl bg-[#0b0906] border border-[#ffb000]/25 p-5 md:p-8 overflow-x-auto">
+            <div className="rounded-3xl nuit bg-nuit border-moutarde/25 p-5 md:p-8 overflow-x-auto">
               <div className="min-w-[720px]">
                 <div className="relative h-6 ml-[200px] mb-2">
                   {ticks.map((t) => (
-                    <span key={t.m} className="absolute -translate-x-1/2 text-xs font-mono text-[#ffb000]/70" style={{ left: `${(t.m / COURSE_MAX) * 100}%` }}>
+                    <span key={t.m} className="absolute -translate-x-1/2 text-xs font-mono text-ambre" style={{ left: `${(t.m / COURSE_MAX) * 100}%` }}>
                       {t.label}
                     </span>
                   ))}
@@ -445,23 +444,23 @@ export default async function Operation103CreditMutuelPage() {
                     <div key={c.team} className="flex items-center gap-0">
                       <div className="w-[200px] flex-shrink-0 pr-4">
                         <p className="text-sm font-semibold" style={{ color: c.color }}>{c.team}</p>
-                        <p className="text-xs text-zinc-500 font-mono">{c.players} joueurs · {c.score} pts</p>
+                        <p className="text-xs text-encre-2 font-mono">{c.players} joueurs · {c.score} pts</p>
                       </div>
-                      <div className="relative flex-1 h-10 rounded-lg bg-white/[0.03] border border-white/5">
+                      <div className="relative flex-1 h-10 rounded-lg bg-voile border border-trait">
                         {ticks.map((t) => (
-                          <span key={t.m} className="absolute top-0 bottom-0 w-px bg-[#ffb000]/10" style={{ left: `${(t.m / COURSE_MAX) * 100}%` }} />
+                          <span key={t.m} className="absolute top-0 bottom-0 w-px bg-moutarde/10" style={{ left: `${(t.m / COURSE_MAX) * 100}%` }} />
                         ))}
                         {c.steps.map(([n, s, e, a]) => (
                           <div
                             key={n}
                             title={`Épreuve ${n} : ${Math.round(e - s)} min${a ? `, ${a} mauvaise${a > 1 ? 's' : ''} réponse${a > 1 ? 's' : ''}` : ''}`}
-                            className="absolute top-1 bottom-1 rounded-md flex items-center justify-center text-[11px] font-bold font-mono text-black/80 overflow-hidden"
+                            className="absolute top-1 bottom-1 rounded-md flex items-center justify-center text-[11px] font-bold font-mono text-nuit overflow-hidden"
                             style={{
                               left: `${(s / COURSE_MAX) * 100}%`,
                               width: `calc(${((e - s) / COURSE_MAX) * 100}% - 2px)`,
                               background: c.color,
                               opacity: n % 2 ? 1 : 0.72,
-                              boxShadow: a >= 4 ? '0 0 0 2px #ff4d3d inset' : undefined,
+                              boxShadow: a >= 4 ? '0 0 0 2px #e8442e inset' : undefined,
                             }}
                           >
                             {e - s > 3 ? n : ''}
@@ -471,7 +470,7 @@ export default async function Operation103CreditMutuelPage() {
                     </div>
                   ))}
                 </div>
-                <p className="mt-5 ml-[200px] text-xs text-zinc-500 font-mono">
+                <p className="mt-5 ml-[200px] text-xs text-encre-2 font-mono">
                   Chaque bloc = une épreuve (son numéro). Cadre rouge = 4 mauvaises réponses ou plus. Départs décalés de 9 h 16 à 9 h 39.
                 </p>
               </div>
@@ -480,13 +479,13 @@ export default async function Operation103CreditMutuelPage() {
         </section>
 
         {/* Cérémonie */}
-        <section className="py-24 px-6 bg-gradient-to-b from-transparent via-[#7928ca]/5 to-transparent">
+        <section className="s-corail py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-14">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                La cérémonie : <span className="gradient-text">le code, les poèmes, les selfies</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                La cérémonie : <span className="titre-couleur">le code, les poèmes, les selfies</span>
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 Tout le monde se retrouve devant le coffre de l&apos;agence. Le code est tapé devant les autres, puis les
                 créations de la matinée passent sur grand écran, jugées à l&apos;applaudimètre en direct.
               </p>
@@ -494,7 +493,7 @@ export default async function Operation103CreditMutuelPage() {
 
             <div className="flex justify-center gap-3 md:gap-5 mb-14">
               {['1', '9', '6', '2'].map((d, i) => (
-                <span key={i} className="w-16 h-20 md:w-24 md:h-32 rounded-xl border-4 border-[#ff4d3d] flex items-center justify-center text-5xl md:text-7xl font-bold text-[#ff4d3d]" style={{ textShadow: '0 0 24px rgba(255,77,61,.6)', boxShadow: '0 0 30px rgba(255,77,61,.25)' }}>
+                <span key={i} className="w-16 h-20 md:w-24 md:h-32 rounded-2xl s-nuit flex items-center justify-center text-5xl md:text-7xl font-bold text-ambre">
                   {d}
                 </span>
               ))}
@@ -502,35 +501,35 @@ export default async function Operation103CreditMutuelPage() {
 
             <div className="grid lg:grid-cols-2 gap-10">
               <div>
-                <h3 className="text-xl font-semibold text-white mb-2">Épreuve 6 : poésie obligatoire</h3>
-                <p className="text-sm text-zinc-500 mb-5">Quatre vers, et le dernier doit rimer avec « Mutuel ». Lus à voix haute.</p>
-                <blockquote className="rounded-2xl bg-zinc-900/60 border border-[#ffb000]/40 p-6 mb-4">
-                  <p className="font-serif italic text-lg text-zinc-200 leading-relaxed">
+                <h3 className="text-xl font-semibold text-encre mb-2">Épreuve 6 : poésie obligatoire</h3>
+                <p className="text-sm text-encre-2 mb-5">Quatre vers, et le dernier doit rimer avec « Mutuel ». Lus à voix haute.</p>
+                <blockquote className="rounded-2xl carte border-moutarde/40 p-6 mb-4">
+                  <p className="font-serif italic text-lg text-encre leading-relaxed">
                     Au sein du Crédit Mutuel la vie est belle,<br />
                     On y arrive en faisant des rituels,<br />
                     On ouvre des PEL à l&apos;appel,<br />
                     Dans une ambiance fraternelle.
                   </p>
-                  <footer className="mt-3 text-sm text-[#ffb000] font-semibold">🏆 Les Lions · Plume d&apos;or, 78,2 à l&apos;applaudimètre</footer>
+                  <footer className="mt-3 text-sm text-ambre font-semibold">🏆 Les Lions · Plume d&apos;or, 78,2 à l&apos;applaudimètre</footer>
                 </blockquote>
-                <blockquote className="rounded-2xl bg-zinc-900/60 border border-white/10 p-6">
-                  <p className="font-serif italic text-lg text-zinc-200 leading-relaxed">
+                <blockquote className="rounded-2xl carte p-6">
+                  <p className="font-serif italic text-lg text-encre leading-relaxed">
                     Au Crédit Mutuel, on vient pour faire fortune,<br />
                     Même si notre compte fait parfois la tête à la lune,<br />
                     On rêve de millions, de vacances et de soleil,<br />
                     Mais on finit toujours par demander un prêt au Crédit Mutuel.
                   </p>
-                  <footer className="mt-3 text-sm text-zinc-500">Team Fatigue · mention lucidité</footer>
+                  <footer className="mt-3 text-sm text-encre-2">Team Fatigue · mention lucidité</footer>
                 </blockquote>
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-white mb-2">Épreuve 8 : autoportrait sous surveillance</h3>
-                <p className="text-sm text-zinc-500 mb-5">Toute l&apos;équipe et le mot entier #MOISGIVRÉ dans le cadre. Visages floutés ici : secret bancaire oblige.</p>
+                <h3 className="text-xl font-semibold text-encre mb-2">Épreuve 8 : autoportrait sous surveillance</h3>
+                <p className="text-sm text-encre-2 mb-5">Toute l&apos;équipe et le mot entier #MOISGIVRÉ dans le cadre. Visages floutés ici : secret bancaire oblige.</p>
                 <div className="space-y-3">
                   {selfies.map((s) => (
-                    <figure key={s.img} className={`relative aspect-[1600/348] rounded-xl overflow-hidden border ${s.win ? 'border-[#ffb000] shadow-lg shadow-[#ffb000]/20' : 'border-white/10'}`}>
+                    <figure key={s.img} className={`relative aspect-[1600/348] rounded-xl overflow-hidden border ${s.win ? 'border-moutarde shadow-lg shadow-moutarde/20' : 'border-trait'}`}>
                       <Image src={`${A}/${s.img}.webp`} alt={`Selfie d'équipe des ${s.team} devant les lettres #MOISGIVRÉ à Belfort, visages floutés`} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
-                      <figcaption className="absolute left-0 bottom-0 px-3 py-1.5 text-xs font-mono uppercase tracking-wider bg-black/75 text-[#ffb000]">
+                      <figcaption className="absolute left-0 bottom-0 px-3 py-1.5 text-xs font-mono uppercase tracking-wider nuit bg-nuit/75 text-ambre">
                         {s.team}{s.win ? ' · 🏆 meilleur cliché' : ''}
                       </figcaption>
                     </figure>
@@ -541,26 +540,26 @@ export default async function Operation103CreditMutuelPage() {
 
             <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
               {[...course].sort((a, b) => b.score - a.score).map((c) => (
-                <div key={c.team} className="rounded-2xl bg-zinc-900/60 border border-white/10 p-4 text-center">
-                  <p className="text-3xl font-bold" style={{ color: c.color }}>{c.score}</p>
-                  <p className="text-xs text-zinc-400 mt-1">{c.team}</p>
+                <div key={c.team} className="rounded-2xl p-4 text-center" style={c.color === '#ff8f73' ? { backgroundColor: '#4a1942', color: '#ff8f73' } : { backgroundColor: c.color, color: '#4a1942' }}>
+                  <p className="titre text-3xl font-bold">{c.score}</p>
+                  <p className="text-xs font-semibold mt-1">{c.team}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-center text-zinc-400">
-              <strong className="text-white">15 points</strong> entre la première et la dernière équipe : ça s&apos;est joué à l&apos;applaudimètre.
+            <p className="mt-4 text-center text-encre-2">
+              <strong className="text-encre">15 points</strong> entre la première et la dernière équipe : ça s&apos;est joué à l&apos;applaudimètre.
             </p>
           </div>
         </section>
 
         {/* Concours de logo */}
-        <section className="py-24 px-6 border-y border-white/5 bg-zinc-900/30">
+        <section className="s-nuit py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="max-w-3xl mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Bonus : un concours de logo, <span className="gradient-text">voté en direct</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Bonus : un concours de logo, <span className="titre-couleur">voté en direct</span>
               </h2>
-              <p className="text-zinc-400 leading-relaxed">
+              <p className="text-encre-2 leading-relaxed">
                 Trois croquis griffonnés sur papier quadrillé pendant la matinée. On les a scannés, nettoyés et passés au
                 néon ambre de l&apos;opération, puis soumis au vote anonyme sur les téléphones, auteurs gardés secrets.
                 Le gagnant a été révélé sur grand écran, compte à rebours compris.
@@ -568,8 +567,8 @@ export default async function Operation103CreditMutuelPage() {
             </div>
             <div className="grid grid-cols-3 gap-4 md:gap-6">
               {['a', 'b', 'c'].map((l) => (
-                <figure key={l} className="rounded-3xl bg-[#0b0906] border border-[#ffb000]/30 p-4 md:p-8 flex flex-col items-center">
-                  <span className="text-3xl md:text-5xl font-bold text-[#ffb000] mb-4">{l.toUpperCase()}</span>
+                <figure key={l} className="rounded-3xl nuit bg-nuit border-moutarde/30 p-4 md:p-8 flex flex-col items-center">
+                  <span className="text-3xl md:text-5xl font-bold text-ambre mb-4">{l.toUpperCase()}</span>
                   <div className="relative w-full aspect-square">
                     <Image src={`${A}/logo-${l}.webp`} alt={`Proposition de logo ${l.toUpperCase()} dessinée à la main par un collaborateur, nettoyée en néon ambre`} fill className="object-contain" sizes="33vw" />
                   </div>
@@ -582,23 +581,23 @@ export default async function Operation103CreditMutuelPage() {
         {/* Rapport */}
         <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto grid lg:grid-cols-[380px_1fr] gap-12 items-center">
-            <div className="mx-auto w-[300px] md:w-[340px] rounded-[3rem] border-[10px] border-zinc-800 overflow-hidden shadow-2xl shadow-[#ffb000]/15 relative">
+            <div className="mx-auto w-[300px] md:w-[340px] rounded-[3rem] border-[10px] border-trait overflow-hidden shadow-2xl relative">
               <Image src={`${A}/rapport-mobile.webp`} alt="Le rapport de mission Opération 103 sur un téléphone : le Lion, le code 1962 et le terminal du pirate" width={720} height={1350} className="w-full h-auto" />
             </div>
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                Le jour même, <span className="gradient-text">le rapport de mission déclassifié</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+                Le jour même, <span className="titre-couleur">le rapport de mission déclassifié</span>
               </h2>
-              <p className="text-zinc-400 leading-relaxed mb-8">
+              <p className="text-encre-2 leading-relaxed mb-8">
                 Une page web ouverte d&apos;un QR code à la fin de la cérémonie : la course de chaque équipe minute par
                 minute, les dossiers croustillants, le mur des petites hontes, les poèmes, les selfies et le vote du
                 logo.
               </p>
               <div className="grid sm:grid-cols-2 gap-4">
                 {croustillant.map((c) => (
-                  <div key={c.value + c.text} className="rounded-2xl bg-zinc-900/60 border border-white/10 p-5">
-                    <p className="text-3xl font-bold text-[#ffb000]">{c.value}</p>
-                    <p className="text-sm text-zinc-400 mt-1 leading-relaxed">{c.text}</p>
+                  <div key={c.value + c.text} className="rounded-2xl carte p-5">
+                    <p className="text-3xl font-bold text-ambre">{c.value}</p>
+                    <p className="text-sm text-encre-2 mt-1 leading-relaxed">{c.text}</p>
                   </div>
                 ))}
               </div>
@@ -607,10 +606,10 @@ export default async function Operation103CreditMutuelPage() {
         </section>
 
         {/* De A à Z */}
-        <section className="py-24 px-6 bg-gradient-to-b from-transparent via-[#ff2d55]/5 to-transparent">
+        <section className="s-nuit py-24 px-6">
           <div className="max-w-5xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-10 text-center">
-              Un team building sur mesure, <span className="gradient-text">de A à Z</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-encre mb-10 text-center">
+              Un team building sur mesure, <span className="titre-couleur">de A à Z</span>
             </h2>
             <ol className="grid md:grid-cols-2 gap-4">
               {[
@@ -624,20 +623,20 @@ export default async function Operation103CreditMutuelPage() {
                 'Le rapport de mission et les votes, le jour même',
                 'Des souvenirs gravés aux couleurs de l’opération',
               ].map((t, i) => (
-                <li key={t} className="flex items-center gap-4 rounded-2xl bg-zinc-900/50 border border-white/10 p-4">
-                  <span className="text-2xl font-bold gradient-text w-10 text-center flex-shrink-0">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="text-zinc-200">{t}</span>
+                <li key={t} className="flex items-center gap-4 rounded-2xl carte p-4">
+                  <span className="text-2xl font-bold titre-couleur w-10 text-center flex-shrink-0">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-encre">{t}</span>
                 </li>
               ))}
             </ol>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <Link prefetch={false} href="/team-building" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all">
+              <Link prefetch={false} href="/team-building" className="bouton-2 inline-flex items-center gap-2 px-6 py-3 rounded-full transition-all">
                 Nos team buildings <Icon icon="solar:arrow-right-linear" width={18} />
               </Link>
-              <Link prefetch={false} href="/seminaire-soiree-entreprise" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all">
+              <Link prefetch={false} href="/seminaire-soiree-entreprise" className="bouton-2 inline-flex items-center gap-2 px-6 py-3 rounded-full transition-all">
                 Séminaires et soirées d&apos;entreprise <Icon icon="solar:arrow-right-linear" width={18} />
               </Link>
-              <Link prefetch={false} href="/animations-evenementielles/belfort" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all">
+              <Link prefetch={false} href="/animations-evenementielles/belfort" className="bouton-2 inline-flex items-center gap-2 px-6 py-3 rounded-full transition-all">
                 Animations à Belfort <Icon icon="solar:arrow-right-linear" width={18} />
               </Link>
             </div>
@@ -646,10 +645,10 @@ export default async function Operation103CreditMutuelPage() {
 
         {/* Autres réalisations */}
         {projets.length > 0 && (
-          <section className="py-24 px-6 bg-zinc-900/30">
+          <section className="s-blanc py-24 px-6">
             <div className="max-w-7xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-12">
-                D&apos;autres journées <span className="gradient-text">d&apos;équipe</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-12">
+                D&apos;autres journées <span className="titre-couleur">d&apos;équipe</span>
               </h2>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {projets.map((projet, index) => (
@@ -663,17 +662,17 @@ export default async function Operation103CreditMutuelPage() {
         {/* FAQ */}
         <section className="py-24 px-6">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-12 text-center">
-              Questions <span className="gradient-text">fréquentes</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-encre mb-12 text-center">
+              Questions <span className="titre-couleur">fréquentes</span>
             </h2>
             <div className="space-y-4">
               {faqs.map((faq) => (
-                <details key={faq.question} className="group rounded-2xl bg-zinc-900/50 border border-white/10 overflow-hidden">
-                  <summary className="flex items-center justify-between cursor-pointer p-6 text-white font-medium hover:bg-white/5 transition-colors">
-                    <span className="pr-4">{faq.question}</span>
-                    <Icon icon="solar:alt-arrow-down-linear" className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-zinc-500" width={20} />
+                <details key={faq.question} className="group rounded-2xl carte overflow-hidden">
+                  <summary className="flex items-center justify-between cursor-pointer p-6 text-encre font-medium hover:bg-voile transition-colors">
+                    <span className="pr-4">{insecable(faq.question)}</span>
+                    <Icon icon="solar:alt-arrow-down-linear" className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-encre-2" width={20} />
                   </summary>
-                  <div className="px-6 pb-6 text-zinc-400 leading-relaxed">{faq.answer}</div>
+                  <div className="px-6 pb-6 text-encre-2 leading-relaxed">{faq.answer}</div>
                 </details>
               ))}
             </div>
@@ -681,22 +680,22 @@ export default async function Operation103CreditMutuelPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-24 px-6 border-t border-white/5">
+        <section className="s-moutarde py-24 px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Votre équipe est <span className="gradient-text">la prochaine cible</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+              Votre équipe est <span className="titre-couleur">la prochaine cible</span>
             </h2>
-            <p className="text-zinc-400 mb-8 max-w-2xl mx-auto">
+            <p className="text-encre-2 mb-8 max-w-2xl mx-auto">
               Séminaire, journée de cohésion, fête de fin d&apos;année : dites-nous combien vous serez, où et quand. On
               revient avec une histoire et un prix.
             </p>
-            <p className="text-sm text-zinc-500 mb-8">Merci au Crédit Mutuel Belfort Sud pour sa confiance. Et pour les poèmes.</p>
+            <p className="text-sm text-encre-2 mb-8">Merci au Crédit Mutuel Belfort Sud pour sa confiance. Et pour les poèmes.</p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link prefetch={false} href="/contact" className="group px-10 py-5 rounded-full gradient-bg font-semibold text-lg text-white hover:shadow-xl hover:shadow-[#7928ca]/30 transition-all duration-300 inline-flex items-center">
+              <Link prefetch={false} href="/contact" className="group px-10 py-5 rounded-full bouton font-semibold text-lg transition-all duration-300 inline-flex items-center">
                 Lancer votre opération
                 <Icon icon="solar:arrow-right-linear" className="ml-3 group-hover:translate-x-2 transition-transform" width={24} />
               </Link>
-              <Link prefetch={false} href="/rendez-vous" className="px-10 py-5 rounded-full bg-white/5 border border-white/10 font-semibold text-lg text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center">
+              <Link prefetch={false} href="/rendez-vous" className="bouton-2 px-10 py-5 rounded-full font-semibold text-lg transition-all duration-300 inline-flex items-center">
                 <Icon icon="solar:calendar-linear" className="mr-3" width={24} />
                 Réserver un créneau
               </Link>

@@ -1,10 +1,10 @@
 import { Fragment } from 'react';
+import { couleurEtiquette } from '@/lib/couleurs';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import { getProjets, getHomepageData } from '@/lib/api';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
-import AmbientBackground from '@/components/AmbientBackground';
 
 export const revalidate = 300;
 
@@ -27,16 +27,15 @@ export default async function RealisationsPage({ searchParams }: { searchParams:
 
   return (
     <>
-      <AmbientBackground />
       <NavbarServer />
 
       <main className="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-16">
         {/* Header */}
         <div className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Nos <span className="gradient-text">réalisations</span>
+          <h1 className="text-4xl md:text-5xl font-bold text-encre mb-4">
+            Nos <span className="titre-couleur">réalisations</span>
           </h1>
-          <p className="text-zinc-400 text-lg max-w-2xl">
+          <p className="text-encre-2 text-lg max-w-2xl">
             Chaque projet est une histoire unique. Découvrez comment nous transformons les idées en expériences mémorables.
           </p>
         </div>
@@ -48,8 +47,8 @@ export default async function RealisationsPage({ searchParams }: { searchParams:
             href="/realisations"
             className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
               !activeCategory
-                ? 'bg-gradient-to-r from-[#ff2d55] via-[#7928ca] to-[#00d4ff] text-white'
-                : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700 hover:text-white'
+                ? 'pave'
+                : 'bg-voile text-encre-2 hover:bg-voile hover:text-encre'
             }`}
           >
             Tous
@@ -61,13 +60,13 @@ export default async function RealisationsPage({ searchParams }: { searchParams:
               href={`/realisations?category=${cat.slug}`}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                 activeCategory === cat.slug
-                  ? 'text-white'
-                  : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700 hover:text-white'
+                  ? 'font-semibold'
+                  : 'bg-voile text-encre-2 hover:bg-voile hover:text-encre'
               }`}
-              style={activeCategory === cat.slug ? { backgroundColor: cat.color } : {}}
+              style={activeCategory === cat.slug ? couleurEtiquette(cat.color) : {}}
             >
               {cat.name}
-              {cat.count ? <span className="ml-2 text-zinc-500">({cat.count})</span> : null}
+              {cat.count ? <span className="ml-2 opacity-75">({cat.count})</span> : null}
             </Link>
           ))}
         </div>
@@ -83,17 +82,17 @@ export default async function RealisationsPage({ searchParams }: { searchParams:
             <Fragment key={projet.slug}>
             {showYear && (
               <div className="col-span-full flex items-center gap-4 pt-4 first:pt-0">
-                <span className="text-3xl md:text-4xl font-bold gradient-text">{year ?? 'Sans date'}</span>
-                <span className="h-px flex-1 bg-zinc-800" aria-hidden="true" />
+                <span className="text-3xl md:text-4xl font-bold titre-couleur">{year ?? 'Sans date'}</span>
+                <span className="h-px flex-1 bg-voile" aria-hidden="true" />
               </div>
             )}
             <Link
               prefetch={false}
               href={`/realisations/${projet.slug}`}
-              className="group bento-card rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 hover:border-zinc-700"
+              className="group bento-card rounded-2xl overflow-hidden carte"
             >
               {/* Image */}
-              <div className="aspect-video bg-gradient-to-br from-zinc-800 to-zinc-900 relative overflow-hidden">
+              <div className="aspect-video bg-voile relative overflow-hidden">
                 {projet.image?.url ? (
                   <img
                     src={projet.image.url}
@@ -104,7 +103,7 @@ export default async function RealisationsPage({ searchParams }: { searchParams:
                   <>
                     <div className="absolute inset-0 bg-grid opacity-30"></div>
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <Icon icon="solar:gallery-wide-linear" className="text-zinc-700" width={48} />
+                      <Icon icon="solar:gallery-wide-linear" className="text-encre-3" width={48} />
                     </div>
                   </>
                 )}
@@ -112,7 +111,7 @@ export default async function RealisationsPage({ searchParams }: { searchParams:
                 {projet.category && (
                   <div
                     className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-medium backdrop-blur-sm"
-                    style={{ backgroundColor: `${projet.category.color}40`, color: projet.category.color }}
+                    style={couleurEtiquette(projet.category.color)}
                   >
                     {projet.category.name}
                   </div>
@@ -121,13 +120,13 @@ export default async function RealisationsPage({ searchParams }: { searchParams:
 
               {/* Content */}
               <div className="p-6">
-                <h2 className="text-xl font-semibold text-white mb-2 group-hover:text-[#7928ca] transition-colors">
+                <h2 className="text-xl font-semibold text-encre mb-2 group-hover:text-accent-2 transition-colors">
                   {projet.title}
                 </h2>
-                <p className="text-zinc-500 text-sm mb-4 line-clamp-2">{projet.excerpt}</p>
+                <p className="text-encre-2 text-sm mb-4 line-clamp-2">{projet.excerpt}</p>
 
                 <div className="flex items-center justify-between text-sm">
-                  <div className="flex items-center gap-4 text-zinc-500">
+                  <div className="flex items-center gap-4 text-encre-2">
                     {projet.location && (
                       <span className="flex items-center gap-1">
                         <Icon icon="solar:map-point-linear" width={16} />
@@ -141,7 +140,7 @@ export default async function RealisationsPage({ searchParams }: { searchParams:
                       </span>
                     )}
                   </div>
-                  <span className="text-[#7928ca] group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                  <span className="text-accent-2 group-hover:translate-x-1 transition-transform flex items-center gap-1">
                     Voir <Icon icon="solar:arrow-right-linear" width={16} />
                   </span>
                 </div>
@@ -154,8 +153,8 @@ export default async function RealisationsPage({ searchParams }: { searchParams:
 
         {projets.length === 0 && (
           <div className="text-center py-16">
-            <Icon icon="solar:folder-open-linear" className="text-zinc-700 mx-auto mb-4" width={64} />
-            <p className="text-zinc-500">Aucun projet pour le moment</p>
+            <Icon icon="solar:folder-open-linear" className="text-encre-3 mx-auto mb-4" width={64} />
+            <p className="text-encre-2">Aucun projet pour le moment</p>
           </div>
         )}
       </main>

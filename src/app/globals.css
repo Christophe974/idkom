@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./noel.css";
 @import "./mariage.css";
+@import "./marque-2027.css";
 
 @theme inline {
   --color-brand-pink: #ff2d55;

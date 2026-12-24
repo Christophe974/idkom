@@ -4,7 +4,6 @@ import { Icon } from '@iconify/react';
 import { getHomepageData } from '@/lib/api';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
-import AmbientBackground from '@/components/AmbientBackground';
 
 export const metadata: Metadata = {
   title: 'Mentions légales',
@@ -19,18 +18,17 @@ export default async function MentionsLegalesPage() {
 
   return (
     <>
-      <AmbientBackground />
       <NavbarServer />
 
       <main className="relative z-10 max-w-4xl mx-auto px-6 pt-28 pb-16">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-zinc-500 mb-8">
-          <Link prefetch={false} href="/" className="hover:text-white transition-colors">Accueil</Link>
+        <nav className="flex items-center gap-2 text-sm text-encre-2 mb-8">
+          <Link prefetch={false} href="/" className="hover:text-encre transition-colors">Accueil</Link>
           <Icon icon="solar:arrow-right-linear" width={14} />
-          <span className="text-zinc-300">Mentions légales</span>
+          <span className="text-encre">Mentions légales</span>
         </nav>
 
-        <h1 className="text-4xl md:text-5xl font-bold text-white mb-8">
+        <h1 className="text-4xl md:text-5xl font-bold text-encre mb-8">
           Mentions légales
         </h1>
 
@@ -38,37 +36,37 @@ export default async function MentionsLegalesPage() {
 
           {/* Éditeur du site */}
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4 flex items-center gap-3">
-              <Icon icon="solar:buildings-2-linear" className="text-[#7928ca]" width={28} />
+            <h2 className="text-2xl font-semibold text-encre mb-4 flex items-center gap-3">
+              <Icon icon="solar:buildings-2-linear" className="text-accent-2" width={28} />
               Éditeur du site
             </h2>
-            <div className="bg-zinc-900/50 rounded-2xl p-6 border border-white/10">
-              <p className="text-zinc-300 mb-4">
-                Le site <strong className="text-white">www.idkom.fr</strong> est édité par :
+            <div className="carte rounded-2xl p-6">
+              <p className="text-encre mb-4">
+                Le site <strong className="text-encre">www.idkom.fr</strong> est édité par :
               </p>
-              <ul className="space-y-2 text-zinc-400">
-                <li><strong className="text-zinc-200">Raison sociale :</strong> iDkom SARL</li>
-                <li><strong className="text-zinc-200">Forme juridique :</strong> Société à Responsabilité Limitée (SARL)</li>
-                <li><strong className="text-zinc-200">Capital social :</strong> 60 000 €</li>
-                <li><strong className="text-zinc-200">Siège social :</strong> {homeData.site.address || '[Adresse à compléter]'}</li>
-                <li><strong className="text-zinc-200">SIRET :</strong> 488 498 361 00044</li>
-                <li><strong className="text-zinc-200">RCS :</strong> Vesoul B 488 498 361</li>
-                <li><strong className="text-zinc-200">N° TVA intracommunautaire :</strong> FR 83 488498361</li>
-                <li><strong className="text-zinc-200">Téléphone :</strong> {homeData.site.phone || '[À compléter]'}</li>
-                <li><strong className="text-zinc-200">Email :</strong> {homeData.site.email || '[À compléter]'}</li>
+              <ul className="space-y-2 text-encre-2">
+                <li><strong className="text-encre">Raison sociale :</strong> iDkom SARL</li>
+                <li><strong className="text-encre">Forme juridique :</strong> Société à Responsabilité Limitée (SARL)</li>
+                <li><strong className="text-encre">Capital social :</strong> 60 000 €</li>
+                <li><strong className="text-encre">Siège social :</strong> {homeData.site.address || '[Adresse à compléter]'}</li>
+                <li><strong className="text-encre">SIRET :</strong> 488 498 361 00044</li>
+                <li><strong className="text-encre">RCS :</strong> Vesoul B 488 498 361</li>
+                <li><strong className="text-encre">N° TVA intracommunautaire :</strong> FR 83 488498361</li>
+                <li><strong className="text-encre">Téléphone :</strong> {homeData.site.phone || '[À compléter]'}</li>
+                <li><strong className="text-encre">Email :</strong> {homeData.site.email || '[À compléter]'}</li>
               </ul>
             </div>
           </section>
 
           {/* Directeur de publication */}
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4 flex items-center gap-3">
-              <Icon icon="solar:user-check-rounded-linear" className="text-[#ff2d55]" width={28} />
+            <h2 className="text-2xl font-semibold text-encre mb-4 flex items-center gap-3">
+              <Icon icon="solar:user-check-rounded-linear" className="text-accent" width={28} />
               Directeur de la publication
             </h2>
-            <div className="bg-zinc-900/50 rounded-2xl p-6 border border-white/10">
-              <p className="text-zinc-300">
-                Le directeur de la publication est <strong className="text-white">Christophe Bracchini</strong>,
+            <div className="carte rounded-2xl p-6">
+              <p className="text-encre">
+                Le directeur de la publication est <strong className="text-encre">Christophe Bracchini</strong>,
                 en qualité de Gérant de la société iDkom SARL.
               </p>
             </div>
@@ -76,27 +74,27 @@ export default async function MentionsLegalesPage() {
 
           {/* Hébergement */}
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4 flex items-center gap-3">
-              <Icon icon="solar:server-linear" className="text-[#00d4ff]" width={28} />
+            <h2 className="text-2xl font-semibold text-encre mb-4 flex items-center gap-3">
+              <Icon icon="solar:server-linear" className="text-accent-3" width={28} />
               Hébergement
             </h2>
-            <div className="bg-zinc-900/50 rounded-2xl p-6 border border-white/10 space-y-4">
+            <div className="carte rounded-2xl p-6 space-y-4">
               <div>
-                <p className="text-zinc-200 font-medium mb-2">Site web (Frontend) :</p>
-                <ul className="text-zinc-400 space-y-1 ml-4">
-                  <li><strong className="text-zinc-300">Vercel Inc.</strong></li>
+                <p className="text-encre font-medium mb-2">Site web (Frontend) :</p>
+                <ul className="text-encre-2 space-y-1 ml-4">
+                  <li><strong className="text-encre">Vercel Inc.</strong></li>
                   <li>440 N Barranca Ave #4133</li>
                   <li>Covina, CA 91723, États-Unis</li>
-                  <li>Site : <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="text-[#00d4ff] hover:underline">vercel.com</a></li>
+                  <li>Site : <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="text-accent-3 hover:underline">vercel.com</a></li>
                 </ul>
               </div>
               <div>
-                <p className="text-zinc-200 font-medium mb-2">API et base de données (Backend) :</p>
-                <ul className="text-zinc-400 space-y-1 ml-4">
-                  <li><strong className="text-zinc-300">OVH SAS</strong></li>
+                <p className="text-encre font-medium mb-2">API et base de données (Backend) :</p>
+                <ul className="text-encre-2 space-y-1 ml-4">
+                  <li><strong className="text-encre">OVH SAS</strong></li>
                   <li>2 rue Kellermann</li>
                   <li>59100 Roubaix, France</li>
-                  <li>Site : <a href="https://www.ovhcloud.com" target="_blank" rel="noopener noreferrer" className="text-[#00d4ff] hover:underline">ovhcloud.com</a></li>
+                  <li>Site : <a href="https://www.ovhcloud.com" target="_blank" rel="noopener noreferrer" className="text-accent-3 hover:underline">ovhcloud.com</a></li>
                 </ul>
               </div>
             </div>
@@ -104,22 +102,22 @@ export default async function MentionsLegalesPage() {
 
           {/* Propriété intellectuelle */}
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4 flex items-center gap-3">
-              <Icon icon="solar:copyright-linear" className="text-[#7928ca]" width={28} />
+            <h2 className="text-2xl font-semibold text-encre mb-4 flex items-center gap-3">
+              <Icon icon="solar:copyright-linear" className="text-accent-2" width={28} />
               Propriété intellectuelle
             </h2>
-            <div className="bg-zinc-900/50 rounded-2xl p-6 border border-white/10">
-              <p className="text-zinc-300 leading-relaxed">
+            <div className="carte rounded-2xl p-6">
+              <p className="text-encre leading-relaxed">
                 L&apos;ensemble du contenu de ce site (textes, images, vidéos, logos, icônes, sons, logiciels, etc.)
-                est la propriété exclusive de <strong className="text-white">iDkom SARL</strong> ou de ses partenaires
+                est la propriété exclusive de <strong className="text-encre">iDkom SARL</strong> ou de ses partenaires
                 et est protégé par les lois françaises et internationales relatives à la propriété intellectuelle.
               </p>
-              <p className="text-zinc-300 leading-relaxed mt-4">
+              <p className="text-encre leading-relaxed mt-4">
                 Toute reproduction, représentation, modification, publication, adaptation de tout ou partie des éléments
                 du site, quel que soit le moyen ou le procédé utilisé, est interdite, sauf autorisation écrite préalable
                 de iDkom SARL.
               </p>
-              <p className="text-zinc-300 leading-relaxed mt-4">
+              <p className="text-encre leading-relaxed mt-4">
                 Toute exploitation non autorisée du site ou de son contenu sera considérée comme constitutive d&apos;une
                 contrefaçon et poursuivie conformément aux dispositions des articles L.335-2 et suivants du Code de
                 la Propriété Intellectuelle.
@@ -129,16 +127,16 @@ export default async function MentionsLegalesPage() {
 
           {/* Protection des données personnelles */}
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4 flex items-center gap-3">
-              <Icon icon="solar:shield-check-linear" className="text-[#ff2d55]" width={28} />
+            <h2 className="text-2xl font-semibold text-encre mb-4 flex items-center gap-3">
+              <Icon icon="solar:shield-check-linear" className="text-accent" width={28} />
               Protection des données personnelles (RGPD)
             </h2>
-            <div className="bg-zinc-900/50 rounded-2xl p-6 border border-white/10 space-y-4">
-              <p className="text-zinc-300 leading-relaxed">
+            <div className="carte rounded-2xl p-6 space-y-4">
+              <p className="text-encre leading-relaxed">
                 Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi Informatique et
                 Libertés du 6 janvier 1978 modifiée, vous disposez des droits suivants concernant vos données personnelles :
               </p>
-              <ul className="text-zinc-400 space-y-2 ml-4">
+              <ul className="text-encre-2 space-y-2 ml-4">
                 <li>• Droit d&apos;accès à vos données</li>
                 <li>• Droit de rectification</li>
                 <li>• Droit à l&apos;effacement (&quot;droit à l&apos;oubli&quot;)</li>
@@ -146,42 +144,42 @@ export default async function MentionsLegalesPage() {
                 <li>• Droit à la portabilité des données</li>
                 <li>• Droit d&apos;opposition</li>
               </ul>
-              <p className="text-zinc-300 leading-relaxed mt-4">
-                <strong className="text-white">Responsable du traitement :</strong> iDkom SARL<br />
+              <p className="text-encre leading-relaxed mt-4">
+                <strong className="text-encre">Responsable du traitement :</strong> iDkom SARL<br />
                 Pour exercer vos droits ou pour toute question relative à vos données personnelles, vous pouvez
                 nous contacter :
               </p>
-              <ul className="text-zinc-400 space-y-1 ml-4">
-                <li>• Par email : <a href={`mailto:${homeData.site.email}`} className="text-[#00d4ff] hover:underline">{homeData.site.email || 'contact@idkom.fr'}</a></li>
+              <ul className="text-encre-2 space-y-1 ml-4">
+                <li>• Par email : <a href={`mailto:${homeData.site.email}`} className="text-accent-3 hover:underline">{homeData.site.email || 'contact@idkom.fr'}</a></li>
                 <li>• Par courrier : iDkom SARL - {homeData.site.address || '[Adresse]'}</li>
               </ul>
-              <p className="text-zinc-300 leading-relaxed mt-4">
+              <p className="text-encre leading-relaxed mt-4">
                 Vous disposez également du droit d&apos;introduire une réclamation auprès de la CNIL
-                (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" className="text-[#00d4ff] hover:underline">www.cnil.fr</a>).
+                (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" className="text-accent-3 hover:underline">www.cnil.fr</a>).
               </p>
             </div>
           </section>
 
           {/* Cookies */}
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4 flex items-center gap-3">
-              <Icon icon="solar:cookie-linear" className="text-[#00d4ff]" width={28} />
+            <h2 className="text-2xl font-semibold text-encre mb-4 flex items-center gap-3">
+              <Icon icon="solar:cookie-linear" className="text-accent-3" width={28} />
               Cookies
             </h2>
-            <div className="bg-zinc-900/50 rounded-2xl p-6 border border-white/10">
-              <p className="text-zinc-300 leading-relaxed">
-                Le site <strong className="text-white">www.idkom.fr</strong> peut utiliser des cookies pour améliorer
+            <div className="carte rounded-2xl p-6">
+              <p className="text-encre leading-relaxed">
+                Le site <strong className="text-encre">www.idkom.fr</strong> peut utiliser des cookies pour améliorer
                 l&apos;expérience utilisateur et mesurer l&apos;audience. Un cookie est un petit fichier texte stocké
                 sur votre terminal (ordinateur, tablette, smartphone) lors de votre visite.
               </p>
-              <p className="text-zinc-300 leading-relaxed mt-4">
-                <strong className="text-white">Types de cookies utilisés :</strong>
+              <p className="text-encre leading-relaxed mt-4">
+                <strong className="text-encre">Types de cookies utilisés :</strong>
               </p>
-              <ul className="text-zinc-400 space-y-2 ml-4 mt-2">
-                <li>• <strong className="text-zinc-300">Cookies techniques :</strong> nécessaires au fonctionnement du site</li>
-                <li>• <strong className="text-zinc-300">Cookies analytiques :</strong> pour mesurer l&apos;audience (anonymisés)</li>
+              <ul className="text-encre-2 space-y-2 ml-4 mt-2">
+                <li>• <strong className="text-encre">Cookies techniques :</strong> nécessaires au fonctionnement du site</li>
+                <li>• <strong className="text-encre">Cookies analytiques :</strong> pour mesurer l&apos;audience (anonymisés)</li>
               </ul>
-              <p className="text-zinc-300 leading-relaxed mt-4">
+              <p className="text-encre leading-relaxed mt-4">
                 Vous pouvez gérer vos préférences de cookies via les paramètres de votre navigateur.
               </p>
             </div>
@@ -189,17 +187,17 @@ export default async function MentionsLegalesPage() {
 
           {/* Limitation de responsabilité */}
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4 flex items-center gap-3">
-              <Icon icon="solar:danger-triangle-linear" className="text-[#7928ca]" width={28} />
+            <h2 className="text-2xl font-semibold text-encre mb-4 flex items-center gap-3">
+              <Icon icon="solar:danger-triangle-linear" className="text-accent-2" width={28} />
               Limitation de responsabilité
             </h2>
-            <div className="bg-zinc-900/50 rounded-2xl p-6 border border-white/10">
-              <p className="text-zinc-300 leading-relaxed">
+            <div className="carte rounded-2xl p-6">
+              <p className="text-encre leading-relaxed">
                 iDkom SARL s&apos;efforce d&apos;assurer l&apos;exactitude et la mise à jour des informations
                 diffusées sur ce site. Toutefois, iDkom SARL ne peut garantir l&apos;exactitude, la précision
                 ou l&apos;exhaustivité des informations mises à disposition sur ce site.
               </p>
-              <p className="text-zinc-300 leading-relaxed mt-4">
+              <p className="text-encre leading-relaxed mt-4">
                 iDkom SARL décline toute responsabilité pour toute imprécision, inexactitude ou omission
                 portant sur des informations disponibles sur ce site, ainsi que pour tous dommages résultant
                 d&apos;une intrusion frauduleuse d&apos;un tiers.
@@ -209,16 +207,16 @@ export default async function MentionsLegalesPage() {
 
           {/* Liens hypertextes */}
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4 flex items-center gap-3">
-              <Icon icon="solar:link-round-linear" className="text-[#ff2d55]" width={28} />
+            <h2 className="text-2xl font-semibold text-encre mb-4 flex items-center gap-3">
+              <Icon icon="solar:link-round-linear" className="text-accent" width={28} />
               Liens hypertextes
             </h2>
-            <div className="bg-zinc-900/50 rounded-2xl p-6 border border-white/10">
-              <p className="text-zinc-300 leading-relaxed">
+            <div className="carte rounded-2xl p-6">
+              <p className="text-encre leading-relaxed">
                 Le site peut contenir des liens hypertextes vers d&apos;autres sites. iDkom SARL n&apos;exerce
                 aucun contrôle sur ces sites et décline toute responsabilité quant à leur contenu.
               </p>
-              <p className="text-zinc-300 leading-relaxed mt-4">
+              <p className="text-encre leading-relaxed mt-4">
                 La création de liens hypertextes vers le site www.idkom.fr est soumise à l&apos;accord préalable
                 et écrit de iDkom SARL.
               </p>
@@ -227,12 +225,12 @@ export default async function MentionsLegalesPage() {
 
           {/* Droit applicable */}
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4 flex items-center gap-3">
-              <Icon icon="solar:scale-linear" className="text-[#00d4ff]" width={28} />
+            <h2 className="text-2xl font-semibold text-encre mb-4 flex items-center gap-3">
+              <Icon icon="solar:scale-linear" className="text-accent-3" width={28} />
               Droit applicable
             </h2>
-            <div className="bg-zinc-900/50 rounded-2xl p-6 border border-white/10">
-              <p className="text-zinc-300 leading-relaxed">
+            <div className="carte rounded-2xl p-6">
+              <p className="text-encre leading-relaxed">
                 Les présentes mentions légales sont régies par le droit français. En cas de litige, et après
                 échec de toute tentative de recherche d&apos;une solution amiable, les tribunaux français seront
                 seuls compétents.
@@ -241,8 +239,8 @@ export default async function MentionsLegalesPage() {
           </section>
 
           {/* Date de mise à jour */}
-          <section className="pt-8 border-t border-zinc-800">
-            <p className="text-zinc-500 text-sm">
+          <section className="pt-8 border-t border-trait">
+            <p className="text-encre-2 text-sm">
               Dernière mise à jour : {new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
             </p>
           </section>
@@ -250,11 +248,11 @@ export default async function MentionsLegalesPage() {
         </div>
 
         {/* Retour */}
-        <div className="mt-12 pt-8 border-t border-zinc-800">
+        <div className="mt-12 pt-8 border-t border-trait">
           <Link
             prefetch={false}
             href="/"
-            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
+            className="flex items-center gap-2 text-encre-2 hover:text-encre transition-colors"
           >
             <Icon icon="solar:arrow-left-linear" width={16} />
             Retour à l&apos;accueil

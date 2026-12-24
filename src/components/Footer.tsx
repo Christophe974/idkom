@@ -40,30 +40,31 @@ export default function Footer({ site, social, footerServices, footerLegal }: Fo
   const legal = footerLegal && footerLegal.length > 0 ? footerLegal : defaultLegal;
 
   return (
-    <footer className="relative z-10 border-t border-white/5 mt-24">
-      <div className="max-w-7xl mx-auto px-6 py-12">
+    <footer className="s-nuit relative z-10">
+      <div className="max-w-7xl mx-auto px-6 pt-16 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           {/* Logo & Description */}
           <div className="md:col-span-2">
             <Link prefetch={false} href="/" className="flex items-center mb-6">
               <Image
-                src="/images/logo-white.svg"
+                src="/images/logo-2027/logo-fond-sombre.svg"
                 alt={site?.name || 'iDkom'}
-                width={120}
-                height={38}
-                className="h-9 w-auto"
+                width={218}
+                height={70}
+                unoptimized
+                className="h-16 w-auto -ml-2"
               />
             </Link>
-            <p className="text-zinc-500 text-sm max-w-xs leading-relaxed">
+            <p className="text-encre-2 max-w-xs leading-relaxed">
               {site?.tagline || "L'Atelier Phygital"}. {site?.description || 'Stands BeMatrix, solutions digitales et événementiel pour les marques ambitieuses depuis 1994.'}
             </p>
-            <div className="flex gap-4 mt-6 text-zinc-500">
+            <div className="flex gap-4 mt-6 text-encre-2">
               {social?.facebook && (
                 <a
                   href={social.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-encre transition-colors"
                   aria-label="Facebook"
                 >
                   <FacebookIcon size={20} />
@@ -74,7 +75,7 @@ export default function Footer({ site, social, footerServices, footerLegal }: Fo
                   href={social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-encre transition-colors"
                   aria-label="Instagram"
                 >
                   <InstagramIcon size={20} />
@@ -85,7 +86,7 @@ export default function Footer({ site, social, footerServices, footerLegal }: Fo
                   href={social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-encre transition-colors"
                   aria-label="LinkedIn"
                 >
                   <LinkedInIcon size={20} />
@@ -96,11 +97,11 @@ export default function Footer({ site, social, footerServices, footerLegal }: Fo
 
           {/* Services */}
           <div>
-            <h4 className="text-white font-medium mb-4 text-sm">Savoir-faire</h4>
-            <ul className="space-y-2 text-sm text-zinc-500">
+            <h4 className="text-encre font-medium mb-4 text-xl">Savoir-faire</h4>
+            <ul className="space-y-2.5 text-encre-2">
               {services.map((item) => (
                 <li key={item.url}>
-                  <Link prefetch={false} href={item.url} className="hover:text-white transition-colors">
+                  <Link prefetch={false} href={item.url} className="hover:text-encre transition-colors">
                     {item.label}
                   </Link>
                 </li>
@@ -110,11 +111,11 @@ export default function Footer({ site, social, footerServices, footerLegal }: Fo
 
           {/* Legal */}
           <div>
-            <h4 className="text-white font-medium mb-4 text-sm">Légal</h4>
-            <ul className="space-y-2 text-sm text-zinc-500">
+            <h4 className="text-encre font-medium mb-4 text-xl">Légal</h4>
+            <ul className="space-y-2.5 text-encre-2">
               {legal.map((item) => (
                 <li key={item.url}>
-                  <Link prefetch={false} href={item.url} className="hover:text-white transition-colors">
+                  <Link prefetch={false} href={item.url} className="hover:text-encre transition-colors">
                     {item.label}
                   </Link>
                 </li>
@@ -124,7 +125,7 @@ export default function Footer({ site, social, footerServices, footerLegal }: Fo
         </div>
 
         {/* Bottom */}
-        <div className="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-xs text-zinc-500">
+        <div className="mt-12 pt-8 border-t border-trait flex flex-col md:flex-row justify-between items-center text-xs text-encre-2">
           <p>© {new Date().getFullYear()} {site?.name || 'iDkom'} — {site?.tagline || "L'Atelier Phygital"}. Tous droits réservés.</p>
           <p className="mt-2 md:mt-0">{site?.address || 'Franche-Comté, France'} 🇫🇷</p>
         </div>

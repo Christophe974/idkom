@@ -54,8 +54,8 @@ export default function BookingTimeSlots({ date, onSelectTime, selectedTime, onB
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-12 gap-3">
-        <Icon icon="solar:spinner-bold" className="animate-spin text-[#7928ca]" width={32} />
-        <p className="text-zinc-500 text-sm">Chargement des créneaux...</p>
+        <Icon icon="solar:spinner-bold" className="animate-spin text-accent-2" width={32} />
+        <p className="text-encre-2 text-sm">Chargement des créneaux...</p>
       </div>
     );
   }
@@ -63,8 +63,8 @@ export default function BookingTimeSlots({ date, onSelectTime, selectedTime, onB
   if (error) {
     return (
       <div className="text-center py-12">
-        <p className="text-red-400 mb-4">{error}</p>
-        <button type="button" onClick={onBack} className="text-[#7928ca] hover:text-white transition-colors text-sm">
+        <p className="text-accent mb-4">{error}</p>
+        <button type="button" onClick={onBack} className="text-accent-2 hover:text-encre transition-colors text-sm">
           ← Choisir une autre date
         </button>
       </div>
@@ -78,13 +78,13 @@ export default function BookingTimeSlots({ date, onSelectTime, selectedTime, onB
       {/* Date sélectionnée */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <p className="text-white font-semibold text-lg">{formatDateFr(date)}</p>
-          <p className="text-zinc-500 text-sm">{availableCount} créneau{availableCount > 1 ? 'x' : ''} disponible{availableCount > 1 ? 's' : ''}</p>
+          <p className="text-encre font-semibold text-lg">{formatDateFr(date)}</p>
+          <p className="text-encre-2 text-sm">{availableCount} créneau{availableCount > 1 ? 'x' : ''} disponible{availableCount > 1 ? 's' : ''}</p>
         </div>
         <button
           type="button"
           onClick={onBack}
-          className="text-sm text-zinc-400 hover:text-white transition-colors flex items-center gap-1"
+          className="text-sm text-encre-2 hover:text-encre transition-colors flex items-center gap-1"
         >
           <Icon icon="solar:alt-arrow-left-linear" width={16} />
           Autre date
@@ -93,9 +93,9 @@ export default function BookingTimeSlots({ date, onSelectTime, selectedTime, onB
 
       {availableCount === 0 ? (
         <div className="text-center py-8">
-          <Icon icon="solar:calendar-minimalistic-linear" className="text-zinc-600 mx-auto mb-3" width={40} />
-          <p className="text-zinc-500">Aucun créneau disponible pour cette date.</p>
-          <button type="button" onClick={onBack} className="mt-4 text-[#7928ca] hover:text-white transition-colors text-sm">
+          <Icon icon="solar:calendar-minimalistic-linear" className="text-encre-3 mx-auto mb-3" width={40} />
+          <p className="text-encre-2">Aucun créneau disponible pour cette date.</p>
+          <button type="button" onClick={onBack} className="mt-4 text-accent-2 hover:text-encre transition-colors text-sm">
             Choisir une autre date
           </button>
         </div>
@@ -104,7 +104,7 @@ export default function BookingTimeSlots({ date, onSelectTime, selectedTime, onB
           {/* Matin */}
           {morningSlots.length > 0 && (
             <div>
-              <p className="text-zinc-500 text-xs font-medium uppercase tracking-wider mb-3">
+              <p className="text-encre-2 text-xs font-medium uppercase tracking-wider mb-3">
                 <Icon icon="solar:sun-linear" width={14} className="inline-block mr-1" />
                 Matin
               </p>
@@ -124,7 +124,7 @@ export default function BookingTimeSlots({ date, onSelectTime, selectedTime, onB
           {/* Après-midi */}
           {afternoonSlots.length > 0 && (
             <div>
-              <p className="text-zinc-500 text-xs font-medium uppercase tracking-wider mb-3">
+              <p className="text-encre-2 text-xs font-medium uppercase tracking-wider mb-3">
                 <Icon icon="solar:moon-linear" width={14} className="inline-block mr-1" />
                 Après-midi
               </p>
@@ -150,11 +150,11 @@ function SlotButton({ slot, isSelected, onClick }: { slot: TimeSlot; isSelected:
   let className = 'py-3 px-2 rounded-lg text-sm font-medium text-center transition-all ';
 
   if (isSelected) {
-    className += 'bg-gradient-to-r from-[#ff2d55] to-[#7928ca] text-white shadow-lg shadow-[#7928ca]/20';
+    className += 'pave';
   } else if (slot.available) {
-    className += 'bg-zinc-800 border border-zinc-700 text-white hover:border-[#7928ca] cursor-pointer';
+    className += 'bg-voile border border-trait text-encre hover:border-aubergine cursor-pointer';
   } else {
-    className += 'bg-zinc-900 text-zinc-600 cursor-not-allowed opacity-50 line-through';
+    className += 'bg-voile text-encre-3 cursor-not-allowed opacity-50 line-through';
   }
 
   return (

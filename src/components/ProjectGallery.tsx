@@ -57,18 +57,18 @@ export default function ProjectGallery({ images }: ProjectGalleryProps) {
 
   const lightbox = isOpen ? (
     <div
-      className="fixed inset-0 bg-black/95 backdrop-blur-md flex items-center justify-center"
+      className="fixed inset-0 nuit bg-nuit/95 backdrop-blur-md flex items-center justify-center"
       style={{ zIndex: 99999 }}
       onClick={closeLightbox}
     >
       {/* Bouton fermer */}
       <button
         onClick={closeLightbox}
-        className="absolute top-4 right-4 flex items-center gap-2 px-4 py-2 bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 hover:text-white rounded-full transition-colors backdrop-blur-sm"
+        className="absolute top-4 right-4 flex items-center gap-2 px-4 py-2 bg-voile hover:bg-voile text-encre hover:text-encre rounded-full transition-colors backdrop-blur-sm"
       >
         <Icon icon="solar:close-circle-linear" width={20} />
         <span className="text-sm font-medium">Fermer</span>
-        <kbd className="text-xs text-zinc-500 ml-1 px-1.5 py-0.5 bg-zinc-900 rounded">Esc</kbd>
+        <kbd className="text-xs text-encre-2 ml-1 px-1.5 py-0.5 bg-voile rounded">Esc</kbd>
       </button>
 
       {/* Navigation */}
@@ -76,13 +76,13 @@ export default function ProjectGallery({ images }: ProjectGalleryProps) {
         <>
           <button
             onClick={(e) => { e.stopPropagation(); goPrev(); }}
-            className="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-zinc-800/60 hover:bg-zinc-700 text-zinc-300 hover:text-white rounded-full transition-colors backdrop-blur-sm"
+            className="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-voile hover:bg-voile text-encre hover:text-encre rounded-full transition-colors backdrop-blur-sm"
           >
             <Icon icon="solar:arrow-left-linear" width={24} />
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); goNext(); }}
-            className="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-zinc-800/60 hover:bg-zinc-700 text-zinc-300 hover:text-white rounded-full transition-colors backdrop-blur-sm"
+            className="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-voile hover:bg-voile text-encre hover:text-encre rounded-full transition-colors backdrop-blur-sm"
           >
             <Icon icon="solar:arrow-right-linear" width={24} />
           </button>
@@ -99,11 +99,11 @@ export default function ProjectGallery({ images }: ProjectGalleryProps) {
 
       {/* Compteur */}
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-4">
-        <span className="text-zinc-400 text-sm">
+        <span className="text-encre-2 text-sm">
           {lightboxIndex + 1} / {images.length}
         </span>
         {images.length > 1 && (
-          <span className="text-zinc-600 text-xs flex items-center gap-1">
+          <span className="text-encre-3 text-xs flex items-center gap-1">
             <Icon icon="solar:arrow-left-linear" width={12} />
             <Icon icon="solar:arrow-right-linear" width={12} />
             pour naviguer
@@ -121,18 +121,18 @@ export default function ProjectGallery({ images }: ProjectGalleryProps) {
           <button
             key={i}
             onClick={() => setLightboxIndex(i)}
-            className="group aspect-video rounded-xl overflow-hidden bg-zinc-900 border border-zinc-800 hover:border-[#7928ca]/50 transition-all duration-300 relative"
+            className="group aspect-video rounded-xl overflow-hidden carte hover:border-aubergine/50 transition-all duration-300 relative"
           >
             <img
               src={img.url}
               alt={img.alt || `Photo ${i + 1}`}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
-            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
+            <div className="absolute inset-0 nuit bg-nuit/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
               <Icon
                 icon="solar:magnifer-linear"
                 width={24}
-                className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                className="text-encre opacity-0 group-hover:opacity-100 transition-opacity duration-300"
               />
             </div>
           </button>

@@ -4,7 +4,6 @@ import Image from 'next/image';
 import { Icon } from '@iconify/react';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
-import AmbientBackground from '@/components/AmbientBackground';
 import Counter from '@/components/Counter';
 import PorteCleRealisations from '@/components/PorteCleRealisations';
 import MachineArt, { HeroStage, type MachineKind } from '@/components/machines/MachineArt';
@@ -64,7 +63,7 @@ const machines: Machine[] = [
     count: '× 2',
     family: 'Impression 3D',
     kind: 'u1',
-    color: '#ff2d55',
+    color: '#e8442e',
     pitch:
       "Quatre têtes, quatre couleurs dans la même pièce. Ce sont elles qui tournent la nuit pendant qu'on dort.",
     uses: ['Porte-clés à vos couleurs', 'Décors de buffet', "Pièces d'atelier sur mesure"],
@@ -74,7 +73,7 @@ const machines: Machine[] = [
     name: 'Bambu Lab A1 + AMS lite',
     family: 'Impression 3D',
     kind: 'a1',
-    color: '#ff2d55',
+    color: '#e8442e',
     pitch:
       "La troisième imprimante, celle qu'on lance quand les deux autres sont prises. Quatre bobines, des couleurs franches.",
     uses: ["Accessoires de jeu et d'escape game", 'Petites séries', 'Prototypes du jour'],
@@ -84,7 +83,7 @@ const machines: Machine[] = [
     name: 'xTool F2 Ultra UV',
     family: 'Laser',
     kind: 'f2',
-    color: '#7928ca',
+    color: '#f2a900',
     pitch:
       "Elle grave et elle découpe à froid : le bois reste clair, le trait reste fin. Elle sait même graver à l'intérieur du verre.",
     uses: ['Cartes de jeu en tilleul', 'Planches et trophées gravés', 'Verre et cristal'],
@@ -95,7 +94,7 @@ const machines: Machine[] = [
     count: 'la verte',
     family: 'Laser',
     kind: 'f1',
-    color: '#7928ca',
+    color: '#f2a900',
     pitch:
       "Petite, rapide, elle part avec nous. Un prénom gravé devant vous en quelques secondes, et il est à vous.",
     uses: ['Pics à burger au logo', 'Petits objets en bois', 'Gravure en direct pendant une soirée'],
@@ -105,7 +104,7 @@ const machines: Machine[] = [
     name: 'xTool O1 Omni',
     family: 'Impression couleur',
     kind: 'o1',
-    color: '#00d4ff',
+    color: '#1f7a5c',
     pitch:
       "Elle imprime en couleur directement sur l'objet : bois, verre, métal, acrylique. Votre visuel, pas un autocollant.",
     uses: ['Objets à vos couleurs', 'Plaques et signalétique', 'Motifs prêts à poser sur le textile'],
@@ -115,7 +114,7 @@ const machines: Machine[] = [
     name: 'Presse à chaud xTool',
     family: 'Textile',
     kind: 'presse',
-    color: '#00d4ff',
+    color: '#1f7a5c',
     pitch:
       "Le dernier geste : le motif passe sur le tissu et n'en bouge plus. Un tee-shirt d'équipe, à l'unité ou par dizaines.",
     uses: ['Tee-shirts', 'Tote bags', "Tenues d'équipe pour vos soirées"],
@@ -246,11 +245,11 @@ const matieres = [
   'PLA', 'PETG translucide', 'Tilleul', 'Bambou', 'Acrylique', 'Verre', 'Cristal', 'Coton', 'Métal', 'Contreplaqué',
 ];
 
-const teintes = ['#00d4ff', '#2b74ea', '#d9b382', '#ff2d55', '#8c9099', '#7928ca'];
+const teintes = ['#1f7a5c', '#4a1942', '#1f7a5c', '#4a1942', '#e8442e', '#4a1942'];
 
 function Etiquette({ children }: { children: React.ReactNode }) {
   return (
-    <span className="text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-sm border border-white/10 text-zinc-300">
+    <span className="text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-creme text-aubergine font-semibold">
       {children}
     </span>
   );
@@ -263,54 +262,53 @@ export default async function MachinesPage() {
 
   return (
     <>
-      <AmbientBackground />
       <NavbarServer />
 
       <main className="relative z-10 min-h-screen overflow-x-clip">
         {/* Hero */}
         <section className="pt-32 pb-20 px-6">
           <div className="max-w-7xl mx-auto">
-            <nav className="flex items-center gap-2 text-sm text-zinc-500 mb-10" aria-label="Fil d'Ariane">
-              <Link prefetch={false} href="/" className="hover:text-white transition-colors">Accueil</Link>
+            <nav className="flex items-center gap-2 text-sm text-encre-2 mb-10" aria-label="Fil d'Ariane">
+              <Link prefetch={false} href="/" className="hover:text-encre transition-colors">Accueil</Link>
               <Icon icon="solar:arrow-right-linear" width={14} />
-              <Link prefetch={false} href="/atelier" className="hover:text-white transition-colors">L&apos;Atelier</Link>
+              <Link prefetch={false} href="/atelier" className="hover:text-encre transition-colors">L&apos;Atelier</Link>
               <Icon icon="solar:arrow-right-linear" width={14} />
-              <span className="text-zinc-300">Nos machines</span>
+              <span className="text-encre">Nos machines</span>
             </nav>
 
             <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 items-center">
               <div className="animate-fade-in-up">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ff2d55]/10 border border-[#ff2d55]/25 text-sm text-[#ff2d55] mb-6">
+                <div className="inline-flex items-center gap-2 px-4 py-2 etiquette text-sm mb-6">
                   <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff2d55] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ff2d55]" />
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-tomate opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-tomate" />
                   </span>
                   Ça tourne en ce moment, à Montbéliard
                 </div>
-                <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-[1.05] mb-6">
+                <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-encre leading-[1.05] mb-6">
                   Nos machines
-                  <span className="block gradient-text mt-2">Une idée le matin, une pièce le soir.</span>
+                  <span className="block titre-couleur mt-2">Une idée le matin, une pièce le soir.</span>
                 </h1>
-                <p className="text-lg text-zinc-400 mb-4 max-w-xl leading-relaxed">
+                <p className="text-lg text-encre-2 mb-4 max-w-xl leading-relaxed">
                   Il y a ce moment qu&apos;on aime : vous prenez la pièce dans la main, vous la retournez, et vous
                   dites « ah oui, c&apos;est exactement ça ». Pour y arriver vite, on a installé à l&apos;atelier de quoi
                   imprimer, graver, découper et marquer nous-mêmes.
                 </p>
-                <p className="text-zinc-500 mb-8 max-w-xl leading-relaxed">
+                <p className="text-encre-2 mb-8 max-w-xl leading-relaxed">
                   Un porte-clé pour chaque invité, un accessoire d&apos;escape game, un décor de buffet, la pièce qui
                   manquait à un stand : tout part d&apos;ici.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <a
                     href="#pieces"
-                    className="group px-8 py-4 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all duration-300 inline-flex items-center"
+                    className="group px-8 py-4 rounded-full bouton font-medium transition-all duration-300 inline-flex items-center"
                   >
                     Voir ce qui en sort
                     <Icon icon="solar:arrow-down-linear" className="ml-2 group-hover:translate-y-1 transition-transform" width={20} />
                   </a>
                   <a
                     href="#machines"
-                    className="px-8 py-4 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                    className="bouton-2 px-8 py-4 rounded-full font-medium transition-all duration-300 inline-flex items-center"
                   >
                     Faire le tour des machines
                   </a>
@@ -320,18 +318,18 @@ export default async function MachinesPage() {
               <div className="relative animate-fade-in-up delay-200 max-w-xl mx-auto w-full">
                 <div
                   className={`absolute -inset-8 rounded-full blur-3xl ${styles.halo}`}
-                  style={{ background: 'radial-gradient(closest-side, rgba(121,40,202,0.35), rgba(255,45,85,0.12), transparent)' }}
+                  style={{ background: 'radial-gradient(closest-side, rgba(242,169,0,0.55), rgba(255,122,89,0.25), transparent)' }}
                 />
                 <div className="relative aspect-[52/44]">
                   <HeroStage />
                 </div>
-                <div className={`absolute top-6 -left-2 sm:-left-6 px-4 py-3 rounded-2xl bg-zinc-900/90 backdrop-blur-sm border border-white/10 shadow-xl ${styles.flotte}`}>
-                  <p className="text-xl font-bold text-white">4 couleurs</p>
-                  <p className="text-xs text-zinc-500">dans la même pièce</p>
+                <div className={`absolute top-6 -left-2 sm:-left-6 px-4 py-3 rounded-2xl carte shadow-xl ${styles.flotte}`}>
+                  <p className="text-xl font-bold text-encre">4 couleurs</p>
+                  <p className="text-xs text-encre-2">dans la même pièce</p>
                 </div>
-                <div className={`absolute bottom-8 -right-2 sm:-right-4 px-4 py-3 rounded-2xl bg-zinc-900/90 backdrop-blur-sm border border-white/10 shadow-xl ${styles.flotteLent}`}>
-                  <p className="text-xl font-bold text-white">0,2 mm</p>
-                  <p className="text-xs text-zinc-500">la couche, une par une</p>
+                <div className={`absolute bottom-8 -right-2 sm:-right-4 px-4 py-3 rounded-2xl carte shadow-xl ${styles.flotteLent}`}>
+                  <p className="text-xl font-bold text-encre">0,2 mm</p>
+                  <p className="text-xs text-encre-2">la couche, une par une</p>
                 </div>
               </div>
             </div>
@@ -339,13 +337,13 @@ export default async function MachinesPage() {
         </section>
 
         {/* Ruban des matières */}
-        <section className="py-6 border-y border-white/5 bg-zinc-900/30" aria-label="Les matières qu'on travaille">
+        <section className="s-nuit py-6" aria-label="Les matières qu'on travaille">
           <div className={`overflow-hidden ${styles.rubanMasque}`}>
             <div className={styles.ruban}>
               {[...matieres, ...matieres].map((m, i) => (
-                <span key={i} className="flex items-center gap-6 pr-6 text-lg md:text-2xl font-semibold text-zinc-600 whitespace-nowrap" aria-hidden={i >= matieres.length}>
+                <span key={i} className="flex items-center gap-6 pr-6 text-lg md:text-2xl font-semibold text-encre-3 whitespace-nowrap" aria-hidden={i >= matieres.length}>
                   {m}
-                  <span className="inline-block w-2 h-2 rounded-full gradient-bg" />
+                  <span className="inline-block w-2 h-2 rounded-full pave" />
                 </span>
               ))}
             </div>
@@ -362,8 +360,8 @@ export default async function MachinesPage() {
               [4, 'couleurs dans une même pièce'],
             ] as [number, string][]).map(([n, label]) => (
               <div key={label}>
-                <Counter target={n} duration={1200} className="text-5xl md:text-6xl font-bold gradient-text" />
-                <p className="mt-2 text-sm text-zinc-500">{label}</p>
+                <Counter target={n} duration={1200} className="text-5xl md:text-6xl font-bold titre-couleur" />
+                <p className="mt-2 text-sm text-encre-2">{label}</p>
               </div>
             ))}
           </div>
@@ -373,11 +371,11 @@ export default async function MachinesPage() {
         <section className="py-20 px-6 scroll-mt-24" id="machines">
           <div className="max-w-7xl mx-auto">
             <Reveal className="max-w-2xl mb-14">
-              <p className="text-sm uppercase tracking-widest text-[#ff2d55] mb-3">Le tour de l&apos;atelier</p>
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
-                Sept machines, <span className="gradient-text">chacune son geste</span>
+              <p className="text-sm uppercase tracking-widest text-accent mb-3">Le tour de l&apos;atelier</p>
+              <h2 className="text-3xl md:text-5xl font-bold text-encre mb-4 leading-tight">
+                Sept machines, <span className="titre-couleur">chacune son geste</span>
               </h2>
-              <p className="text-zinc-400 leading-relaxed">
+              <p className="text-encre-2 leading-relaxed">
                 On vous les présente comme on présenterait l&apos;équipe : par ce qu&apos;elles savent faire pour vous.
               </p>
             </Reveal>
@@ -386,48 +384,46 @@ export default async function MachinesPage() {
               {machines.map((m, i) => (
                 <Reveal key={m.name} delay={(i % 3) * 110} className="h-full">
                   <article
-                    className={`${styles.carte} h-full rounded-3xl bg-zinc-950 flex flex-col overflow-hidden`}
+                    className={`${styles.carte} h-full rounded-3xl carte flex flex-col overflow-hidden`}
                     style={{ '--teinte': m.color } as React.CSSProperties}
                   >
                     <div
-                      className="relative h-52 border-b border-white/5"
-                      style={{ background: `radial-gradient(70% 90% at 50% 100%, ${m.color}2e, transparent 70%), #0a0a0d` }}
+                      className="relative h-52 border-b border-trait"
+                      style={{ background: '#4a1942' }}
                     >
-                      <div className="absolute inset-0 bg-grid opacity-40" />
                       <div className="absolute inset-0 p-4">
                         <MachineArt kind={m.kind} />
                       </div>
                       <span
-                        className="absolute top-4 right-4 text-[11px] uppercase tracking-widest px-3 py-1 rounded-full border bg-black/50 backdrop-blur-sm"
-                        style={{ color: m.color, borderColor: `${m.color}55` }}
+                        className="absolute top-4 right-4 text-[11px] uppercase tracking-widest px-3 py-1 rounded-lg bg-creme text-aubergine font-semibold"
                       >
                         {m.family}
                       </span>
                     </div>
                     <div className="p-7 flex flex-col flex-1">
-                      <h3 className="text-2xl font-semibold text-white mb-3">
+                      <h3 className="text-2xl font-semibold text-encre mb-3">
                         {m.name}
                         {m.count && (
                           <span
                             className="ml-3 align-middle text-xs font-medium px-2.5 py-1 rounded-full"
-                            style={{ color: m.color, backgroundColor: `${m.color}1f` }}
+                            style={{ color: '#4a1942', backgroundColor: '#f2a900' }}
                           >
                             {m.count}
                           </span>
                         )}
                       </h3>
-                      <p className="text-zinc-400 leading-relaxed mb-5">{m.pitch}</p>
+                      <p className="text-encre-2 leading-relaxed mb-5">{m.pitch}</p>
                       <ul className="space-y-2 mb-6">
                         {m.uses.map((u) => (
-                          <li key={u} className="flex items-start gap-2 text-sm text-zinc-300">
+                          <li key={u} className="flex items-start gap-2 text-sm text-encre">
                             <Icon icon="solar:check-circle-linear" width={18} className="mt-0.5 shrink-0" style={{ color: m.color }} />
                             {u}
                           </li>
                         ))}
                       </ul>
-                      <div className="mt-auto flex flex-wrap gap-2 pt-5 border-t border-white/5">
+                      <div className="mt-auto flex flex-wrap gap-2 pt-5 border-t border-trait">
                         {m.specs.map((s) => (
-                          <span key={s} className="text-xs px-2.5 py-1 rounded-full bg-white/5 text-zinc-500">
+                          <span key={s} className="text-xs px-2.5 py-1 rounded-full bg-voile text-encre-2">
                             {s}
                           </span>
                         ))}
@@ -441,14 +437,14 @@ export default async function MachinesPage() {
         </section>
 
         {/* Les pièces */}
-        <section className="py-24 px-6 bg-zinc-900/30 border-y border-white/5 scroll-mt-24" id="pieces">
+        <section className="py-24 px-6 bg-voile border-y border-trait scroll-mt-24" id="pieces">
           <div className="max-w-7xl mx-auto">
             <Reveal className="max-w-2xl mb-14">
-              <p className="text-sm uppercase tracking-widest text-[#00d4ff] mb-3">Sorties de l&apos;atelier</p>
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
-                Ce qu&apos;elles ont fabriqué <span className="gradient-text">ces dernières semaines</span>
+              <p className="text-sm uppercase tracking-widest text-accent-3 mb-3">Sorties de l&apos;atelier</p>
+              <h2 className="text-3xl md:text-5xl font-bold text-encre mb-4 leading-tight">
+                Ce qu&apos;elles ont fabriqué <span className="titre-couleur">ces dernières semaines</span>
               </h2>
-              <p className="text-zinc-400 leading-relaxed">
+              <p className="text-encre-2 leading-relaxed">
                 Certaines ont fait briller des yeux, d&apos;autres nous font juste gagner dix minutes à chaque
                 montage. On les aime toutes.
               </p>
@@ -460,7 +456,7 @@ export default async function MachinesPage() {
                 <Link
                   prefetch={false}
                   href={banquise.href!}
-                  className="group relative block h-full min-h-[460px] rounded-3xl overflow-hidden border border-white/10"
+                  className="group relative block h-full min-h-[460px] rounded-3xl overflow-hidden border border-trait"
                 >
                   <Image
                     src={banquise.image}
@@ -469,13 +465,13 @@ export default async function MachinesPage() {
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-nuit via-nuit/40 to-transparent" />
                   <div className="absolute top-4 left-4"><Etiquette>{banquise.kind}</Etiquette></div>
-                  <div className="absolute bottom-0 left-0 right-0 p-7 md:p-9">
-                    <p className="text-xs uppercase tracking-widest text-[#00d4ff] mb-2">{banquise.machine}</p>
-                    <h3 className="text-2xl md:text-4xl font-bold text-white mb-3">{banquise.title}</h3>
-                    <p className="text-zinc-300 leading-relaxed max-w-lg">{banquise.text}</p>
-                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-white group-hover:gap-3 transition-all">
+                  <div className="nuit absolute bottom-0 left-0 right-0 p-7 md:p-9">
+                    <p className="text-xs uppercase tracking-widest text-ambre mb-2">{banquise.machine}</p>
+                    <h3 className="text-2xl md:text-4xl font-bold text-encre mb-3">{banquise.title}</h3>
+                    <p className="text-encre leading-relaxed max-w-lg">{banquise.text}</p>
+                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-encre group-hover:gap-3 transition-all">
                       {banquise.hrefLabel}
                       <Icon icon="solar:arrow-right-linear" width={16} />
                     </span>
@@ -490,7 +486,7 @@ export default async function MachinesPage() {
                   <>
                     <div
                       className="relative h-44"
-                      style={{ background: `radial-gradient(60% 70% at 50% 55%, ${teinte}40, transparent 72%), #000` }}
+                      style={{ background: '#000' }}
                     >
                       <Image
                         src={p.image}
@@ -506,11 +502,11 @@ export default async function MachinesPage() {
                       <div className="absolute top-3 left-3"><Etiquette>{p.kind}</Etiquette></div>
                     </div>
                     <div className="p-6 flex flex-col flex-1">
-                      <p className="text-xs uppercase tracking-widest mb-2" style={{ color: teinte }}>{p.machine}</p>
-                      <h3 className="text-lg font-semibold text-white mb-2">{p.title}</h3>
-                      <p className="text-sm text-zinc-400 leading-relaxed">{p.text}</p>
+                      <p className="text-xs uppercase tracking-widest mb-2 text-accent">{p.machine}</p>
+                      <h3 className="text-lg font-semibold text-encre mb-2">{p.title}</h3>
+                      <p className="text-sm text-encre-2 leading-relaxed">{p.text}</p>
                       {p.href && (
-                        <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-white group-hover:gap-3 transition-all">
+                        <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-encre group-hover:gap-3 transition-all">
                           {p.hrefLabel}
                           <Icon icon="solar:arrow-right-linear" width={16} />
                         </span>
@@ -518,7 +514,7 @@ export default async function MachinesPage() {
                     </div>
                   </>
                 );
-                const classes = `${styles.carte} group h-full rounded-3xl overflow-hidden bg-zinc-950 flex flex-col`;
+                const classes = `${styles.carte} group h-full rounded-3xl overflow-hidden carte flex flex-col`;
                 return (
                   <Reveal key={p.title} delay={(i % 2) * 110} className="h-full">
                     {p.href ? (
@@ -536,7 +532,7 @@ export default async function MachinesPage() {
 
               {/* Les cartes en tilleul : la photo à gauche, l'histoire à droite */}
               <Reveal className="md:col-span-2">
-                <article className="group h-full rounded-3xl overflow-hidden border border-white/10 bg-[#12151f] grid sm:grid-cols-2">
+                <article className="group h-full rounded-3xl overflow-hidden s-nuit grid sm:grid-cols-2">
                   <div className="relative min-h-[240px]">
                     <Image
                       src={cartes.image}
@@ -548,9 +544,9 @@ export default async function MachinesPage() {
                     <div className="absolute top-4 left-4"><Etiquette>{cartes.kind}</Etiquette></div>
                   </div>
                   <div className="p-7 flex flex-col justify-center">
-                    <p className="text-xs uppercase tracking-widest text-[#d9b382] mb-2">{cartes.machine}</p>
-                    <h3 className="text-2xl font-bold text-white mb-3">{cartes.title}</h3>
-                    <p className="text-zinc-300 leading-relaxed">{cartes.text}</p>
+                    <p className="text-xs uppercase tracking-widest text-ambre mb-2">{cartes.machine}</p>
+                    <h3 className="text-2xl font-bold text-encre mb-3">{cartes.title}</h3>
+                    <p className="text-encre leading-relaxed">{cartes.text}</p>
                   </div>
                 </article>
               </Reveal>
@@ -560,7 +556,7 @@ export default async function MachinesPage() {
                 <Link
                   prefetch={false}
                   href={comptoir.href!}
-                  className="group relative block h-full min-h-[300px] rounded-3xl overflow-hidden border border-white/10"
+                  className="group relative block h-full min-h-[300px] rounded-3xl overflow-hidden border border-trait"
                 >
                   <Image
                     src={comptoir.image}
@@ -569,12 +565,12 @@ export default async function MachinesPage() {
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-nuit via-nuit/45 to-transparent" />
                   <div className="absolute top-4 left-4"><Etiquette>{comptoir.kind}</Etiquette></div>
-                  <div className="absolute bottom-0 left-0 right-0 p-7">
-                    <p className="text-xs uppercase tracking-widest text-[#00d4ff] mb-2">{comptoir.machine}</p>
-                    <h3 className="text-2xl font-bold text-white mb-2">{comptoir.title}</h3>
-                    <p className="text-zinc-300 leading-relaxed max-w-lg">{comptoir.text}</p>
+                  <div className="nuit absolute bottom-0 left-0 right-0 p-7">
+                    <p className="text-xs uppercase tracking-widest text-ambre mb-2">{comptoir.machine}</p>
+                    <h3 className="text-2xl font-bold text-encre mb-2">{comptoir.title}</h3>
+                    <p className="text-encre leading-relaxed max-w-lg">{comptoir.text}</p>
                   </div>
                 </Link>
               </Reveal>
@@ -582,10 +578,10 @@ export default async function MachinesPage() {
               {/* Le support de tringle */}
               <Reveal className="h-full">
                 <article
-                  className={`${styles.carte} group h-full rounded-3xl overflow-hidden bg-zinc-950 flex flex-col`}
-                  style={{ '--teinte': '#7928ca' } as React.CSSProperties}
+                  className={`${styles.carte} group h-full rounded-3xl overflow-hidden carte flex flex-col`}
+                  style={{ '--teinte': '#e8442e' } as React.CSSProperties}
                 >
-                  <div className="relative h-44" style={{ background: 'radial-gradient(60% 70% at 50% 55%, #7928ca40, transparent 72%), #000' }}>
+                  <div className="relative h-44" style={{ background: '#000' }}>
                     <Image
                       src={tringle.image}
                       alt={tringle.alt}
@@ -596,21 +592,21 @@ export default async function MachinesPage() {
                     <div className="absolute top-3 left-3"><Etiquette>{tringle.kind}</Etiquette></div>
                   </div>
                   <div className="p-6">
-                    <p className="text-xs uppercase tracking-widest mb-2 text-[#b98cf0]">{tringle.machine}</p>
-                    <h3 className="text-lg font-semibold text-white mb-2">{tringle.title}</h3>
-                    <p className="text-sm text-zinc-400 leading-relaxed">{tringle.text}</p>
+                    <p className="text-xs uppercase tracking-widest mb-2 text-accent-2">{tringle.machine}</p>
+                    <h3 className="text-lg font-semibold text-encre mb-2">{tringle.title}</h3>
+                    <p className="text-sm text-encre-2 leading-relaxed">{tringle.text}</p>
                   </div>
                 </article>
               </Reveal>
 
               {/* Et aussi */}
               <Reveal delay={110} className="md:col-span-1 lg:col-span-3">
-                <div className="h-full rounded-3xl p-8 border border-white/10 bg-gradient-to-br from-[#ff2d55]/10 via-[#7928ca]/10 to-[#00d4ff]/10 flex flex-col justify-center">
-                  <p className="text-sm uppercase tracking-widest text-zinc-400 mb-2">Et aussi</p>
-                  <h3 className="text-2xl font-bold text-white mb-6">Tout ça est passé par ici</h3>
+                <div className="h-full rounded-3xl p-8 encart flex flex-col justify-center">
+                  <p className="text-sm uppercase tracking-widest text-encre-2 mb-2">Et aussi</p>
+                  <h3 className="text-2xl font-bold text-encre mb-6">Tout ça est passé par ici</h3>
                   <div className="flex flex-wrap gap-3">
                     {aussi.map((a) => (
-                      <span key={a} className="px-4 py-2 rounded-full bg-black/40 border border-white/10 text-zinc-200 text-sm">
+                      <span key={a} className="px-4 py-2 rounded-full bg-creme text-aubergine text-sm">
                         {a}
                       </span>
                     ))}
@@ -624,18 +620,18 @@ export default async function MachinesPage() {
         {/* Les porte-clés qui défilent */}
         <section className="py-24">
           <Reveal className="max-w-7xl mx-auto px-6 mb-10 text-center">
-            <p className="text-sm uppercase tracking-widest text-[#ff2d55] mb-3">La pièce fétiche</p>
-            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
-              Un porte-clé, <span className="gradient-text">et c&apos;est le vôtre</span>
+            <p className="text-sm uppercase tracking-widest text-accent mb-3">La pièce fétiche</p>
+            <h2 className="text-3xl md:text-5xl font-bold text-encre mb-4 leading-tight">
+              Un porte-clé, <span className="titre-couleur">et c&apos;est le vôtre</span>
             </h2>
-            <p className="text-zinc-400 leading-relaxed max-w-xl mx-auto">
+            <p className="text-encre-2 leading-relaxed max-w-xl mx-auto">
               Votre logo en relief, vos couleurs, parfois les initiales de chaque invité. Chacun repart avec le sien
               dans la poche.
             </p>
           </Reveal>
           <PorteCleRealisations />
           <div className="text-center mt-8">
-            <Link prefetch={false} href="/porte-cles-nfc" className="inline-flex items-center gap-2 text-sm font-medium text-white hover:gap-3 transition-all">
+            <Link prefetch={false} href="/porte-cles-nfc" className="inline-flex items-center gap-2 text-sm font-medium text-encre hover:gap-3 transition-all">
               Tout savoir sur les porte-clés
               <Icon icon="solar:arrow-right-linear" width={16} />
             </Link>
@@ -643,26 +639,26 @@ export default async function MachinesPage() {
         </section>
 
         {/* Comment ça se passe */}
-        <section className="py-24 px-6 border-t border-white/5">
+        <section className="s-moutarde py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <Reveal>
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-16 text-center leading-tight">
-                De votre idée à la pièce, <span className="gradient-text">en trois temps</span>
+              <h2 className="text-3xl md:text-5xl font-bold text-encre mb-16 text-center leading-tight">
+                De votre idée à la pièce, <span className="titre-couleur">en trois temps</span>
               </h2>
             </Reveal>
             <div className="relative grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="hidden md:block absolute top-10 left-[16%] right-[16%] h-px bg-gradient-to-r from-[#ff2d55] via-[#7928ca] to-[#00d4ff] opacity-50" />
+              <div className="hidden md:block absolute top-10 left-[16%] right-[16%] h-px bg-gradient-to-r from-tomate via-moutarde to-vert opacity-50" />
               {etapes.map((e, i) => (
                 <Reveal key={e.title} delay={i * 140}>
                   <div className="relative text-center px-4">
-                    <div className="relative mx-auto w-20 h-20 rounded-2xl gradient-bg flex items-center justify-center mb-6 shadow-lg shadow-[#7928ca]/30">
-                      <Icon icon={e.icon} className="text-white" width={34} />
-                      <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-black border border-white/20 text-xs font-bold text-white flex items-center justify-center">
+                    <div className="relative mx-auto w-20 h-20 rounded-2xl pave flex items-center justify-center mb-6">
+                      <Icon icon={e.icon} className="text-encre" width={34} />
+                      <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full nuit bg-nuit border-trait text-xs font-bold text-encre flex items-center justify-center">
                         {i + 1}
                       </span>
                     </div>
-                    <h3 className="text-xl font-semibold text-white mb-3">{e.title}</h3>
-                    <p className="text-zinc-400 leading-relaxed max-w-xs mx-auto">{e.text}</p>
+                    <h3 className="text-xl font-semibold text-encre mb-3">{e.title}</h3>
+                    <p className="text-encre-2 leading-relaxed max-w-xs mx-auto">{e.text}</p>
                   </div>
                 </Reveal>
               ))}
@@ -671,18 +667,18 @@ export default async function MachinesPage() {
         </section>
 
         {/* CTA */}
-        <section className="pb-24 px-6">
+        <section className="py-24 px-6">
           <Reveal>
-            <div className="relative max-w-5xl mx-auto rounded-[2rem] p-10 md:p-16 overflow-hidden text-center border border-white/10 bg-zinc-950">
+            <div className="relative max-w-5xl mx-auto rounded-[2rem] p-10 md:p-16 overflow-hidden text-center encart">
               <div
                 className={`absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[420px] rounded-full blur-3xl ${styles.halo}`}
-                style={{ background: 'radial-gradient(closest-side, rgba(255,45,85,0.28), rgba(121,40,202,0.18), transparent)' }}
+                style={{ background: 'radial-gradient(closest-side, rgba(255,148,121,0.9), transparent)' }}
               />
               <div className="relative">
-                <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
-                  Vous avez une pièce <span className="gradient-text">en tête ?</span>
+                <h2 className="text-3xl md:text-5xl font-bold text-encre mb-4 leading-tight">
+                  Vous avez une pièce <span className="titre-couleur">en tête ?</span>
                 </h2>
-                <p className="text-zinc-400 mb-8 max-w-xl mx-auto leading-relaxed">
+                <p className="text-encre-2 mb-8 max-w-xl mx-auto leading-relaxed">
                   Dites-nous ce qu&apos;elle doit faire et pour quand. On vous dit tout de suite si elle sort de nos
                   machines, et à quoi elle ressemblera.
                 </p>
@@ -690,7 +686,7 @@ export default async function MachinesPage() {
                   <Link
                     prefetch={false}
                     href="/contact"
-                    className="group px-8 py-4 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all duration-300 inline-flex items-center"
+                    className="group px-8 py-4 rounded-full bouton font-medium transition-all duration-300 inline-flex items-center"
                   >
                     Parlons de votre pièce
                     <Icon icon="solar:arrow-right-linear" className="ml-2 group-hover:translate-x-1 transition-transform" width={20} />
@@ -698,7 +694,7 @@ export default async function MachinesPage() {
                   <Link
                     prefetch={false}
                     href="/atelier"
-                    className="px-8 py-4 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                    className="bouton-2 px-8 py-4 rounded-full font-medium transition-all duration-300 inline-flex items-center"
                   >
                     Découvrir l&apos;atelier
                   </Link>

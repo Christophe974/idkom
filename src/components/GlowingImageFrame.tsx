@@ -17,12 +17,11 @@ export default function GlowingImageFrame({ src, alt, className = '', fallbackIc
         <div
           className="absolute inset-0"
           style={{
-            background: 'conic-gradient(from 0deg, transparent 0%, #ff2d55 15%, transparent 30%, transparent 50%, #7928ca 65%, transparent 80%, #00d4ff 90%, transparent 100%)',
-            animation: 'spin 8s linear infinite',
+            background: '#f2a900',
           }}
         />
         {/* Masque intérieur pour créer juste la bordure fine */}
-        <div className="absolute inset-[1px] rounded-2xl bg-zinc-950" />
+        <div className="absolute inset-[1px] rounded-2xl carte" />
       </div>
 
       {/* Container principal avec l'image — ratio 16:9 conforme à l'admin (1920×1080) */}
@@ -37,7 +36,7 @@ export default function GlowingImageFrame({ src, alt, className = '', fallbackIc
           />
         ) : (
           <>
-            <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-900"></div>
+            <div className="absolute inset-0 bg-voile"></div>
             <div className="absolute inset-0 bg-grid opacity-30"></div>
             <div className="absolute inset-0 flex items-center justify-center">
               {fallbackIcon}

@@ -1,10 +1,10 @@
+import { insecable } from '@/lib/typo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Icon } from '@iconify/react';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
-import AmbientBackground from '@/components/AmbientBackground';
 import Counter from '@/components/Counter';
 import ProjetCard from '@/components/ProjetCard';
 import { getHomepageData, getProjetBySlug, type Projet } from '@/lib/api';
@@ -70,7 +70,6 @@ const rentals = [
       "Cadres aluminium, parois, réserves et comptoirs, du stand de 9 m² à l'espace de 100 m². Plus de 4 000 pièces en stock, conception 3D et montage par nos équipes.",
     href: '/bematrix',
     linkLabel: 'Le stand BeMatrix',
-    color: '#ff2d55',
   },
   {
     icon: 'solar:monitor-linear',
@@ -79,7 +78,6 @@ const rentals = [
       "Mur LED pitch 3.1 pour une soirée ou une convention, ou 12 m² de LEDskin® intégrés dans les cadres du stand, sans bord d'écran visible.",
     href: '/realisations/oms-belfort-ecrans-led-pitch-3-1',
     linkLabel: 'Les 20 ans de l’OMS Belfort',
-    color: '#7928ca',
   },
   {
     icon: 'solar:lamp-linear',
@@ -88,7 +86,6 @@ const rentals = [
       'Spots LED, bandeaux lumineux et rétro-éclairage de parois, intégrés aux cadres. Un stand éclairé se voit depuis l’autre bout de l’allée.',
     href: '/blog/eclairage-stand-bematrix',
     linkLabel: 'Bien éclairer son stand',
-    color: '#f59e0b',
   },
   {
     icon: 'solar:sofa-linear',
@@ -97,7 +94,6 @@ const rentals = [
       "Comptoirs d'accueil, mange-debout, présentoirs et mobilier habillé à vos couleurs, livrés avec le stand ou seuls.",
     href: '/realisations/credit-mutuel-mobilier-evenementiel-personnalise',
     linkLabel: 'Le mobilier du Crédit Mutuel',
-    color: '#00d4ff',
   },
   {
     icon: 'solar:gamepad-linear',
@@ -106,7 +102,6 @@ const rentals = [
       'Photobooth IA, bar à goodies, kermesse 2.0, quiz sur grand écran, roue des avis. Avec un animateur ou en autonomie, selon la soirée.',
     href: '/animations',
     linkLabel: 'Toutes les animations',
-    color: '#22c55e',
   },
   {
     icon: 'solar:printer-linear',
@@ -115,7 +110,6 @@ const rentals = [
       'Bâches au format, affiches, kakémonos, gobelets réutilisables et cartes de visite pour compléter le stand. Fabriqués et livrés avec le reste.',
     href: '/contact',
     linkLabel: 'Décrire votre besoin',
-    color: '#ec4899',
   },
 ];
 
@@ -193,7 +187,6 @@ export default async function LocationStandPage() {
 
   return (
     <>
-      <AmbientBackground />
       <NavbarServer />
 
       <main className="relative z-10 min-h-screen">
@@ -202,30 +195,30 @@ export default async function LocationStandPage() {
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="animate-fade-in-up">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ff2d55]/10 border border-[#ff2d55]/20 text-sm text-[#ff2d55] mb-6">
+                <div className="inline-flex items-center gap-2 px-4 py-2 etiquette text-sm mb-6">
                   <Icon icon="solar:map-point-wave-linear" width={18} />
                   Atelier à Brevilliers, entre Belfort et Montbéliard
                 </div>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-encre leading-tight mb-6">
                   Location de stand et de matériel événementiel
                   <br />
-                  <span className="gradient-text">à Montbéliard et Belfort</span>
+                  <span className="titre-couleur">à Montbéliard et Belfort</span>
                 </h1>
-                <p className="text-lg text-zinc-400 mb-4 max-w-xl leading-relaxed">
+                <p className="text-lg text-encre-2 mb-4 max-w-xl leading-relaxed">
                   Le salon ouvre mardi à l&apos;Axone. Le stand arrive lundi matin dans notre camion,
                   il est monté avant midi et éclairé avant la nuit. Vous arrivez avec vos échantillons
                   et votre équipe, et le jeudi soir nous repartons avec le tout.
                 </p>
-                <p className="text-zinc-500 mb-8 max-w-xl leading-relaxed">
-                  Stands <Link href="/bematrix" className="text-[#ff2d55] hover:underline">BeMatrix</Link>,
-                  écrans LED, éclairage, mobilier, <Link href="/animations" className="text-[#ff2d55] hover:underline">animations</Link> :
+                <p className="text-encre-2 mb-8 max-w-xl leading-relaxed">
+                  Stands <Link href="/bematrix" className="text-accent hover:underline">BeMatrix</Link>,
+                  écrans LED, éclairage, mobilier, <Link href="/animations" className="text-accent hover:underline">animations</Link> :
                   tout part du même atelier, à un quart d&apos;heure de l&apos;une comme de l&apos;autre ville.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Link
                     prefetch={false}
                     href="/contact"
-                    className="group px-8 py-4 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all duration-300 inline-flex items-center"
+                    className="group px-8 py-4 rounded-full bouton font-medium transition-all duration-300 inline-flex items-center"
                   >
                     Décrire mon projet
                     <Icon icon="solar:arrow-right-linear" className="ml-2 group-hover:translate-x-1 transition-transform" width={20} />
@@ -233,7 +226,7 @@ export default async function LocationStandPage() {
                   <Link
                     prefetch={false}
                     href="/catalogue"
-                    className="px-8 py-4 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                    className="bouton-2 px-8 py-4 rounded-full font-medium transition-all duration-300 inline-flex items-center"
                   >
                     <Icon icon="solar:box-linear" className="mr-2" width={20} />
                     Le stock en temps réel
@@ -242,7 +235,7 @@ export default async function LocationStandPage() {
               </div>
 
               <div className="relative animate-fade-in-up delay-200">
-                <div className="aspect-[4/3] rounded-3xl bg-gradient-to-br from-zinc-800/50 to-zinc-900/50 border border-white/10 overflow-hidden relative">
+                <div className="aspect-[4/3] rounded-3xl carte overflow-hidden relative">
                   <Image
                     src="/images/stock-bematrix.webp"
                     alt="Le stock de cadres BeMatrix dans l'atelier iDkom à Brevilliers, prêt à partir pour Montbéliard ou Belfort"
@@ -251,16 +244,15 @@ export default async function LocationStandPage() {
                     priority
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent"></div>
                 </div>
-                <div className="absolute -bottom-6 -left-6 p-4 rounded-2xl bg-zinc-900/90 backdrop-blur-sm border border-white/10 shadow-xl">
+                <div className="absolute -bottom-6 -left-6 p-4 rounded-2xl carte shadow-xl">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center">
-                      <Icon icon="solar:delivery-linear" className="text-white" width={24} />
+                    <div className="w-12 h-12 rounded-xl pave flex items-center justify-center">
+                      <Icon icon="solar:delivery-linear" className="text-encre" width={24} />
                     </div>
                     <div>
-                      <p className="text-2xl font-bold text-white">15 min</p>
-                      <p className="text-xs text-zinc-500">de Belfort comme de Montbéliard</p>
+                      <p className="text-2xl font-bold text-encre">15 min</p>
+                      <p className="text-xs text-encre-2">de Belfort comme de Montbéliard</p>
                     </div>
                   </div>
                 </div>
@@ -270,24 +262,24 @@ export default async function LocationStandPage() {
         </section>
 
         {/* Chiffres */}
-        <section className="py-12 px-6 border-y border-white/5 bg-zinc-900/30">
+        <section className="s-nuit py-12 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <div className="text-center">
-                <p className="text-4xl md:text-5xl font-bold gradient-text mb-2"><Counter target={4000} />+</p>
-                <p className="text-sm text-zinc-500">Pièces BeMatrix en stock</p>
+                <p className="text-4xl md:text-5xl font-bold titre-couleur mb-2"><Counter target={4000} />+</p>
+                <p className="text-sm text-encre-2">Pièces BeMatrix en stock</p>
               </div>
               <div className="text-center">
-                <p className="text-4xl md:text-5xl font-bold gradient-text mb-2"><Counter target={12} /> m²</p>
-                <p className="text-sm text-zinc-500">LEDskin® à louer</p>
+                <p className="text-4xl md:text-5xl font-bold titre-couleur mb-2"><Counter target={12} /> m²</p>
+                <p className="text-sm text-encre-2">LEDskin® à louer</p>
               </div>
               <div className="text-center">
-                <p className="text-4xl md:text-5xl font-bold gradient-text mb-2"><Counter target={30} /> ans</p>
-                <p className="text-sm text-zinc-500">De montages en Franche-Comté</p>
+                <p className="text-4xl md:text-5xl font-bold titre-couleur mb-2"><Counter target={30} /> ans</p>
+                <p className="text-sm text-encre-2">De montages en Franche-Comté</p>
               </div>
               <div className="text-center">
-                <p className="text-4xl md:text-5xl font-bold gradient-text mb-2"><Counter target={600} />+</p>
-                <p className="text-sm text-zinc-500">Projets livrés</p>
+                <p className="text-4xl md:text-5xl font-bold titre-couleur mb-2"><Counter target={600} />+</p>
+                <p className="text-sm text-encre-2">Projets livrés</p>
               </div>
             </div>
           </div>
@@ -297,10 +289,10 @@ export default async function LocationStandPage() {
         <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Ce que vous pouvez <span className="gradient-text">louer</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Ce que vous pouvez <span className="titre-couleur">louer</span>
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 Un stand complet ou une seule pièce qui manque. Tout est en stock à Brevilliers,
                 et tout peut arriver dans le même camion.
               </p>
@@ -310,21 +302,20 @@ export default async function LocationStandPage() {
               {rentals.map((item, index) => (
                 <div
                   key={item.title}
-                  className="group p-6 rounded-3xl bg-zinc-900/50 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-500 hover:-translate-y-2 animate-fade-in-up flex flex-col"
+                  className="group p-6 rounded-3xl carte transition-all duration-500 hover:-translate-y-2 animate-fade-in-up flex flex-col"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
                   <div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-transform duration-500 group-hover:scale-110"
-                    style={{ backgroundColor: `${item.color}15`, borderColor: `${item.color}30`, borderWidth: 1 }}
+                    className="pave w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-transform duration-500 group-hover:scale-110"
                   >
-                    <Icon icon={item.icon} style={{ color: item.color }} width={28} />
+                    <Icon icon={item.icon} width={28} />
                   </div>
-                  <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                  <p className="text-zinc-500 text-sm leading-relaxed flex-1">{item.description}</p>
+                  <h3 className="text-xl font-semibold text-encre mb-2">{item.title}</h3>
+                  <p className="text-encre-2 text-sm leading-relaxed flex-1">{item.description}</p>
                   <Link
                     prefetch={false}
                     href={item.href}
-                    className="mt-4 inline-flex items-center gap-2 text-sm text-zinc-300 hover:text-[#ff2d55] transition-colors"
+                    className="mt-4 inline-flex items-center gap-2 text-sm text-encre hover:text-accent transition-colors"
                   >
                     {item.linkLabel}
                     <Icon icon="solar:arrow-right-linear" width={16} />
@@ -336,13 +327,13 @@ export default async function LocationStandPage() {
         </section>
 
         {/* Comment ça se passe */}
-        <section className="py-24 px-6 bg-gradient-to-b from-transparent via-[#7928ca]/5 to-transparent">
+        <section className="s-vert py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Livré, monté, <span className="gradient-text">démonté</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Livré, monté, <span className="titre-couleur">démonté</span>
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 Le transport et le montage font partie de la location. Vous n&apos;avez pas de camion à réserver ni de monteurs à trouver.
               </p>
             </div>
@@ -351,26 +342,26 @@ export default async function LocationStandPage() {
               {steps.map((step, index) => (
                 <div
                   key={step.title}
-                  className="relative p-8 rounded-3xl bg-zinc-900/50 backdrop-blur-sm border border-white/10 animate-fade-in-up"
+                  className="relative p-8 rounded-3xl carte animate-fade-in-up"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <span className="absolute top-6 right-6 text-5xl font-bold text-white/5">{index + 1}</span>
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#ff2d55]/20 to-[#7928ca]/20 border border-white/10 flex items-center justify-center mb-6">
-                    <Icon icon={step.icon} className="text-white" width={32} />
+                  <span className="absolute top-6 right-6 text-5xl font-bold text-encre/15">{index + 1}</span>
+                  <div className="w-16 h-16 rounded-2xl pave flex items-center justify-center mb-6">
+                    <Icon icon={step.icon} className="text-encre" width={32} />
                   </div>
-                  <h3 className="text-xl font-semibold text-white mb-3">{step.title}</h3>
-                  <p className="text-zinc-500 text-sm leading-relaxed">{step.description}</p>
+                  <h3 className="text-xl font-semibold text-encre mb-3">{step.title}</h3>
+                  <p className="text-encre-2 text-sm leading-relaxed">{step.description}</p>
                 </div>
               ))}
             </div>
 
             <div className="mt-12 flex flex-wrap justify-center gap-3">
               {zones.map((zone) => (
-                <span key={zone} className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-zinc-300">
+                <span key={zone} className="px-4 py-2 rounded-full bg-voile border border-trait text-sm text-encre">
                   {zone}
                 </span>
               ))}
-              <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-zinc-500">
+              <span className="px-4 py-2 rounded-full bg-voile border border-trait text-sm text-encre-2">
                 et partout en France
               </span>
             </div>
@@ -381,25 +372,25 @@ export default async function LocationStandPage() {
         <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Les salles que nous <span className="gradient-text">connaissons</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Les salles que nous <span className="titre-couleur">connaissons</span>
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 Quai de déchargement, hauteur sous plafond, horaires de montage : autant de questions qu&apos;on ne se pose plus.
               </p>
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {venues.map((venue) => (
-                <div key={venue.name} className="p-6 rounded-2xl bg-zinc-900/50 border border-white/10 flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#ff2d55]/10 border border-[#ff2d55]/20 flex items-center justify-center flex-shrink-0">
-                    <Icon icon="solar:map-point-linear" className="text-[#ff2d55]" width={20} />
+                <div key={venue.name} className="p-6 rounded-2xl carte flex items-start gap-4">
+                  <div className="pave w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Icon icon="solar:map-point-linear" className="text-accent" width={20} />
                   </div>
                   <div>
-                    <p className="text-white font-medium">
-                      {venue.name} <span className="text-zinc-500 font-normal">· {venue.city}</span>
+                    <p className="text-encre font-medium">
+                      {venue.name} <span className="text-encre-2 font-normal">· {venue.city}</span>
                     </p>
-                    <p className="text-zinc-500 text-sm">{venue.detail}</p>
+                    <p className="text-encre-2 text-sm">{venue.detail}</p>
                   </div>
                 </div>
               ))}
@@ -409,19 +400,19 @@ export default async function LocationStandPage() {
 
         {/* Réalisations locales */}
         {projets.length > 0 && (
-          <section className="py-24 px-6 bg-zinc-900/30">
+          <section className="s-blanc py-24 px-6">
             <div className="max-w-7xl mx-auto">
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
                 <div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-white">
-                    Montés <span className="gradient-text">à côté de chez vous</span>
+                  <h2 className="text-3xl md:text-4xl font-bold text-encre">
+                    Montés <span className="titre-couleur">à côté de chez vous</span>
                   </h2>
-                  <p className="text-zinc-500 mt-2">Belfort, Montbéliard, Audincourt : ce que nous y avons installé.</p>
+                  <p className="text-encre-2 mt-2">Belfort, Montbéliard, Audincourt : ce que nous y avons installé.</p>
                 </div>
                 <Link
                   prefetch={false}
                   href="/realisations"
-                  className="text-sm text-zinc-400 hover:text-white transition-colors flex items-center gap-2 group"
+                  className="text-sm text-encre-2 hover:text-encre transition-colors flex items-center gap-2 group"
                 >
                   Toutes nos réalisations
                   <Icon icon="solar:arrow-right-linear" className="group-hover:translate-x-1 transition-transform" width={16} />
@@ -440,24 +431,24 @@ export default async function LocationStandPage() {
         <section className="py-24 px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Questions <span className="gradient-text">fréquentes</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Questions <span className="titre-couleur">fréquentes</span>
               </h2>
-              <p className="text-zinc-400">Location seule ou formule montée, délais, zone, prix : les réponses courtes.</p>
+              <p className="text-encre-2">Location seule ou formule montée, délais, zone, prix : les réponses courtes.</p>
             </div>
 
             <div className="space-y-4">
               {faqs.map((faq) => (
-                <details key={faq.question} className="group rounded-2xl bg-zinc-900/50 border border-white/10 overflow-hidden">
-                  <summary className="flex items-center justify-between cursor-pointer p-6 text-white font-medium hover:bg-white/5 transition-colors">
-                    <span className="pr-4">{faq.question}</span>
+                <details key={faq.question} className="group rounded-2xl carte overflow-hidden">
+                  <summary className="flex items-center justify-between cursor-pointer p-6 text-encre font-medium hover:bg-voile transition-colors">
+                    <span className="pr-4">{insecable(faq.question)}</span>
                     <Icon
                       icon="solar:alt-arrow-down-linear"
-                      className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-zinc-500"
+                      className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-encre-2"
                       width={20}
                     />
                   </summary>
-                  <div className="px-6 pb-6 text-zinc-400 leading-relaxed">{faq.answer}</div>
+                  <div className="px-6 pb-6 text-encre-2 leading-relaxed">{faq.answer}</div>
                 </details>
               ))}
             </div>
@@ -465,19 +456,19 @@ export default async function LocationStandPage() {
         </section>
 
         {/* CTA final */}
-        <section className="py-24 px-6 border-t border-white/5">
+        <section className="s-moutarde py-24 px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Un salon à <span className="gradient-text">Montbéliard</span>, une soirée à <span className="gradient-text">Belfort</span> ?
+            <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+              Un salon à <span className="titre-couleur">Montbéliard</span>, une soirée à <span className="titre-couleur">Belfort</span> ?
             </h2>
-            <p className="text-zinc-400 mb-8 max-w-2xl mx-auto">
+            <p className="text-encre-2 mb-8 max-w-2xl mx-auto">
               Dites-nous la surface, le lieu et les dates. Le reste, c&apos;est notre métier depuis 1996.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
                 prefetch={false}
                 href="/contact"
-                className="group px-10 py-5 rounded-full gradient-bg font-semibold text-lg text-white hover:shadow-xl hover:shadow-[#7928ca]/30 transition-all duration-300 inline-flex items-center"
+                className="group px-10 py-5 rounded-full bouton font-semibold text-lg transition-all duration-300 inline-flex items-center"
               >
                 Décrire mon projet
                 <Icon icon="solar:arrow-right-linear" className="ml-3 group-hover:translate-x-2 transition-transform" width={24} />
@@ -485,7 +476,7 @@ export default async function LocationStandPage() {
               <Link
                 prefetch={false}
                 href="/rendez-vous"
-                className="px-10 py-5 rounded-full bg-white/5 border border-white/10 font-semibold text-lg text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                className="bouton-2 px-10 py-5 rounded-full font-semibold text-lg transition-all duration-300 inline-flex items-center"
               >
                 <Icon icon="solar:calendar-linear" className="mr-3" width={24} />
                 Réserver un créneau

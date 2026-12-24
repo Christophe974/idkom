@@ -1,10 +1,10 @@
+import { insecable } from '@/lib/typo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Icon } from '@iconify/react';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
-import AmbientBackground from '@/components/AmbientBackground';
 import Counter from '@/components/Counter';
 import ProjetCard from '@/components/ProjetCard';
 import { getHomepageData, getProjetBySlug, type Projet } from '@/lib/api';
@@ -87,7 +87,6 @@ const formats = [
       "Western, casino, années 90 : un décor, des tables de jeu, une monnaie sur le téléphone de chacun et une vente aux enchères pour finir. 53 cowboys l'ont vécue au Domaine les 12 Ponts.",
     href: '/animations/la-ruee-vers-l-or',
     linkLabel: "La Ruée vers l'Or",
-    color: '#f59e0b',
   },
   {
     icon: 'solar:users-group-two-rounded-linear',
@@ -96,7 +95,6 @@ const formats = [
       'Des équipes mélangées, des défis courts, un classement qui bouge sur grand écran. Les services qui ne se parlent jamais finissent par se tutoyer.',
     href: '/team-building',
     linkLabel: 'Le team building',
-    color: '#22c55e',
   },
   {
     icon: 'solar:music-notes-linear',
@@ -105,7 +103,6 @@ const formats = [
       "Chacun joue sur son téléphone, les extraits passent sur l'écran, le classement tombe à chaque manche. De 20 à 200 joueurs, au micro avec un animateur.",
     href: '/animations/le-blind-test',
     linkLabel: 'Le blind test',
-    color: '#ff2d55',
   },
   {
     icon: 'solar:chat-square-like-linear',
@@ -114,7 +111,6 @@ const formats = [
       "Un quiz en direct pour faire passer le message, des collaborateurs filmés pour jouer les réponses, un vote à main levée sur téléphone. La salle reste jusqu'au bout.",
     href: '/realisations/ag-credit-mutuel-belfort-centre-kinepolis-saynetes-quiz-bar-a-goodies',
     linkLabel: "L'AG au Kinépolis de Belfort",
-    color: '#00d4ff',
   },
   {
     icon: 'solar:gift-linear',
@@ -123,7 +119,6 @@ const formats = [
       "Une photo, un objet choisi, et le cadeau sort de l'atelier pendant l'apéritif : magnet, miroir, planche gravée au prénom. Chacun repart avec le sien.",
     href: '/animations/le-bar-goodies',
     linkLabel: 'Le bar à goodies',
-    color: '#ec4899',
   },
   {
     icon: 'solar:key-minimalistic-square-linear',
@@ -132,7 +127,6 @@ const formats = [
       "Une énigme écrite pour votre entreprise, jouée dans vos murs ou dans la ville. 70 minutes pour que les nouveaux arrivants connaissent déjà tout le monde.",
     href: '/animations/operation-103',
     linkLabel: 'Opération 103, à Belfort',
-    color: '#7928ca',
   },
 ];
 
@@ -210,7 +204,6 @@ export default async function SeminaireSoireeEntreprisePage() {
 
   return (
     <>
-      <AmbientBackground />
       <NavbarServer />
 
       <main className="relative z-10 min-h-screen">
@@ -219,23 +212,23 @@ export default async function SeminaireSoireeEntreprisePage() {
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="animate-fade-in-up">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ff2d55]/10 border border-[#ff2d55]/20 text-sm text-[#ff2d55] mb-6">
+                <div className="inline-flex items-center gap-2 px-4 py-2 etiquette text-sm mb-6">
                   <Icon icon="solar:confetti-linear" width={18} />
                   Montbéliard · Belfort · Besançon · Mulhouse
                 </div>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-encre leading-tight mb-6">
                   Animation de séminaire
                   <br />
-                  <span className="gradient-text">et soirée d&apos;entreprise</span>
+                  <span className="titre-couleur">et soirée d&apos;entreprise</span>
                 </h1>
-                <p className="text-lg text-zinc-400 mb-4 max-w-xl leading-relaxed">
+                <p className="text-lg text-encre-2 mb-4 max-w-xl leading-relaxed">
                   Deux jours de formation viennent de se terminer. À 20 heures, la salle de réunion
                   est devenue un saloon : roulette, duels, blind test, et une monnaie qui grossit
                   sur le téléphone de chacun. À minuit, le dernier lot part aux enchères
                   sous les sifflets de toute l&apos;équipe.
                 </p>
-                <p className="text-zinc-500 mb-8 max-w-xl leading-relaxed">
-                  Soirées à thème, team building, <Link href="/animations" className="text-[#ff2d55] hover:underline">animations</Link> et
+                <p className="text-encre-2 mb-8 max-w-xl leading-relaxed">
+                  Soirées à thème, team building, <Link href="/animations" className="text-accent hover:underline">animations</Link> et
                   assemblées générales : on écrit le déroulé, on apporte les écrans, le son et les jeux,
                   et on anime jusqu&apos;au bout.
                 </p>
@@ -243,7 +236,7 @@ export default async function SeminaireSoireeEntreprisePage() {
                   <Link
                     prefetch={false}
                     href="/contact"
-                    className="group px-8 py-4 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all duration-300 inline-flex items-center"
+                    className="group px-8 py-4 rounded-full bouton font-medium transition-all duration-300 inline-flex items-center"
                   >
                     Raconter mon événement
                     <Icon icon="solar:arrow-right-linear" className="ml-2 group-hover:translate-x-1 transition-transform" width={20} />
@@ -251,7 +244,7 @@ export default async function SeminaireSoireeEntreprisePage() {
                   <Link
                     prefetch={false}
                     href="/realisations/la-ruee-vers-l-or-soiree-western-swapn-domaine-des-12-ponts"
-                    className="px-8 py-4 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                    className="bouton-2 px-8 py-4 rounded-full font-medium transition-all duration-300 inline-flex items-center"
                   >
                     <Icon icon="solar:play-circle-linear" className="mr-2" width={20} />
                     La soirée western
@@ -260,7 +253,7 @@ export default async function SeminaireSoireeEntreprisePage() {
               </div>
 
               <div className="relative animate-fade-in-up delay-200">
-                <div className="aspect-[4/3] rounded-3xl bg-gradient-to-br from-zinc-800/50 to-zinc-900/50 border border-white/10 overflow-hidden relative">
+                <div className="aspect-[4/3] rounded-3xl carte overflow-hidden relative">
                   <Image
                     src={HERO_IMAGE}
                     alt="Table de roulette pendant la soirée western « La Ruée vers l'Or », séminaire SWAPN au Domaine les 12 Ponts"
@@ -269,16 +262,15 @@ export default async function SeminaireSoireeEntreprisePage() {
                     priority
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent"></div>
                 </div>
-                <div className="absolute -bottom-6 -left-6 p-4 rounded-2xl bg-zinc-900/90 backdrop-blur-sm border border-white/10 shadow-xl">
+                <div className="absolute -bottom-6 -left-6 p-4 rounded-2xl carte shadow-xl">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center">
-                      <Icon icon="solar:cup-star-linear" className="text-white" width={24} />
+                    <div className="w-12 h-12 rounded-xl pave flex items-center justify-center">
+                      <Icon icon="solar:cup-star-linear" className="text-encre" width={24} />
                     </div>
                     <div>
-                      <p className="text-2xl font-bold text-white">77 duels</p>
-                      <p className="text-xs text-zinc-500">joués en une soirée par 53 collègues</p>
+                      <p className="text-2xl font-bold text-encre">77 duels</p>
+                      <p className="text-xs text-encre-2">joués en une soirée par 53 collègues</p>
                     </div>
                   </div>
                 </div>
@@ -288,24 +280,24 @@ export default async function SeminaireSoireeEntreprisePage() {
         </section>
 
         {/* Chiffres */}
-        <section className="py-12 px-6 border-y border-white/5 bg-zinc-900/30">
+        <section className="s-nuit py-12 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <div className="text-center">
-                <p className="text-4xl md:text-5xl font-bold gradient-text mb-2"><Counter target={151} /></p>
-                <p className="text-sm text-zinc-500">Joueurs sur un seul blind test</p>
+                <p className="text-4xl md:text-5xl font-bold titre-couleur mb-2"><Counter target={151} /></p>
+                <p className="text-sm text-encre-2">Joueurs sur un seul blind test</p>
               </div>
               <div className="text-center">
-                <p className="text-4xl md:text-5xl font-bold gradient-text mb-2"><Counter target={200} /></p>
-                <p className="text-sm text-zinc-500">Cadeaux fabriqués en une soirée</p>
+                <p className="text-4xl md:text-5xl font-bold titre-couleur mb-2"><Counter target={200} /></p>
+                <p className="text-sm text-encre-2">Cadeaux fabriqués en une soirée</p>
               </div>
               <div className="text-center">
-                <p className="text-4xl md:text-5xl font-bold gradient-text mb-2"><Counter target={30} /> ans</p>
-                <p className="text-sm text-zinc-500">D&apos;événements en Franche-Comté</p>
+                <p className="text-4xl md:text-5xl font-bold titre-couleur mb-2"><Counter target={30} /> ans</p>
+                <p className="text-sm text-encre-2">D&apos;événements en Franche-Comté</p>
               </div>
               <div className="text-center">
-                <p className="text-4xl md:text-5xl font-bold gradient-text mb-2"><Counter target={600} />+</p>
-                <p className="text-sm text-zinc-500">Projets livrés</p>
+                <p className="text-4xl md:text-5xl font-bold titre-couleur mb-2"><Counter target={600} />+</p>
+                <p className="text-sm text-encre-2">Projets livrés</p>
               </div>
             </div>
           </div>
@@ -315,10 +307,10 @@ export default async function SeminaireSoireeEntreprisePage() {
         <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Ce que vos équipes <span className="gradient-text">vont vivre</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Ce que vos équipes <span className="titre-couleur">vont vivre</span>
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 Un après-midi de séminaire, une soirée de fin d&apos;année, une assemblée générale :
                 chaque format a déjà été joué, et se réécrit à votre nom.
               </p>
@@ -328,21 +320,20 @@ export default async function SeminaireSoireeEntreprisePage() {
               {formats.map((item, index) => (
                 <div
                   key={item.title}
-                  className="group p-6 rounded-3xl bg-zinc-900/50 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-500 hover:-translate-y-2 animate-fade-in-up flex flex-col"
+                  className="group p-6 rounded-3xl carte transition-all duration-500 hover:-translate-y-2 animate-fade-in-up flex flex-col"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
                   <div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-transform duration-500 group-hover:scale-110"
-                    style={{ backgroundColor: `${item.color}15`, borderColor: `${item.color}30`, borderWidth: 1 }}
+                    className="pave w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-transform duration-500 group-hover:scale-110"
                   >
-                    <Icon icon={item.icon} style={{ color: item.color }} width={28} />
+                    <Icon icon={item.icon} width={28} />
                   </div>
-                  <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                  <p className="text-zinc-500 text-sm leading-relaxed flex-1">{item.description}</p>
+                  <h3 className="text-xl font-semibold text-encre mb-2">{item.title}</h3>
+                  <p className="text-encre-2 text-sm leading-relaxed flex-1">{item.description}</p>
                   <Link
                     prefetch={false}
                     href={item.href}
-                    className="mt-4 inline-flex items-center gap-2 text-sm text-zinc-300 hover:text-[#ff2d55] transition-colors"
+                    className="mt-4 inline-flex items-center gap-2 text-sm text-encre hover:text-accent transition-colors"
                   >
                     {item.linkLabel}
                     <Icon icon="solar:arrow-right-linear" width={16} />
@@ -354,18 +345,18 @@ export default async function SeminaireSoireeEntreprisePage() {
             <Link
               prefetch={false}
               href="/animations/pulse"
-              className="group mt-10 flex flex-col md:flex-row md:items-center gap-4 p-6 md:p-8 rounded-3xl bg-gradient-to-r from-[#ff2d55]/10 via-[#7928ca]/10 to-transparent border border-white/10 hover:border-[#ff2d55]/40 transition-colors"
+              className="group mt-10 flex flex-col md:flex-row md:items-center gap-4 p-6 md:p-8 rounded-3xl encart transition-colors"
             >
-              <div className="w-14 h-14 rounded-2xl gradient-bg flex items-center justify-center flex-shrink-0">
-                <Icon icon="solar:gamepad-linear" className="text-white" width={28} />
+              <div className="w-14 h-14 rounded-2xl pave flex items-center justify-center flex-shrink-0">
+                <Icon icon="solar:gamepad-linear" className="text-encre" width={28} />
               </div>
               <div className="flex-1">
-                <p className="text-xl font-semibold text-white">Le fil rouge de ces soirées : PULSE</p>
-                <p className="text-zinc-400 text-sm mt-1">
+                <p className="text-xl font-semibold text-encre">Le fil rouge de ces soirées : PULSE</p>
+                <p className="text-encre-2 text-sm mt-1">
                   Un seul jeu sur le téléphone de chacun, du badge d&apos;arrivée aux enchères, avec le classement en direct sur grand écran.
                 </p>
               </div>
-              <span className="inline-flex items-center gap-2 text-sm text-zinc-300 group-hover:text-[#ff2d55] transition-colors">
+              <span className="inline-flex items-center gap-2 text-sm text-encre group-hover:text-accent transition-colors">
                 Découvrir PULSE
                 <Icon icon="solar:arrow-right-linear" className="group-hover:translate-x-1 transition-transform" width={16} />
               </span>
@@ -374,13 +365,13 @@ export default async function SeminaireSoireeEntreprisePage() {
         </section>
 
         {/* Comment ça se passe */}
-        <section className="py-24 px-6 bg-gradient-to-b from-transparent via-[#7928ca]/5 to-transparent">
+        <section className="s-vert py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Vous recevez, <span className="gradient-text">on anime</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Vous recevez, <span className="titre-couleur">on anime</span>
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 Pas de prestataires à coordonner : le jeu, l&apos;écran, le son et l&apos;animateur viennent ensemble.
               </p>
             </div>
@@ -389,26 +380,26 @@ export default async function SeminaireSoireeEntreprisePage() {
               {steps.map((step, index) => (
                 <div
                   key={step.title}
-                  className="relative p-8 rounded-3xl bg-zinc-900/50 backdrop-blur-sm border border-white/10 animate-fade-in-up"
+                  className="relative p-8 rounded-3xl carte animate-fade-in-up"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <span className="absolute top-6 right-6 text-5xl font-bold text-white/5">{index + 1}</span>
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#ff2d55]/20 to-[#7928ca]/20 border border-white/10 flex items-center justify-center mb-6">
-                    <Icon icon={step.icon} className="text-white" width={32} />
+                  <span className="absolute top-6 right-6 text-5xl font-bold text-encre/15">{index + 1}</span>
+                  <div className="w-16 h-16 rounded-2xl pave flex items-center justify-center mb-6">
+                    <Icon icon={step.icon} className="text-encre" width={32} />
                   </div>
-                  <h3 className="text-xl font-semibold text-white mb-3">{step.title}</h3>
-                  <p className="text-zinc-500 text-sm leading-relaxed">{step.description}</p>
+                  <h3 className="text-xl font-semibold text-encre mb-3">{step.title}</h3>
+                  <p className="text-encre-2 text-sm leading-relaxed">{step.description}</p>
                 </div>
               ))}
             </div>
 
             <div className="mt-12 flex flex-wrap justify-center gap-3">
               {zones.map((zone) => (
-                <span key={zone} className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-zinc-300">
+                <span key={zone} className="px-4 py-2 rounded-full bg-voile border border-trait text-sm text-encre">
                   {zone}
                 </span>
               ))}
-              <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-zinc-500">
+              <span className="px-4 py-2 rounded-full bg-voile border border-trait text-sm text-encre-2">
                 et partout en France
               </span>
             </div>
@@ -419,25 +410,25 @@ export default async function SeminaireSoireeEntreprisePage() {
         <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Les lieux que nous <span className="gradient-text">connaissons</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Les lieux que nous <span className="titre-couleur">connaissons</span>
               </h2>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-encre-2 max-w-2xl mx-auto">
                 Domaine, salle de spectacle, cinéma ou salle de réunion : on connaît les prises, les accès et les horaires.
               </p>
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {venues.map((venue) => (
-                <div key={venue.name} className="p-6 rounded-2xl bg-zinc-900/50 border border-white/10 flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#ff2d55]/10 border border-[#ff2d55]/20 flex items-center justify-center flex-shrink-0">
-                    <Icon icon="solar:map-point-linear" className="text-[#ff2d55]" width={20} />
+                <div key={venue.name} className="p-6 rounded-2xl carte flex items-start gap-4">
+                  <div className="pave w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Icon icon="solar:map-point-linear" className="text-accent" width={20} />
                   </div>
                   <div>
-                    <p className="text-white font-medium">
-                      {venue.name} <span className="text-zinc-500 font-normal">· {venue.city}</span>
+                    <p className="text-encre font-medium">
+                      {venue.name} <span className="text-encre-2 font-normal">· {venue.city}</span>
                     </p>
-                    <p className="text-zinc-500 text-sm">{venue.detail}</p>
+                    <p className="text-encre-2 text-sm">{venue.detail}</p>
                   </div>
                 </div>
               ))}
@@ -447,19 +438,19 @@ export default async function SeminaireSoireeEntreprisePage() {
 
         {/* Réalisations */}
         {projets.length > 0 && (
-          <section className="py-24 px-6 bg-zinc-900/30">
+          <section className="s-blanc py-24 px-6">
             <div className="max-w-7xl mx-auto">
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
                 <div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-white">
-                    Des soirées <span className="gradient-text">qu&apos;on raconte encore</span>
+                  <h2 className="text-3xl md:text-4xl font-bold text-encre">
+                    Des soirées <span className="titre-couleur">qu&apos;on raconte encore</span>
                   </h2>
-                  <p className="text-zinc-500 mt-2">Séminaires, anniversaires d&apos;entreprise, assemblées générales : ce qui s&apos;y est passé.</p>
+                  <p className="text-encre-2 mt-2">Séminaires, anniversaires d&apos;entreprise, assemblées générales : ce qui s&apos;y est passé.</p>
                 </div>
                 <Link
                   prefetch={false}
                   href="/realisations"
-                  className="text-sm text-zinc-400 hover:text-white transition-colors flex items-center gap-2 group"
+                  className="text-sm text-encre-2 hover:text-encre transition-colors flex items-center gap-2 group"
                 >
                   Toutes nos réalisations
                   <Icon icon="solar:arrow-right-linear" className="group-hover:translate-x-1 transition-transform" width={16} />
@@ -476,9 +467,9 @@ export default async function SeminaireSoireeEntreprisePage() {
 
         {/* Fin d'année */}
         <section className="py-16 px-6">
-          <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-br from-[#ff2d55]/10 via-[#7928ca]/10 to-transparent border border-white/10 p-8 md:p-12 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Une soirée de fin d&apos;année à prévoir ?</h2>
-            <p className="text-zinc-400 max-w-2xl mx-auto mb-6">
+          <div className="max-w-5xl mx-auto rounded-3xl encart p-8 md:p-12 text-center">
+            <h2 className="text-2xl md:text-3xl font-bold text-encre mb-4">Une soirée de fin d&apos;année à prévoir ?</h2>
+            <p className="text-encre-2 max-w-2xl mx-auto mb-6">
               Au Domaine les 12 Ponts, une soirée de Noël clé en main pour vos équipes : le repas, les jeux et l&apos;ambiance, tout est prévu.
               Et pour l&apos;arbre de Noël des familles, le goûter se sert dans un village d&apos;échoppes givrées, monté chez vous.
             </p>
@@ -486,7 +477,7 @@ export default async function SeminaireSoireeEntreprisePage() {
               <Link
                 prefetch={false}
                 href="/noel-en-bande-organisee"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full gradient-bg font-medium text-white hover:shadow-lg hover:shadow-[#7928ca]/25 transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bouton font-medium transition-all"
               >
                 Noël en bande organisée
                 <Icon icon="solar:arrow-right-linear" width={18} />
@@ -494,7 +485,7 @@ export default async function SeminaireSoireeEntreprisePage() {
               <Link
                 prefetch={false}
                 href="/animations/village-givre"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/10 font-medium text-white hover:bg-white/10 transition-all"
+                className="bouton-2 inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all"
               >
                 Le Village Givré
                 <Icon icon="solar:arrow-right-linear" width={18} />
@@ -507,24 +498,24 @@ export default async function SeminaireSoireeEntreprisePage() {
         <section className="py-24 px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Questions <span className="gradient-text">fréquentes</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-encre mb-4">
+                Questions <span className="titre-couleur">fréquentes</span>
               </h2>
-              <p className="text-zinc-400">Formats, nombre de participants, matériel, délais : les réponses courtes.</p>
+              <p className="text-encre-2">Formats, nombre de participants, matériel, délais : les réponses courtes.</p>
             </div>
 
             <div className="space-y-4">
               {faqs.map((faq) => (
-                <details key={faq.question} className="group rounded-2xl bg-zinc-900/50 border border-white/10 overflow-hidden">
-                  <summary className="flex items-center justify-between cursor-pointer p-6 text-white font-medium hover:bg-white/5 transition-colors">
-                    <span className="pr-4">{faq.question}</span>
+                <details key={faq.question} className="group rounded-2xl carte overflow-hidden">
+                  <summary className="flex items-center justify-between cursor-pointer p-6 text-encre font-medium hover:bg-voile transition-colors">
+                    <span className="pr-4">{insecable(faq.question)}</span>
                     <Icon
                       icon="solar:alt-arrow-down-linear"
-                      className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-zinc-500"
+                      className="flex-shrink-0 transition-transform duration-300 group-open:rotate-180 text-encre-2"
                       width={20}
                     />
                   </summary>
-                  <div className="px-6 pb-6 text-zinc-400 leading-relaxed">{faq.answer}</div>
+                  <div className="px-6 pb-6 text-encre-2 leading-relaxed">{faq.answer}</div>
                 </details>
               ))}
             </div>
@@ -532,19 +523,19 @@ export default async function SeminaireSoireeEntreprisePage() {
         </section>
 
         {/* CTA final */}
-        <section className="py-24 px-6 border-t border-white/5">
+        <section className="s-moutarde py-24 px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Un séminaire à <span className="gradient-text">Besançon</span>, une soirée à <span className="gradient-text">Belfort</span> ?
+            <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
+              Un séminaire à <span className="titre-couleur">Besançon</span>, une soirée à <span className="titre-couleur">Belfort</span> ?
             </h2>
-            <p className="text-zinc-400 mb-8 max-w-2xl mx-auto">
+            <p className="text-encre-2 mb-8 max-w-2xl mx-auto">
               Dites-nous combien vous serez, où et quand. On revient avec un déroulé et un prix.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
                 prefetch={false}
                 href="/contact"
-                className="group px-10 py-5 rounded-full gradient-bg font-semibold text-lg text-white hover:shadow-xl hover:shadow-[#7928ca]/30 transition-all duration-300 inline-flex items-center"
+                className="group px-10 py-5 rounded-full bouton font-semibold text-lg transition-all duration-300 inline-flex items-center"
               >
                 Raconter mon événement
                 <Icon icon="solar:arrow-right-linear" className="ml-3 group-hover:translate-x-2 transition-transform" width={24} />
@@ -552,7 +543,7 @@ export default async function SeminaireSoireeEntreprisePage() {
               <Link
                 prefetch={false}
                 href="/rendez-vous"
-                className="px-10 py-5 rounded-full bg-white/5 border border-white/10 font-semibold text-lg text-white hover:bg-white/10 transition-all duration-300 inline-flex items-center"
+                className="bouton-2 px-10 py-5 rounded-full font-semibold text-lg transition-all duration-300 inline-flex items-center"
               >
                 <Icon icon="solar:calendar-linear" className="mr-3" width={24} />
                 Réserver un créneau
