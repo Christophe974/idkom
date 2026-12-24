@@ -667,8 +667,8 @@ ${devisForm.message}`;
 
       {/* Devis Modal */}
       {showDevisModal && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 nuit bg-nuit/80 backdrop-blur-sm">
-          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl carte p-8">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center px-4 pb-4 pt-[5.5rem] nuit bg-nuit/80 backdrop-blur-sm">
+          <div className="w-full max-w-2xl max-h-full overflow-y-auto rounded-3xl carte p-8">
             {devisSuccess ? (
               <div className="text-center py-12">
                 <div className="w-20 h-20 rounded-full bg-vert/20 flex items-center justify-center mx-auto mb-6">
