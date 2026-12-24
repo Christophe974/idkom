@@ -68,7 +68,7 @@ export default function SalleSoiree() {
           <p className="max-w-sm text-lg leading-relaxed">Tournez l’heure : la réunion de l’après-midi devient la soirée dont on parle le lundi.</p>
         </div>
 
-        <div className="overflow-hidden rounded-[1.75rem] bg-nuit">
+        <div className="piece overflow-hidden rounded-[1.75rem] bg-nuit">
           <svg viewBox="0 0 900 430" className="block w-full h-auto" role="img" aria-label={`La salle à ${heure} : ${moment.titre}`}>
             <rect width="900" height="330" fill={teinte(t, [[14, '#fbe6cf'], [18, '#f7cfa8'], [20, '#7a2e4d'], [22, '#3a1236'], [24, '#4a1942']])} />
             <rect y="330" width="900" height="100" fill={teinte(t, [[14, '#e3cbb4'], [18, '#d6a67c'], [20, '#8a4a2a'], [22, '#2a0f26'], [24, '#5a2a1c']])} />

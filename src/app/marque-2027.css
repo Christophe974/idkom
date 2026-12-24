@@ -177,10 +177,64 @@ body:has([data-site-public]) :is(h1, h2, h3, h4, .titre) {
 body:has([data-site-public]) .titre-couleur { font-family: 'Gabarito', 'Figtree', system-ui, sans-serif; }
 body:has([data-site-public]) :focus-visible { outline: 3px solid #e8442e; outline-offset: 3px; border-radius: 0.4rem; }
 body:has([data-site-public]) ::selection { background: #f2a900; color: #4a1942; }
-body:has([data-site-public]) .bento-card:hover { box-shadow: none; transform: translateY(-4px) rotate(-0.5deg); }
+body:has([data-site-public]) .bento-card:hover { transform: translateY(-4px) rotate(-0.5deg); }
 body:has([data-site-public]) :is(.timeline-line, .steps-line) { background: #f2a900; opacity: 1; }
 
 body:has([data-site-public]) :is(.bouton, .bouton-2):active { transform: scale(0.95); }
+
+/* ---------- Les blocs : de vraies pièces ----------
+   Prises d'office : carte ou encart en rounded-2xl / 3xl. Ailleurs, ajouter la classe « piece ».
+   Une tranche sous chaque bloc (la teinte foncée du fond qui le porte), et un
+   contour aux cinq couleurs qui se dessine au survol. Sur téléphone, il se
+   dessine quand le bloc arrive au milieu de l'écran. */
+@property --contour { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+.s-creme { --tranche: #ebcba6; }
+.s-blanc { --tranche: #e6c8a6; }
+.s-nuit, .nuit { --tranche: #1f0a1b; }
+.s-vert { --tranche: #12513c; }
+.s-corail { --tranche: #c4492c; }
+.s-moutarde { --tranche: #b57a00; }
+
+body:has([data-site-public]) main :is(:is(.carte, .encart):is(.rounded-2xl, .rounded-3xl), .piece) {
+  --leve: 7px;
+  box-shadow: 0 var(--leve) 0 var(--tranche, #ebcba6), 0 calc(var(--leve) + 16px) 30px -14px rgb(74 25 66 / 0.3);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), --contour 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+}
+body:has([data-site-public]) main .encart:is(.rounded-2xl, .rounded-3xl) { --tranche: #c4492c; --quart: #fff1dc; }
+/* Un bloc posé dans un autre bloc reste à plat. */
+body:has([data-site-public]) main :is(.carte, .encart) :is(.carte, .encart):is(.rounded-2xl, .rounded-3xl) { box-shadow: none; }
+
+body:has([data-site-public]) main :is(:is(.carte, .encart):is(.rounded-2xl, .rounded-3xl), .piece):not(.absolute) { position: relative; }
+body:has([data-site-public]) main :is(:is(.carte, .encart):is(.rounded-2xl, .rounded-3xl), .piece)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 4px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from -40deg,
+    #e8442e calc(var(--contour) * 0.2), #f2a900 0 calc(var(--contour) * 0.4), #4a1942 0 calc(var(--contour) * 0.6),
+    var(--quart, #ff7a59) 0 calc(var(--contour) * 0.8), #1f7a5c 0 var(--contour), transparent 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  --contour: inherit;
+}
+body:has([data-site-public]) main :is(:is(.carte, .encart):is(.rounded-2xl, .rounded-3xl), .piece):is(:focus-within, [open]) { --contour: 100%; }
+@media (hover: hover) {
+  body:has([data-site-public]) main :is(:is(.carte, .encart):is(.rounded-2xl, .rounded-3xl), .piece):hover { --contour: 100%; --leve: 13px; }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Le trait s'anime sur le contour lui-même : l'arrivée du bloc garde sa propre animation. */
+    body:has([data-site-public]) main :is(:is(.carte, .encart):is(.rounded-2xl, .rounded-3xl), .piece) { view-timeline-name: --bloc, --photo; }
+    body:has([data-site-public]) main :is(:is(.carte, .encart):is(.rounded-2xl, .rounded-3xl), .piece)::after {
+      animation: contour-passe linear both;
+      animation-timeline: --bloc;
+      animation-range: cover 22% cover 78%;
+    }
+  }
+}
+@keyframes contour-passe { 0%, 100% { --contour: 0%; } 45%, 65% { --contour: 100%; } }
 
 /* ---------- La bande de fin et son averse de badges ---------- */
 section:has(> [data-badges]) { position: relative; overflow: clip; padding-bottom: 12rem; }
@@ -228,4 +282,5 @@ body:has([data-site-public]) main { overflow-x: clip; }
 
 @media (prefers-reduced-motion: reduce) {
   .bouton, .bouton-2, .pave { transition: none; }
+  body:has([data-site-public]) main :is(:is(.carte, .encart):is(.rounded-2xl, .rounded-3xl), .piece) { transition: none; }
 }

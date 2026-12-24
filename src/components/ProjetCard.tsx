@@ -12,7 +12,7 @@ interface ProjetCardProps {
 /** Une réalisation : la photo, le titre, le lieu. */
 export default function ProjetCard({ projet }: ProjetCardProps) {
   return (
-    <Link prefetch={false} href={`/realisations/${projet.slug}`} className="group carte flex flex-col overflow-hidden rounded-[1.75rem] transition-transform duration-300 hover:-translate-y-1">
+    <Link prefetch={false} href={`/realisations/${projet.slug}`} className="group carte piece flex flex-col overflow-hidden rounded-[1.75rem] transition-transform duration-300 hover:-translate-y-1">
       <div className="relative aspect-[4/3] overflow-hidden" style={couleurEtiquette(projet.category?.color)}>
         {projet.image?.url && (
           <Image

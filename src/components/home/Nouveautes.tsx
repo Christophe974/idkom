@@ -76,7 +76,7 @@ export default function Nouveautes() {
               delay={(i % 3) * 80}
               className={n.grande ? 'lg:col-span-3' : `lg:col-span-2 ${i === nouveautes.length - 1 ? 'sm:col-span-2' : ''}`}
             >
-              <Link prefetch={false} href={n.href} className={`${s.carteNouveaute} carte group`}>
+              <Link prefetch={false} href={n.href} className={`${s.carteNouveaute} carte piece group`}>
                 <div className={`relative overflow-hidden ${n.grande ? 'h-60 md:h-72' : 'h-60'}`}>
                   {n.image ? (
                     <Image

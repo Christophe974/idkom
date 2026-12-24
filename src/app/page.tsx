@@ -130,7 +130,7 @@ export default async function Home() {
                     <span className="mt-2 block font-semibold leading-snug">{c.texte}</span>
                   </>
                 );
-                const classe = `${s.bloc} block rounded-3xl p-5 md:p-6 text-aubergine`;
+                const classe = `${s.bloc} block piece rounded-3xl p-5 md:p-6 text-aubergine`;
                 return c.href ? (
                   <Link key={c.texte} prefetch={false} href={c.href} className={classe} style={{ background: c.fond }}>{contenu}</Link>
                 ) : (
@@ -168,7 +168,7 @@ export default async function Home() {
                   key={f.href}
                   prefetch={false}
                   href={f.href}
-                  className={`${s.bloc} titre flex min-h-40 md:min-h-48 flex-col justify-between gap-5 rounded-[1.75rem] p-5 md:p-7 text-xl md:text-2xl font-bold leading-tight`}
+                  className={`${s.bloc} piece titre flex min-h-40 md:min-h-48 flex-col justify-between gap-5 rounded-[1.75rem] p-5 md:p-7 text-xl md:text-2xl font-bold leading-tight`}
                   style={{ background: f.fond, color: f.encre }}
                 >
                   <Picto nom={f.picto} className="h-12 md:h-16 w-auto self-start" />
