@@ -1,294 +1,197 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Icon } from '@iconify/react';
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import BookingCalendar from '@/components/BookingCalendar';
-import BookingTimeSlots from '@/components/BookingTimeSlots';
-import BookingForm, { BookingFormValues } from '@/components/BookingForm';
-import BookingConfirmation from '@/components/BookingConfirmation';
-import { getBookingSettings, submitBooking, BookingSettings, BookingResult, SiteSettings, Social } from '@/lib/api';
-
-type BookingStep = 'date' | 'time' | 'form' | 'confirmation';
+import {
+  getAvailableDates, getBookingSettings, submitBooking,
+  type BookingResult, type DateAvailability, type SiteSettings, type Social,
+} from '@/lib/api';
+import Calendrier from './Calendrier';
+import Creneaux, { HeuresEnAttente } from './Creneaux';
+import Feuille from './Feuille';
+import Coordonnees, { type CoordonneesValeurs } from './Coordonnees';
+import Confirmation from './Confirmation';
 
 interface BookingPageClientProps {
   site: SiteSettings;
   social: Social;
 }
 
-const STEPS = [
-  { key: 'date', label: 'Date', icon: 'solar:calendar-linear' },
-  { key: 'time', label: 'Heure', icon: 'solar:clock-circle-linear' },
-  { key: 'form', label: 'Infos', icon: 'solar:user-linear' },
-  { key: 'confirmation', label: 'Confirmé', icon: 'solar:check-circle-linear' },
-] as const;
+const enCle = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+/** Le lecteur d'écran et le clavier suivent le changement d'étape. */
+const prendreFocus = (el: HTMLElement | null) => el?.focus({ preventScroll: true });
+
+/** Les mois entre aujourd'hui et la dernière date réservable. */
+function moisOuverts(joursMax: number) {
+  const debut = new Date();
+  const fin = new Date(debut.getFullYear(), debut.getMonth(), debut.getDate() + joursMax);
+  const liste: string[] = [];
+  for (let d = new Date(debut.getFullYear(), debut.getMonth(), 1); d <= fin; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) liste.push(enCle(d).slice(0, 7));
+  return liste;
+}
 
 export default function BookingPageClient({ site, social }: BookingPageClientProps) {
-  const [step, setStep] = useState<BookingStep>('date');
-  const [settings, setSettings] = useState<BookingSettings | null>(null);
-  const [selectedDate, setSelectedDate] = useState<string | null>(null);
-  const [selectedTime, setSelectedTime] = useState<string | null>(null);
-  const [bookingResult, setBookingResult] = useState<BookingResult | null>(null);
-  const [clientName, setClientName] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState('');
-  const [loadingSettings, setLoadingSettings] = useState(true);
-  // Mode « démo porte-clés NFC » (via ?motif=demo) : copie orientée démo produit.
-  const [isDemo, setIsDemo] = useState(false);
+  const [etat, setEtat] = useState<'chargement' | 'ouvert' | 'ferme'>('chargement');
+  // Pas de date au rendu serveur : la page est gardée en cache, « aujourd'hui » se lit chez le visiteur.
+  const [mois, setMois] = useState<string[]>([]);
+  const [affiche, setAffiche] = useState('');
+  const [dates, setDates] = useState<Map<string, DateAvailability>>(new Map());
+  const [date, setDate] = useState<string | null>(null);
+  const [heure, setHeure] = useState<string | null>(null);
+  const [resultat, setResultat] = useState<BookingResult | null>(null);
+  const [prenom, setPrenom] = useState('');
+  const [envoi, setEnvoi] = useState(false);
+  const [erreur, setErreur] = useState('');
+  // Mode « démo porte-clés NFC » (via ?motif=demo) : textes orientés démo produit.
+  const [demo, setDemo] = useState(false);
+  const zoneHeures = useRef<HTMLDivElement>(null);
+  const carte = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search);
-    setIsDemo(p.get('motif') === 'demo' || p.get('demo') === '1');
+    let actif = true;
+    (async () => {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('motif') === 'demo' || p.get('demo') === '1') setDemo(true);
+      const reglages = await getBookingSettings().catch(() => null);
+      if (!actif) return;
+      if (!reglages?.enabled) return setEtat('ferme');
+      const liste = moisOuverts(reglages.max_advance_days);
+      setMois(liste);
+      setAffiche(liste[0]);
+      const reponses = await Promise.allSettled(liste.map(getAvailableDates));
+      if (!actif) return;
+      const toutes = reponses.flatMap((r) => (r.status === 'fulfilled' ? r.value.dates : []));
+      const premiere = toutes.find((d) => d.available);
+      if (!premiere) return setEtat('ferme');
+      setDates(new Map(toutes.map((d) => [d.date, d])));
+      setDate(premiere.date);
+      setAffiche(premiere.date.slice(0, 7));
+      setEtat('ouvert');
+    })();
+    return () => { actif = false; };
   }, []);
 
-  useEffect(() => {
-    getBookingSettings()
-      .then(setSettings)
-      .catch(() => setSettings(null))
-      .finally(() => setLoadingSettings(false));
-  }, []);
-
-  const handleSelectDate = (date: string) => {
-    setSelectedDate(date);
-    setSelectedTime(null);
-    setStep('time');
+  const choisirDate = (d: string) => {
+    setDate(d);
+    // Sur téléphone, les heures sont sous le calendrier : on y descend.
+    if (window.innerWidth < 1024) requestAnimationFrame(() => zoneHeures.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   };
 
-  const handleSelectTime = (time: string) => {
-    setSelectedTime(time);
-    setStep('form');
+  const choisirHeure = (h: string | null) => {
+    setHeure(h);
+    setErreur('');
+    requestAnimationFrame(() => carte.current?.scrollIntoView({ block: 'start' }));
   };
 
-  const handleSubmitForm = async (data: BookingFormValues) => {
-    if (!selectedDate || !selectedTime) return;
-
-    setIsSubmitting(true);
-    setError('');
-
+  const reserver = async (c: CoordonneesValeurs) => {
+    if (!date || !heure) return;
+    setEnvoi(true);
+    setErreur('');
     try {
-      const result = await submitBooking({
-        first_name: data.firstName,
-        last_name: data.lastName,
-        email: data.email,
-        phone: data.phone,
-        company: data.company || undefined,
-        date: selectedDate,
-        time: selectedTime,
-        subject: isDemo ? 'Démo porte-clés NFC' : undefined,
+      const r = await submitBooking({
+        first_name: c.prenom,
+        last_name: c.nom,
+        email: c.email,
+        phone: c.telephone,
+        company: c.entreprise || undefined,
+        date,
+        time: heure,
+        subject: demo ? 'Démo porte-clés NFC' : undefined,
       });
-
-      setBookingResult(result);
-      setClientName(`${data.firstName} ${data.lastName}`);
-      setStep('confirmation');
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Une erreur est survenue. Veuillez réessayer.');
+      setPrenom(c.prenom);
+      setResultat(r);
+    } catch (e) {
+      setErreur(e instanceof Error && !e.message.startsWith('Booking API') ? e.message : `La réservation n’est pas passée. Réessayez, ou appelez le ${site.phone}.`);
     } finally {
-      setIsSubmitting(false);
+      setEnvoi(false);
     }
   };
-
-  const stepIndex = STEPS.findIndex((s) => s.key === step);
-
-  // Pas de booking si désactivé ou en chargement
-  if (loadingSettings) {
-    return (
-      <>
-        <Navbar />
-        <main className="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-16">
-          <div className="flex items-center justify-center py-20 gap-3">
-            <Icon icon="solar:spinner-bold" className="animate-spin text-accent-2" width={32} />
-            <span className="text-encre-2">Chargement...</span>
-          </div>
-        </main>
-        <Footer site={site} social={social} />
-      </>
-    );
-  }
-
-  if (!settings?.enabled) {
-    return (
-      <>
-        <Navbar />
-        <main className="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-16">
-          <div className="text-center py-20">
-            <Icon icon="solar:calendar-minimalistic-linear" className="text-encre-3 mx-auto mb-4" width={64} />
-            <h1 className="text-2xl font-bold text-encre mb-4">Prise de rendez-vous indisponible</h1>
-            <p className="text-encre-2 mb-6">
-              Le système de prise de rendez-vous est temporairement désactivé.
-              Contactez-nous directement.
-            </p>
-            <a
-              href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 bouton font-medium rounded-lg transition-opacity"
-            >
-              Nous contacter
-              <Icon icon="solar:arrow-right-linear" width={18} />
-            </a>
-          </div>
-        </main>
-        <Footer site={site} social={social} />
-      </>
-    );
-  }
 
   return (
     <>
       <Navbar />
 
-      <main className="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
-          {/* Left - Info (2 cols) */}
-          <div className="lg:col-span-2">
-            <h1 className="text-4xl md:text-5xl font-bold text-encre mb-6">
-              {isDemo ? (
-                <>Voir un porte-clé NFC <span className="titre-couleur">en vrai</span></>
-              ) : (
-                <>Prendre <span className="titre-couleur">rendez-vous</span></>
-              )}
-            </h1>
-            <p className="text-encre-2 text-lg mb-10">
-              {isDemo
-                ? 'Une démo en visio : on vous montre un porte-clé fini, le scan NFC en direct, et on répond à vos questions. Sans engagement — choisissez votre créneau.'
-                : '30 minutes en visio pour discuter de votre projet. Choisissez un créneau qui vous convient.'}
-            </p>
-
-            {/* Avantages */}
-            <div className="space-y-5">
-              <div className="flex items-start gap-4">
-                <div className="pave w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Icon icon="solar:videocamera-record-linear" className="text-accent" width={20} />
-                </div>
-                <div>
-                  <h3 className="text-encre font-medium text-sm">Visioconférence</h3>
-                  <p className="text-encre-2 text-sm">Rendez-vous en Google Meet, sans déplacement</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="pave w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Icon icon="solar:clock-circle-linear" className="text-accent-2" width={20} />
-                </div>
-                <div>
-                  <h3 className="text-encre font-medium text-sm">{isDemo ? 'Démo en direct' : '30 minutes'}</h3>
-                  <p className="text-encre-2 text-sm">{isDemo ? 'On vous montre un porte-clé fini et son scan NFC' : 'Un échange efficace et ciblé sur vos besoins'}</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="pave w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Icon icon="solar:check-circle-linear" className="text-accent-3" width={20} />
-                </div>
-                <div>
-                  <h3 className="text-encre font-medium text-sm">Confirmation immédiate</h3>
-                  <p className="text-encre-2 text-sm">Email de confirmation + rappel 24h avant</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Stepper (desktop) */}
-            <div className="hidden lg:block mt-12">
-              <div className="space-y-3">
-                {STEPS.map((s, i) => {
-                  const isCurrent = i === stepIndex;
-                  const isDone = i < stepIndex;
-                  return (
-                    <div key={s.key} className="flex items-center gap-3">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium transition-all ${
-                        isDone
-                          ? 'bg-vert/20 text-accent-3'
-                          : isCurrent
-                            ? 'pave'
-                            : 'bg-voile text-encre-3'
-                      }`}>
-                        {isDone ? (
-                          <Icon icon="solar:check-circle-linear" width={16} />
-                        ) : (
-                          <Icon icon={s.icon} width={16} />
-                        )}
-                      </div>
-                      <span className={`text-sm font-medium transition-colors ${
-                        isCurrent ? 'text-encre' : isDone ? 'text-accent-3' : 'text-encre-3'
-                      }`}>
-                        {s.label}
-                      </span>
-                      {i === 0 && selectedDate && (
-                        <span className="text-xs text-encre-2 ml-auto">{selectedDate}</span>
-                      )}
-                      {i === 1 && selectedTime && (
-                        <span className="text-xs text-encre-2 ml-auto">{selectedTime}</span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+      <main className="s-creme px-6 pb-20 pt-28 md:pt-32">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex items-center gap-5 md:gap-7">
+            <img
+              src="/images/christophe-portrait.webp"
+              alt="Christophe Bracchini, fondateur d’iDkom"
+              width={480}
+              height={480}
+              className="hidden h-32 w-32 shrink-0 -rotate-3 rounded-3xl object-cover sm:block"
+            />
+            <div>
+              <h1 className="text-4xl font-bold leading-[1.05] text-encre md:text-6xl">
+                {demo ? <>Voir un porte-clé NFC <span className="titre-couleur">en vrai</span></> : <>Prendre <span className="titre-couleur">rendez-vous</span></>}
+              </h1>
+              <p className="mt-3 max-w-2xl text-lg leading-relaxed">
+                {demo
+                  ? 'Je vous montre un porte-clé fini et son scan en direct, et je réponds à vos questions. En visio, sans engagement.'
+                  : '30 minutes en visio avec moi, Christophe, pour parler de votre projet.'}
+                {!heure && etat !== 'ferme' && ' Choisissez un jour vert, puis une heure.'}
+              </p>
             </div>
           </div>
 
-          {/* Right - Booking Flow (3 cols) */}
-          <div className="lg:col-span-3">
-            {/* Stepper mobile */}
-            <div className="lg:hidden flex items-center justify-center gap-2 mb-6">
-              {STEPS.map((s, i) => (
-                <div key={s.key} className="flex items-center gap-2">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs transition-all ${
-                    i < stepIndex
-                      ? 'bg-vert/20 text-accent-3'
-                      : i === stepIndex
-                        ? 'pave'
-                        : 'bg-voile text-encre-3'
-                  }`}>
-                    {i < stepIndex ? (
-                      <Icon icon="solar:check-circle-linear" width={14} />
-                    ) : (
-                      <Icon icon={s.icon} width={14} />
-                    )}
-                  </div>
-                  {i < STEPS.length - 1 && (
-                    <div className={`w-6 h-0.5 ${i < stepIndex ? 'bg-vert/40' : 'bg-voile'}`} />
+          <div ref={carte} className="mt-8 scroll-mt-24 md:mt-10" data-immobile>
+            {resultat ? (
+              <Confirmation rdv={resultat.booking} prenom={prenom} />
+            ) : etat === 'ferme' ? (
+              <div className="carte rounded-3xl p-8 md:p-12">
+                <h2 className="text-3xl font-bold text-encre">L’agenda en ligne fait une pause</h2>
+                <p className="mt-3 text-lg">Appelez-moi ou laissez un message, on trouvera un moment.</p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="bouton px-6 py-3.5 text-lg">{site.phone}</a>
+                  <Link prefetch={false} href="/contact" className="bouton-2 px-6 py-3.5 text-lg">Laisser un message</Link>
+                </div>
+              </div>
+            ) : date && heure ? (
+              <div className="carte grid items-start gap-10 rounded-3xl p-6 sm:p-8 lg:grid-cols-[auto_1fr] lg:gap-14 lg:p-12">
+                <div className="flex flex-col items-center gap-6 justify-self-center">
+                  <Feuille date={date} heure={heure} />
+                  <button type="button" onClick={() => choisirHeure(null)} className="font-semibold text-encre underline decoration-tomate decoration-2 underline-offset-4">
+                    Changer de créneau
+                  </button>
+                </div>
+                <div>
+                  <h2 ref={prendreFocus} tabIndex={-1} style={{ outline: 'none' }} className="mb-6 text-2xl font-bold text-encre md:text-3xl">Plus que vos coordonnées</h2>
+                  <Coordonnees onEnvoyer={reserver} envoi={envoi} erreur={erreur} />
+                </div>
+              </div>
+            ) : (
+              <div className="carte grid rounded-3xl lg:min-h-[35.5rem] lg:grid-cols-[1.15fr_1fr]">
+                <div className="p-5 sm:p-8 lg:p-10">
+                  {affiche && (
+                    <Calendrier
+                      mois={mois}
+                      affiche={affiche}
+                      onMois={setAffiche}
+                      dates={dates}
+                      chargement={etat === 'chargement'}
+                      choisie={date}
+                      onChoisir={choisirDate}
+                      aujourdhui={enCle(new Date())}
+                    />
                   )}
                 </div>
-              ))}
-            </div>
-
-            <div className="carte rounded-2xl p-6 md:p-8">
-              {step === 'date' && (
-                <BookingCalendar
-                  onSelectDate={handleSelectDate}
-                  selectedDate={selectedDate}
-                  maxAdvanceDays={settings.max_advance_days}
-                />
-              )}
-
-              {step === 'time' && selectedDate && (
-                <BookingTimeSlots
-                  date={selectedDate}
-                  onSelectTime={handleSelectTime}
-                  selectedTime={selectedTime}
-                  onBack={() => setStep('date')}
-                />
-              )}
-
-              {step === 'form' && selectedDate && selectedTime && (
-                <BookingForm
-                  date={selectedDate}
-                  time={selectedTime}
-                  duration={settings.duration}
-                  onSubmit={handleSubmitForm}
-                  onBack={() => setStep('time')}
-                  isSubmitting={isSubmitting}
-                  error={error}
-                />
-              )}
-
-              {step === 'confirmation' && bookingResult && (
-                <BookingConfirmation
-                  booking={bookingResult.booking}
-                  clientName={clientName}
-                />
-              )}
-            </div>
+                <div ref={zoneHeures} className="scroll-mt-20 border-t-2 border-trait p-5 sm:p-8 lg:border-l-2 lg:border-t-0 lg:p-10">
+                  {date ? <Creneaux key={date} date={date} onChoisir={choisirHeure} /> : <HeuresEnAttente />}
+                </div>
+              </div>
+            )}
           </div>
+
+          {!resultat && (
+            <ul className="mt-10 grid gap-x-8 gap-y-3 text-lg sm:grid-cols-3">
+              <li><strong className="text-encre">En visio sur Google Meet.</strong> Un lien, et on se voit.</li>
+              <li><strong className="text-encre">Confirmé tout de suite.</strong> L’e-mail arrive avec le lien.</li>
+              <li><strong className="text-encre">Un rappel la veille.</strong> Pour ne pas y penser d’ici là.</li>
+            </ul>
+          )}
         </div>
       </main>
 

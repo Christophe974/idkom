@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import { submitContactForm } from '@/lib/api';
+import { CHAMP, LIBELLE, enPrenom } from '@/lib/formulaire';
 import { PIECES } from '@/components/home/LogoGeant';
 import Picto, { type NomPicto } from '@/components/home/Picto';
 import PluieBadges from '@/components/mouvement/PluieBadges';
@@ -29,13 +30,9 @@ const PROJETS: Projet[] = [
 const VIDE = { quand: '', combien: '', message: '', prenom: '', nom: '', email: '', telephone: '', entreprise: '' };
 type Champs = typeof VIDE;
 
-const enPrenom = (v: string) => v.trim().toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, a, l) => a + l.toUpperCase());
 const emailValide = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 /** Le CRM écarte sans le dire les messages d'un seul long mot : on prévient plutôt avant l'envoi. */
 const messageValide = (v: string) => v.trim().length >= 5 && (v.trim().length < 12 || /\s/.test(v.trim()));
-
-const CHAMP = 'w-full scroll-mt-40 rounded-xl border-2 border-trait bg-white px-4 py-3 text-base text-encre placeholder-encre-3 transition-colors focus:border-aubergine focus:outline-none';
-const LIBELLE = 'mb-1.5 block font-semibold text-encre';
 
 /** Cinq lettres, cinq réponses : chaque case remplie pose sa pièce. */
 function LogoEnChantier({ lettres }: { lettres: Record<string, boolean> }) {
