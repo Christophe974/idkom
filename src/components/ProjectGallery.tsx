@@ -3,10 +3,13 @@
 import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { Icon } from '@iconify/react';
+import s from './realisation/realisation.module.css';
 
 interface GalleryImage {
   url: string;
   alt?: string;
+  width?: number;
+  height?: number;
 }
 
 interface ProjectGalleryProps {
@@ -17,6 +20,9 @@ export default function ProjectGallery({ images }: ProjectGalleryProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [mounted, setMounted] = useState(false);
   const isOpen = lightboxIndex !== null;
+  // Au-delà de neuf photos : deux rangées qui se croisent.
+  const moitie = Math.ceil(images.length / 2);
+  const rangees = images.length > 9 ? [images.slice(0, moitie), images.slice(moitie)] : [images];
 
   // Necessaire pour createPortal (SSR)
   useEffect(() => setMounted(true), []);
@@ -115,27 +121,26 @@ export default function ProjectGallery({ images }: ProjectGalleryProps) {
 
   return (
     <>
-      {/* Grille */}
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-        {images.map((img, i) => (
-          <button
-            key={i}
-            onClick={() => setLightboxIndex(i)}
-            className="group aspect-video rounded-xl overflow-hidden carte hover:border-aubergine/50 transition-all duration-300 relative"
-          >
-            <img
-              src={img.url}
-              alt={img.alt || `Photo ${i + 1}`}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-            <div className="absolute inset-0 nuit bg-nuit/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
-              <Icon
-                icon="solar:magnifer-linear"
-                width={24}
-                className="text-encre opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              />
-            </div>
-          </button>
+      {/* Pellicule : sur ordinateur elle avance avec la molette, sur téléphone on la fait glisser */}
+      <div className={`${s.pellicule} ${rangees.length > 1 ? s.double : ''}`} data-immobile>
+        {rangees.map((rangee, r) => (
+          <div key={r} className={s.rangee}>
+            {rangee.map((img) => {
+              const i = images.indexOf(img);
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setLightboxIndex(i)}
+                  className={s.photo}
+                  style={{ aspectRatio: img.width && img.height ? `${img.width} / ${img.height}` : '16 / 9' }}
+                  aria-label={`Agrandir : ${img.alt || `photo ${i + 1}`}`}
+                >
+                  <img src={img.url} alt={img.alt || `Photo ${i + 1}`} loading="lazy" />
+                </button>
+              );
+            })}
+          </div>
         ))}
       </div>
 

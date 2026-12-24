@@ -1,0 +1,114 @@
+/* Pages réalisations (habillage 2027) */
+
+/* ---------- Le récit : les lignes s'éclairent quand on les lit ---------- */
+.recit { min-width: 0; }
+.recit :global(p), .recit :global(li) { font-size: 1.125rem; line-height: 1.7; }
+.recit > :global(p) { margin-bottom: 1.4rem; }
+.fait :global(p) { margin: 0.5rem 0 0; font-size: 1.05rem; line-height: 1.5; }
+@media (min-width: 768px) { .recit > :global(p) { font-size: 1.35rem; line-height: 1.6; } }
+
+/* ---------- La journée ---------- */
+.ecran { position: sticky; top: 4.5rem; z-index: 5; height: 42svh; padding: 0.75rem 0 1.25rem; background: #fff1dc; }
+.cadre { height: 100%; overflow: hidden; background: #fff; }
+.vue { position: absolute; inset: 0; opacity: 0; clip-path: inset(100% 0 0 0 round 1.5rem); transition: opacity 0.2s 0.6s, clip-path 0s 0.8s; }
+.vue[data-actif] { z-index: 1; opacity: 1; clip-path: inset(0 round 1.5rem); transition: clip-path 0.75s cubic-bezier(0.2, 0.9, 0.25, 1); }
+.vue img { transform: scale(1.14); transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.vue[data-actif] img { transform: none; }
+.horloge { position: absolute; right: 0.5rem; bottom: 0; z-index: 3; width: 5.5rem; rotate: 6deg; filter: drop-shadow(0 5px 0 #4a1942); }
+.aiguille { transform-origin: 50px 50px; transition: transform 1.3s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.etapes { padding-bottom: 12svh; }
+.moment { display: flex; min-height: 52svh; flex-direction: column; justify-content: center; padding: 1.5rem 0; }
+@media (min-width: 1024px) {
+  .ecran { top: 6rem; height: calc(100svh - 9rem); padding: 1rem 0 2rem; }
+  .horloge { right: -2.5rem; bottom: 0.25rem; width: 10rem; }
+  .moment { min-height: 78svh; opacity: 0.32; transition: opacity 0.5s; }
+  .moment[data-actif] { opacity: 1; }
+}
+
+.foule { display: grid; height: 100%; align-content: center; justify-items: center; gap: 2.2%; padding: 6%; background: #fff; }
+.foule span { width: 100%; max-width: 2.3rem; aspect-ratio: 1; border-radius: 28%; background: var(--c); scale: 0; rotate: -90deg; }
+.vue[data-actif] .foule span { scale: 1; rotate: 0deg; transition: scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.25s + var(--i) * 13ms), rotate 0.45s calc(0.25s + var(--i) * 13ms); }
+.foule span[data-eteint] { background: #ead3c4; }
+.vue[data-actif] .foule span[data-eteint] { scale: 0.55; }
+.finale { gap: 6%; background: #4a1942; }
+.finale span { max-width: 6rem; }
+.vue[data-actif] .finale span { animation: sort 0.6s cubic-bezier(0.5, -0.4, 0.7, 0.5) calc(1.4s + var(--i) * 0.55s) forwards; }
+.vue[data-actif] .finale span[style*='--i:9'], .vue[data-actif] .finale span[style*='--i: 9'] { animation: gagne 0.8s ease-in-out 6.2s infinite alternate; background: #f2a900; }
+@keyframes sort { to { scale: 0; rotate: 120deg; translate: 0 60px; } }
+@keyframes gagne { from { rotate: -8deg; } to { rotate: 8deg; scale: 1.25; } }
+
+/* ---------- Le gramme d'or ---------- */
+.scene { perspective: 1100px; padding: 0.5rem; }
+.lingot {
+  --x: 0; --y: 0;
+  position: relative; aspect-ratio: 3 / 4; max-width: 30rem; margin: auto; overflow: hidden; border-radius: 1.75rem;
+  transform: rotateY(calc(var(--x) * 26deg)) rotateX(calc(var(--y) * -20deg)) rotate(-2deg);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+  box-shadow: 0 12px 0 #1f0a1b, 0 0 90px rgb(242 169 0 / 0.35);
+}
+.lingot::after {
+  content: ''; position: absolute; inset: -40%;
+  background: linear-gradient(105deg, transparent 44%, rgb(255 236 170 / 0.55) 49%, rgb(255 255 255 / 0.75) 50%, rgb(255 236 170 / 0.55) 51%, transparent 56%);
+  mix-blend-mode: soft-light;
+  animation: reflet 4.2s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+@keyframes reflet { 0%, 30% { transform: translateX(-60%); } 85%, 100% { transform: translateX(60%); } }
+.mise { height: 100%; border-radius: inherit; background: #ff7a59; transform-origin: left; }
+.mise[data-record] { background: #f2a900; }
+
+/* ---------- Le clip ---------- */
+.lecture { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; cursor: pointer; }
+.triangle { position: relative; z-index: 1; display: grid; place-items: center; width: clamp(4.5rem, 11vw, 8rem); aspect-ratio: 1; border-radius: 28%; background: #e8442e; color: #fff1dc; box-shadow: 0 9px 0 #a92a18; rotate: -6deg; transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.triangle svg { width: 58%; }
+.lecture:hover .triangle { transform: scale(1.1) rotate(8deg); }
+
+/* ---------- Le journal ---------- */
+.journal { position: relative; display: block; max-width: 34rem; margin: auto; transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1); transform: rotate(2.5deg); }
+.journal::before, .journal::after { content: ''; position: absolute; inset: 0; border-radius: 0.6rem; background: #f3e2c0; box-shadow: 0 2px 14px rgb(31 10 27 / 0.25); transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.journal::before { transform: rotate(-5deg); }
+.journal::after { z-index: 1; background: #fbeccd; transform: rotate(-2.2deg); }
+.journal img { position: relative; z-index: 2; width: 100%; height: auto; border-radius: 0.6rem; box-shadow: 0 2px 14px rgb(31 10 27 / 0.3); }
+.journal:hover { transform: rotate(0) scale(1.02); }
+.journal:hover::before { transform: rotate(-9deg) translateX(-14px); }
+.journal:hover::after { transform: rotate(-4.5deg) translateX(-6px); }
+
+/* ---------- La pellicule de photos ---------- */
+.pellicule { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.rangee { display: flex; width: max-content; gap: 1.25rem; padding: 0.5rem 1.5rem 1.5rem; }
+.rangee + .rangee { margin-top: 0.25rem; }
+.photo { position: relative; flex: none; height: var(--h); overflow: hidden; border-radius: 1.5rem; cursor: zoom-in; scroll-snap-align: center; box-shadow: 0 8px 0 #1f0a1b; }
+.photo img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.photo:hover img { scale: 1.06; }
+.pellicule { --h: 56vw; }
+@media (min-width: 768px) { .pellicule { --h: 24rem; } .double { --h: 15.5rem; } }
+
+/* ---------- Bandeau d'images de la page Réalisations ---------- */
+.defile { display: flex; width: max-content; gap: 1rem; animation: defile 70s linear infinite; }
+.defile > span { position: relative; flex: none; width: clamp(12rem, 21vw, 19rem); aspect-ratio: 16 / 10; overflow: hidden; border-radius: 1.25rem; }
+.defile > span:nth-child(odd) { rotate: -1.5deg; }
+.defile > span:nth-child(even) { rotate: 1.2deg; }
+@keyframes defile { to { transform: translateX(-50%); } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .recit > :global(p), .fait { animation: lecture linear both; animation-timeline: view(); animation-range: entry 10% cover 32%; }
+    .mise { animation: monte linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    @media (min-width: 1024px) {
+      /* La section se fige et la pellicule défile avec la molette. */
+      .pelliculeFixe { view-timeline-name: --pellicule; height: calc(100svh + var(--pas) * 26vh); }
+      .pelliculeFixe > div { position: sticky; top: 0; display: flex; height: 100svh; flex-direction: column; justify-content: center; }
+      .pelliculeFixe .pellicule { overflow: clip; }
+      .pelliculeFixe .rangee { animation: deroule linear both; animation-timeline: --pellicule; animation-range: contain; }
+      .pelliculeFixe .rangee:nth-child(2) { animation-name: enroule; }
+    }
+  }
+}
+@keyframes lecture { from { opacity: 0.18; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes monte { from { transform: scaleX(0); } }
+@keyframes deroule { to { transform: translateX(calc(100vw - 100%)); } }
+@keyframes enroule { from { transform: translateX(calc(100vw - 100%)); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .defile, .lingot::after, .vue[data-actif] .finale span { animation: none !important; }
+  .vue, .vue img, .aiguille, .foule span, .lingot { transition: none !important; }
+}

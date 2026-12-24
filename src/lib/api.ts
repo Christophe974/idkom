@@ -55,7 +55,7 @@ export interface Projet {
   category?: Category;
   image?: { url: string; alt?: string };
   featured_image?: { url: string; alt?: string; width?: number; height?: number };
-  gallery?: { url: string; alt?: string }[];
+  gallery?: { url: string; alt?: string; width?: number; height?: number }[];
   testimonial?: {
     quote: string;
     author: string;
@@ -349,12 +349,12 @@ export async function getProjetBySlug(slug: string): Promise<Projet> {
   // Galerie : tableau d'UUID de médias -> [{url, alt}] en préservant l'ordre
   const gids: string[] = Array.isArray(r.gallery) ? r.gallery : [];
   if (gids.length) {
-    const { data: gm } = await supabase.from('cms_medias').select('id,url,alt_text').in('id', gids);
+    const { data: gm } = await supabase.from('cms_medias').select('id,url,alt_text,width,height').in('id', gids);
     const byId = new Map((gm ?? []).map((x: any) => [x.id, x]));
     projet.gallery = gids
       .map((id) => byId.get(id))
       .filter(Boolean)
-      .map((x: any) => ({ url: x.url, alt: x.alt_text || undefined }));
+      .map((x: any) => ({ url: x.url, alt: x.alt_text || undefined, width: x.width ?? undefined, height: x.height ?? undefined }));
   }
   return projet;
 }

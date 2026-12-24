@@ -1,6 +1,10 @@
 import { Fragment } from 'react';
 import { couleurEtiquette } from '@/lib/couleurs';
 import Link from 'next/link';
+import Image from 'next/image';
+import Counter from '@/components/Counter';
+import CTASection from '@/components/CTASection';
+import s from '@/components/realisation/realisation.module.css';
 import { Icon } from '@iconify/react';
 import { getProjets, getHomepageData } from '@/lib/api';
 import NavbarServer from '@/components/NavbarServer';
@@ -29,16 +33,25 @@ export default async function RealisationsPage({ searchParams }: { searchParams:
     <>
       <NavbarServer />
 
-      <main className="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-16">
-        {/* Header */}
-        <div className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-encre mb-4">
+      <main className="relative z-10">
+        <section className="s-nuit overflow-clip pt-32 pb-16">
+          <div className="mx-auto mb-14 flex max-w-7xl flex-wrap items-end justify-between gap-x-12 gap-y-6 px-6">
+          <h1 className="text-6xl md:text-8xl font-bold leading-none text-encre">
             Nos <span className="titre-couleur">réalisations</span>
           </h1>
-          <p className="text-encre-2 text-lg max-w-2xl">
+          <p className="text-lg md:text-xl max-w-md leading-relaxed">
             Chaque projet est une histoire unique. Découvrez comment nous transformons les idées en expériences mémorables.
           </p>
-        </div>
+          </div>
+          {/* Les photos passent, deux fois de suite pour boucler sans couture */}
+          <div className={s.defile} aria-hidden="true">
+            {[...projets, ...projets].map((p, i) => p.image?.url && (
+              <span key={i}><Image src={p.image.url} alt="" fill sizes="320px" className="object-cover" /></span>
+            ))}
+          </div>
+        </section>
+
+        <div className="max-w-7xl mx-auto px-6 pt-12 pb-20">
 
         {/* Categories Filter */}
         <div className="flex flex-wrap gap-3 mb-10">
@@ -81,15 +94,15 @@ export default async function RealisationsPage({ searchParams }: { searchParams:
             return (
             <Fragment key={projet.slug}>
             {showYear && (
-              <div className="col-span-full flex items-center gap-4 pt-4 first:pt-0">
-                <span className="text-3xl md:text-4xl font-bold titre-couleur">{year ?? 'Sans date'}</span>
+              <div className="col-span-full flex items-center gap-6 pt-12 first:pt-4">
+                <span className="titre text-5xl md:text-7xl font-bold leading-none titre-couleur">{year ? <Counter target={String(year)} /> : 'Sans date'}</span>
                 <span className="h-px flex-1 bg-voile" aria-hidden="true" />
               </div>
             )}
             <Link
               prefetch={false}
               href={`/realisations/${projet.slug}`}
-              className="group bento-card rounded-2xl overflow-hidden carte"
+              className={`group bento-card rounded-3xl overflow-hidden carte ${i === 0 ? 'md:col-span-2 lg:row-span-2' : ''}`}
             >
               {/* Image */}
               <div className="aspect-video bg-voile relative overflow-hidden">
@@ -120,10 +133,10 @@ export default async function RealisationsPage({ searchParams }: { searchParams:
 
               {/* Content */}
               <div className="p-6">
-                <h2 className="text-xl font-semibold text-encre mb-2 group-hover:text-accent-2 transition-colors">
+                <h2 className={`${i === 0 ? 'text-2xl md:text-4xl' : 'text-xl'} font-bold leading-tight text-encre mb-3 decoration-tomate decoration-[3px] underline-offset-4 group-hover:underline`}>
                   {projet.title}
                 </h2>
-                <p className="text-encre-2 text-sm mb-4 line-clamp-2">{projet.excerpt}</p>
+                <p className={`text-encre-2 mb-4 ${i === 0 ? 'text-lg' : 'text-sm line-clamp-2'}`}>{projet.excerpt}</p>
 
                 <div className="flex items-center justify-between text-sm">
                   <div className="flex items-center gap-4 text-encre-2">
@@ -157,6 +170,8 @@ export default async function RealisationsPage({ searchParams }: { searchParams:
             <p className="text-encre-2">Aucun projet pour le moment</p>
           </div>
         )}
+        </div>
+        <CTASection />
       </main>
 
       <FooterServer site={homeData.site} social={homeData.social} />
