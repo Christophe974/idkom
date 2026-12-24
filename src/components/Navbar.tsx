@@ -6,6 +6,7 @@ import { preload } from 'react-dom';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { CloseCircleIcon, HamburgerMenuIcon } from './Icons';
+import Mouvement from './mouvement/Mouvement';
 
 interface NavbarProps {
   menus?: {
@@ -54,6 +55,7 @@ export default function Navbar({ menus }: NavbarProps) {
 
   return (
     <nav data-site-public aria-label="Menu principal" className="s-creme fixed top-0 z-50 w-full">
+      <Mouvement />
       <div className="max-w-7xl mx-auto px-6 h-[4.5rem] flex items-center justify-between gap-6">
         <Link prefetch={false} href="/" className="group flex items-center" aria-label="iDkom, accueil" onClick={() => setIsOpen(false)}>
           <Image

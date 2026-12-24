@@ -1,0 +1,154 @@
+/* Les démonstrations animées du site public (décembre 2026) */
+
+/* ---------- Compteur à rouleaux ---------- */
+.rouleau { position: relative; display: inline-block; font-variant-numeric: tabular-nums; }
+.rouleauxAttend .rouleau, .rouleauxRoule .rouleau { overflow: clip; height: 1lh; -webkit-text-fill-color: transparent; }
+.rouleauxAttend .rouleau::after, .rouleauxRoule .rouleau::after {
+  content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9';
+  position: absolute;
+  inset: 0 0 auto;
+  white-space: pre;
+  text-align: center;
+  -webkit-text-fill-color: currentColor;
+}
+.rouleauxRoule .rouleau::after {
+  animation: roule calc(1.1s + var(--rang) * 0.22s) cubic-bezier(0.2, 0.9, 0.25, 1.04) both;
+}
+@keyframes roule { to { transform: translateY(calc((10 + var(--n)) * -1lh)); } }
+
+/* ---------- Averse de badges ---------- */
+.badges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- Le stand qui se monte ---------- */
+/* Sans animation : le stand fini, de nuit, et les étapes en liste. */
+.montage { background: #1f0a1b; color: #fff1dc; }
+.montageCadre { max-width: 84rem; margin: auto; padding: 5rem 1.5rem; display: grid; gap: 2rem; }
+.montageTexte > h2 { color: #f2a900; }
+.montageEtapes { display: grid; gap: 1.75rem; margin-top: 1.5rem; }
+.montageEtapes p:first-child { font-size: 1.75rem; }
+.montageDessin { width: 100%; height: auto; overflow: visible; }
+.barre, .egaliseur { transform-box: fill-box; transform-origin: bottom; }
+@media (min-width: 1024px) { .montageCadre { grid-template-columns: 0.8fr 1.2fr; align-items: center; } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .montage { view-timeline-name: --montage; height: 480vh; background: #f2a900; }
+    .montageScene {
+      position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+      background: #f2a900; color: #4a1942;
+      animation: extinction linear both; animation-timeline: --montage; animation-range: contain 72% contain 77%;
+    }
+    .montageTexte > h2 { color: inherit; opacity: 0.85; }
+    .montageCadre { height: 100%; padding: 6rem 1.5rem 1rem; grid-template-rows: auto minmax(0, 1fr); gap: 0.5rem; }
+    .montageDessin { height: 100%; min-height: 0; }
+    .montageEtapes { position: relative; display: block; margin-top: 0.75rem; min-height: 13.5rem; }
+    .montageEtapes p:first-child { font-size: 2.3rem; }
+    .etape, .etapeFin { position: absolute; inset: 0 0 auto; }
+    .etape { animation: etape linear both; animation-timeline: --montage; animation-range: contain var(--a) contain var(--b); }
+    .etapeFin { animation: etapeFin linear both; animation-timeline: --montage; animation-range: contain var(--a) contain 82%; }
+
+    .pose, .tombe, .tendu, .allume, .surgit {
+      animation: pose linear both; animation-timeline: --montage; animation-range: contain var(--a) contain var(--b);
+    }
+    .tombe { animation-name: tombe; }
+    .tendu { animation-name: tendu; transform-box: fill-box; transform-origin: bottom; }
+    .allume { animation-name: allume; }
+    .surgit { animation-name: surgit; transform-origin: 0 0; }
+    @media (min-width: 1024px) {
+      .montageCadre { grid-template-columns: 0.8fr 1.2fr; grid-template-rows: 1fr; padding: 5.5rem 3rem 2rem; gap: 2rem; }
+      .montageEtapes { min-height: 19rem; }
+      .montageEtapes p:first-child { font-size: clamp(3rem, 4.6vw, 4.6rem); }
+    }
+  }
+}
+@keyframes extinction { to { background-color: #1f0a1b; color: #fff1dc; } }
+@keyframes etape {
+  0% { opacity: 0; transform: translateY(46px); }
+  18%, 84% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-46px); }
+}
+@keyframes etapeFin { from { opacity: 0; transform: translateY(46px); } to { opacity: 1; transform: none; } }
+@keyframes pose { 0% { opacity: 0; transform: translateY(-90px); } 60% { opacity: 1; } 85% { transform: translateY(5px); } 100% { opacity: 1; transform: none; } }
+@keyframes tombe { 0% { opacity: 0; transform: translateY(-190px); } 40% { opacity: 1; } 85% { transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
+@keyframes tendu { 0% { opacity: 0; transform: scaleY(0); } 10% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes allume { 0% { opacity: 0; } 30% { opacity: 1; } 50% { opacity: 0.2; } 100% { opacity: 1; } }
+@keyframes surgit { 0% { transform: scale(0); } 70% { transform: scale(1.12); } 100% { transform: none; } }
+
+/* ---------- Lumière et musique ---------- */
+.barre { animation: bat 1.4s ease-in-out infinite alternate; }
+.egaliseur { transform-origin: center; animation: bat 0.62s ease-in-out infinite alternate; }
+@keyframes bat { from { transform: scaleY(0.25); } to { transform: none; } }
+.ampoule { animation: scintille 1.9s ease-in-out infinite alternate; }
+@keyframes scintille { 0%, 55% { filter: brightness(1.15); } 100% { filter: brightness(0.6); } }
+.tubeVif { animation: tubeVif 0.54s steps(2, jump-none) infinite alternate; }
+@keyframes tubeVif { from { opacity: 0.35; } to { opacity: 1; } }
+.danseur { animation: danse 0.54s cubic-bezier(0.4, 0, 0.6, 1) infinite alternate; }
+@keyframes danse { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-17px) rotate(4deg); } }
+.roulette { animation: defile 0.9s linear infinite; }
+@keyframes defile { to { stroke-dashoffset: -16; } }
+
+/* ---------- Le curseur des heures ---------- */
+.curseur { appearance: none; display: block; width: 100%; height: 2.5rem; margin-top: 1rem; background: none; cursor: grab; touch-action: pan-y; }
+.curseur:active { cursor: grabbing; }
+.curseur::-webkit-slider-runnable-track { height: 0.8rem; border-radius: 0.4rem; background: linear-gradient(90deg, #f2a900 var(--k), #71466a var(--k)); }
+.curseur::-moz-range-track { height: 0.8rem; border-radius: 0.4rem; background: linear-gradient(90deg, #f2a900 var(--k), #71466a var(--k)); }
+.curseur::-webkit-slider-thumb { appearance: none; width: 2.2rem; height: 2.2rem; margin-top: -0.7rem; border-radius: 0.65rem; background: #e8442e; border: 4px solid #fff1dc; rotate: 12deg; }
+.curseur::-moz-range-thumb { width: 1.8rem; height: 1.8rem; border-radius: 0.65rem; background: #e8442e; border: 4px solid #fff1dc; rotate: 12deg; }
+
+/* ---------- Duel au buzzer ---------- */
+.feux { display: flex; align-items: flex-end; gap: 0.7rem; height: 11rem; }
+.feux span { width: 1.15rem; height: 100%; border-radius: 0.6rem; background: #71466a; transform-origin: bottom; transition: background-color 0.05s; }
+.feux[data-etat='repos'] span { animation: vague 2.2s ease-in-out calc(var(--i) * -0.22s) infinite; background: #f2a900; }
+.feux[data-etat='attend'] span { background: #e8442e; animation: tension 0.5s ease-in-out calc(var(--i) * 0.06s) infinite alternate; }
+.feux[data-etat='feu'] span { background: #4fe0a8; box-shadow: 0 0 34px #4fe0a8; }
+.feux[data-etat='resultat'] span { background: #3fae88; animation: vague 0.9s ease-in-out calc(var(--i) * -0.1s) infinite; }
+.feux[data-etat='faux'] span { background: #e8442e; transform: scaleY(0.22); transition: transform 0.35s cubic-bezier(0.3, 1.35, 0.5, 1); }
+@keyframes vague { 0%, 100% { transform: scaleY(0.4); } 50% { transform: none; } }
+@keyframes tension { from { opacity: 0.55; } to { opacity: 1; } }
+.buzzer {
+  display: grid; place-items: center; width: min(19rem, 74vw); aspect-ratio: 1; padding: 2.2rem;
+  border-radius: 50%; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+  color: #fff1dc; background: #e8442e; font-size: 1.7rem; font-weight: 700; line-height: 1.1; text-align: center;
+  box-shadow: inset 0 0 0 10px #ff6a52, 0 20px 0 #a92a18, 0 20px 0 14px #1f0a1b;
+  transition: transform 0.12s cubic-bezier(0.3, 1.35, 0.5, 1), box-shadow 0.12s, background-color 0.05s;
+}
+.buzzer:active { transform: translateY(15px); box-shadow: inset 0 0 0 10px #ff6a52, 0 5px 0 #a92a18, 0 5px 0 14px #1f0a1b; }
+.buzzer[data-etat='feu'] { color: #0f3a2a; background: #4fe0a8; box-shadow: inset 0 0 0 10px #8df2cb, 0 20px 0 #1f7a5c, 0 20px 0 14px #1f0a1b; font-size: 2.6rem; }
+.surgitVite { animation: surgitVite 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+@keyframes surgitVite { from { transform: scale(0.3) rotate(-8deg); } }
+.pousse { transform-origin: bottom; animation: pousse 0.4s cubic-bezier(0.3, 1.35, 0.5, 1); }
+@keyframes pousse { from { transform: scaleY(0); } }
+
+/* ---------- Bande de grands mots ---------- */
+.bande { overflow: clip; padding: 4rem 0 5rem; background: #fff1dc; }
+.bandeLigne span { display: inline-block; }
+.bandeLigne { font-size: clamp(3.6rem, 13vw, 12rem); font-weight: 800; line-height: 1.02; white-space: nowrap; padding-left: 1.5rem; text-wrap: nowrap; }
+@media (max-width: 1023px) { .bandeLigne { white-space: normal; text-wrap: wrap; } }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .bande { view-timeline-name: --bande; }
+    .bandeLigne { width: max-content; animation: traverse linear both; animation-timeline: --bande; animation-range: cover; }
+    .bandeRetour { animation-name: traverseRetour; }
+  }
+}
+@keyframes traverse { from { transform: translateX(22vw); } to { transform: translateX(calc(100vw - 100% - 6vw)); } }
+@keyframes traverseRetour { from { transform: translateX(calc(100vw - 100% - 14vw)); } to { transform: translateX(10vw); } }
+
+/* ---------- Le camion ---------- */
+.route { container-type: inline-size; position: relative; height: 7.5rem; margin-top: 3.5rem; overflow: clip; }
+.route::after { content: ''; position: absolute; inset: auto 0 0; height: 6px; background: repeating-linear-gradient(90deg, #fff1dc 0 46px, transparent 46px 78px); opacity: 0.7; }
+.camion { position: absolute; bottom: 4px; left: 0; height: 100%; width: auto; }
+.roue { transform-box: fill-box; transform-origin: center; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .route { view-timeline-name: --route; }
+    .camion { animation: roulez linear both; animation-timeline: --route; animation-range: cover; }
+    .roue { animation: tourne linear both; animation-timeline: --route; animation-range: cover; }
+  }
+}
+@keyframes roulez { from { transform: translateX(-100%); } to { transform: translateX(100cqw); } }
+@keyframes tourne { to { transform: rotate(1500deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .barre, .egaliseur, .ampoule, .tubeVif, .danseur, .roulette, .feux span, .surgitVite, .pousse { animation: none !important; }
+}

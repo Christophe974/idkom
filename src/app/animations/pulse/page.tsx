@@ -8,6 +8,7 @@ import FooterServer from '@/components/FooterServer';
 import Counter from '@/components/Counter';
 import ProjetCard from '@/components/ProjetCard';
 import { getHomepageData, getProjetBySlug, type Projet } from '@/lib/api';
+import PluieBadges from '@/components/mouvement/PluieBadges';
 
 // Page concept PULSE (nov. 2026) : le SEO passe au national. Les séminaires se vendent
 // partout en France avec nos concepts, et PULSE est le jeu qui les relie tous.
@@ -538,6 +539,7 @@ export default async function PulsePage() {
 
         {/* CTA final */}
         <section className="s-moutarde py-24 px-6">
+        <PluieBadges />
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
               Une soirée à <span className="titre-couleur">Lyon</span>, un séminaire à <span className="titre-couleur">Bordeaux</span>&nbsp;?

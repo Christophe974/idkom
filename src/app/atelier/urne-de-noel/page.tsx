@@ -392,7 +392,7 @@ export default async function UrneDeNoelPage() {
               [12, 'étapes de montage'],
             ] as [number, string][]).map(([n, label]) => (
               <div key={label}>
-                <Counter target={n} duration={1400} className="text-5xl md:text-6xl font-bold titre-couleur" />
+                <Counter target={n} className="text-5xl md:text-6xl font-bold titre-couleur" />
                 <p className="mt-2 text-sm text-encre-2">{label}</p>
               </div>
             ))}

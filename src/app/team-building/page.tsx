@@ -8,6 +8,8 @@ import FooterServer from '@/components/FooterServer';
 import Counter from '@/components/Counter';
 import ProjetCard from '@/components/ProjetCard';
 import { getHomepageData, getProjetBySlug, type Projet } from '@/lib/api';
+import PluieBadges from '@/components/mouvement/PluieBadges';
+import DuelBuzzer from '@/components/mouvement/DuelBuzzer';
 
 // Page pilier « team building » (16 nov. 2026). Dans Search Console, le team building est
 // devenu le plus gros groupe de requêtes hors marque (« team building besançon »,
@@ -375,6 +377,8 @@ export default async function TeamBuildingPage() {
           </div>
         </section>
 
+        <DuelBuzzer />
+
         {/* La recette */}
         <section className="s-vert py-24 px-6">
           <div className="max-w-7xl mx-auto">
@@ -532,6 +536,7 @@ export default async function TeamBuildingPage() {
 
         {/* CTA final */}
         <section className="s-moutarde py-24 px-6">
+        <PluieBadges />
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
               Combien serez-vous, <span className="titre-couleur">et où</span> ?

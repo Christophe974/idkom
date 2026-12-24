@@ -7,6 +7,7 @@ import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
 import ProjetCard from '@/components/ProjetCard';
 import { getHomepageData, getProjetBySlug, type Projet } from '@/lib/api';
+import PluieBadges from '@/components/mouvement/PluieBadges';
 
 // Page concept « Village Givré » (déc. 2026) : le goûter d'entreprise servi dans un village d'échoppes.
 // Cibles : « arbre de Noël entreprise », « goûter de Noël entreprise », « animation arbre de Noël CSE »,
@@ -614,6 +615,7 @@ export default async function VillageGivrePage() {
 
         {/* CTA final */}
         <section className="s-moutarde py-24 px-6">
+        <PluieBadges />
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
               Le Noël qui fait fondre <span className="titre-couleur">petits et grands</span>

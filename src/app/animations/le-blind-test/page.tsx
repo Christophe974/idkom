@@ -10,6 +10,7 @@ import TubesCanvas, { type Effet } from '@/components/pix-tube/TubesCanvas';
 import BlindTestDemo from '@/components/blind-test/BlindTestDemo';
 import TableauAnnonces from '@/components/quiz-party/TableauAnnonces';
 import { getHomepageData, getProjetBySlug, type Projet } from '@/lib/api';
+import PluieBadges from '@/components/mouvement/PluieBadges';
 
 // Page « Le Blind Test » (déc. 2026), demandée par Christophe : nos avantages face à Kahoot,
 // le clip en direct, les tubes et les lyres reliés au jeu, l'appel des tables comme à la gare.
@@ -740,6 +741,7 @@ export default async function BlindTestPage() {
 
         {/* CTA final */}
         <section className="s-moutarde py-24 px-6">
+        <PluieBadges />
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
               Vous choisissez la date. <span className="titre-couleur">On s&apos;occupe du show.</span>

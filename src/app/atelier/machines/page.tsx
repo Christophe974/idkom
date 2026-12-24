@@ -10,6 +10,7 @@ import MachineArt, { HeroStage, type MachineKind } from '@/components/machines/M
 import Reveal from '@/components/machines/Reveal';
 import styles from '@/components/machines/machines.module.css';
 import { getHomepageData } from '@/lib/api';
+import GravurePrenom from '@/components/mouvement/GravurePrenom';
 
 // Page « Nos machines » (déc. 2026) : le parc de l'atelier (impression 3D, laser, impression
 // couleur et textile) et des pièces qui en sont sorties. Les visuels des pièces sont des photos
@@ -360,7 +361,7 @@ export default async function MachinesPage() {
               [4, 'couleurs dans une même pièce'],
             ] as [number, string][]).map(([n, label]) => (
               <div key={label}>
-                <Counter target={n} duration={1200} className="text-5xl md:text-6xl font-bold titre-couleur" />
+                <Counter target={n} className="text-5xl md:text-6xl font-bold titre-couleur" />
                 <p className="mt-2 text-sm text-encre-2">{label}</p>
               </div>
             ))}
@@ -616,6 +617,8 @@ export default async function MachinesPage() {
             </div>
           </div>
         </section>
+
+        <GravurePrenom />
 
         {/* Les porte-clés qui défilent */}
         <section className="py-24">

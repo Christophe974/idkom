@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PluieBadges from '@/components/mouvement/PluieBadges';
 
 interface CTASectionProps {
   phone?: string;
@@ -8,6 +9,7 @@ interface CTASectionProps {
 export default function CTASection({ phone = '06 37 75 40 64' }: CTASectionProps) {
   return (
     <section id="contact" className="s-moutarde px-6 py-20 md:py-28">
+        <PluieBadges />
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-10">
         <div>
           <h2 className="text-5xl md:text-7xl font-bold leading-none text-encre">Un projet en tête ?</h2>

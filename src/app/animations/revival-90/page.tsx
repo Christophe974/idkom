@@ -7,6 +7,7 @@ import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
 import ProjetCard from '@/components/ProjetCard';
 import { getHomepageData, getProjetBySlug, type Projet } from '@/lib/api';
+import PluieBadges from '@/components/mouvement/PluieBadges';
 
 // Page concept Revival 90 (nov. 2026), deuxième page nationale après PULSE.
 // Cibles : « soirée années 90 entreprise », « soirée à thème années 90 », « blind test années 90 »,
@@ -459,6 +460,7 @@ export default async function Revival90Page() {
 
         {/* CTA final */}
         <section className="s-moutarde py-24 px-6">
+        <PluieBadges />
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
               Prêts à <span className="titre-couleur">rembobiner</span>&nbsp;?

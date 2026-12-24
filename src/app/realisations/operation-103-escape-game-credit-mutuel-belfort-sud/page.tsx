@@ -7,6 +7,7 @@ import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
 import ProjetCard from '@/components/ProjetCard';
 import { getHomepageData, getProjetBySlug, type Projet } from '@/lib/api';
+import PluieBadges from '@/components/mouvement/PluieBadges';
 
 // Réalisation « Opération 103 » pour le Crédit Mutuel Belfort Sud (vendredi 4 décembre 2026).
 // Page statique : elle passe devant /realisations/[slug] ; la ligne cms_projets du même slug ne sert
@@ -681,6 +682,7 @@ export default async function Operation103CreditMutuelPage() {
 
         {/* CTA */}
         <section className="s-moutarde py-24 px-6">
+        <PluieBadges />
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
               Votre équipe est <span className="titre-couleur">la prochaine cible</span>

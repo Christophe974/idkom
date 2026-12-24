@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import s from './home.module.css';
 
 const PIECES = [
@@ -12,12 +12,17 @@ const PIECES = [
   { nom: 'm', teinte: '#1f7a5c', trace: 'M154.5 28A5.5 5.5 0 0 1 160 22.5L200 22.5A5.5 5.5 0 0 1 205.5 28L205.5 50A5.5 5.5 0 0 1 194.5 50L194.5 33.5L185.5 33.5L185.5 50A5.5 5.5 0 0 1 174.5 50L174.5 33.5L165.5 33.5L165.5 50A5.5 5.5 0 0 1 154.5 50Z' },
 ];
 
+const VB = 207.5;
+
 /**
  * Le logo en grand, posé pièce par pièce : les lettres d'abord, le point du « i » en dernier.
- * Rendu en place côté serveur ; un clic le fait rejouer.
+ * Rendu en place côté serveur. À la souris, les pièces s'écartent au passage et se laissent
+ * attraper : lâchées, elles reviennent à leur place comme sur un ressort. Un clic rejoue la pose.
  */
 export default function LogoGeant() {
   const [partie, setPartie] = useState(0);
+  const svg = useRef<SVGSVGElement>(null);
+  const glisse = useRef(false);
 
   useEffect(() => {
     // On attend que la page défile vraiment ses images : un onglet en arrière-plan
@@ -26,9 +31,81 @@ export default function LogoGeant() {
     return () => cancelAnimationFrame(id);
   }, []);
 
+  useEffect(() => {
+    const el = svg.current;
+    if (!el || !partie || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const pieces = [...el.querySelectorAll('path')].map((n) => {
+      const b = n.getBBox();
+      return { n, cx: b.x + b.width / 2, cy: b.y + b.height / 2, x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0 };
+    });
+    let image = 0, tenue = -1, px = 0, py = 0, x0 = 0, y0 = 0, dedans = false;
+    const echelle = () => VB / el.getBoundingClientRect().width;
+
+    const boucle = () => {
+      image = 0;
+      let bouge = false;
+      pieces.forEach((p, i) => {
+        let bx = 0, by = 0;
+        if (i === tenue) { bx = px - x0; by = py - y0; }
+        else if (dedans) {
+          const dx = p.cx + p.x - px, dy = p.cy + p.y - py, d = Math.hypot(dx, dy) || 1, portee = tenue >= 0 ? 34 : 24;
+          if (d < portee) { const f = ((portee - d) / portee) * 9; bx = (dx / d) * f; by = (dy / d) * f; }
+        }
+        const raide = i === tenue ? 0.35 : 0.085, frein = i === tenue ? 0.6 : 0.86;
+        p.vx = (p.vx + (bx - p.x) * raide) * frein;
+        p.vy = (p.vy + (by - p.y) * raide) * frein;
+        p.vr = (p.vr + (p.vx * 2.2 - p.r) * 0.1) * 0.86;
+        p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        if (Math.abs(p.vx) + Math.abs(p.vy) + Math.abs(p.vr) + Math.abs(bx - p.x) + Math.abs(by - p.y) > 0.03) bouge = true;
+        else { p.x = bx; p.y = by; p.r = 0; }
+        p.n.style.translate = `${p.x.toFixed(2)}px ${p.y.toFixed(2)}px`;
+        p.n.style.rotate = `${p.r.toFixed(2)}deg`;
+      });
+      if (bouge) image = requestAnimationFrame(boucle);
+    };
+    const go = () => { image ||= requestAnimationFrame(boucle); };
+    const viser = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect(), k = echelle();
+      px = (e.clientX - r.left) * k - 1; py = (e.clientY - r.top) * k - 1;
+    };
+    const bouger = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' && tenue < 0) return;
+      viser(e); dedans = true;
+      if (tenue >= 0 && Math.hypot(px - x0, py - y0) > 2) glisse.current = true;
+      go();
+    };
+    const prendre = (e: PointerEvent) => {
+      glisse.current = false;
+      if (e.pointerType !== 'mouse' || e.button) return;
+      tenue = pieces.findIndex((p) => p.n === e.target);
+      if (tenue < 0) return;
+      viser(e); x0 = px; y0 = py;
+      e.preventDefault();
+    };
+    const lacher = () => { if (tenue >= 0) { tenue = -1; go(); } };
+    const sortir = () => { if (tenue < 0) { dedans = false; go(); } };
+
+    el.addEventListener('pointerdown', prendre);
+    el.addEventListener('pointerleave', sortir);
+    window.addEventListener('pointermove', bouger);
+    window.addEventListener('pointerup', lacher);
+    return () => {
+      cancelAnimationFrame(image);
+      el.removeEventListener('pointerdown', prendre);
+      el.removeEventListener('pointerleave', sortir);
+      window.removeEventListener('pointermove', bouger);
+      window.removeEventListener('pointerup', lacher);
+    };
+  }, [partie]);
+
   return (
-    <button type="button" className={s.logoBouton} onClick={() => setPartie((p) => p + 1)} aria-label="iDkom : rejouer la pose du logo">
-      <svg key={partie} viewBox="-1 -1 207.5 56.6" className={`${s.logo} ${partie ? s.logoPose : ''}`} aria-hidden="true">
+    <button
+      type="button"
+      className={s.logoBouton}
+      onClick={() => { if (!glisse.current) setPartie((p) => p + 1); glisse.current = false; }}
+      aria-label="iDkom : rejouer la pose du logo"
+    >
+      <svg ref={svg} key={partie} viewBox="-1 -1 207.5 56.6" className={`${s.logo} ${partie ? s.logoPose : ''}`} aria-hidden="true">
         {PIECES.map((p) => (
           <path key={p.nom} className={s[p.nom]} fill={p.teinte} d={p.trace} />
         ))}

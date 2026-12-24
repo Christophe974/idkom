@@ -7,6 +7,8 @@ import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
 import Counter from '@/components/Counter';
 import { getHomepageData } from '@/lib/api';
+import PluieBadges from '@/components/mouvement/PluieBadges';
+import MontageStand from '@/components/mouvement/MontageStand';
 
 export const metadata: Metadata = {
   title: 'Stand BeMatrix en France — Location & Installation',
@@ -266,6 +268,8 @@ export default async function BematrixPage() {
           </div>
         </section>
 
+        <MontageStand titre="Un stand BeMatrix, monté sous vos yeux" />
+
         {/* LEDskin Section */}
         <section className="s-vert py-24 px-6">
           <div className="max-w-7xl mx-auto">
@@ -517,6 +521,7 @@ export default async function BematrixPage() {
 
         {/* Final CTA */}
         <section className="s-moutarde py-24 px-6">
+        <PluieBadges />
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
               Besoin d'un <span className="titre-couleur">stand modulable</span> BeMatrix ?

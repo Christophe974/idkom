@@ -7,6 +7,7 @@ import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
 import TubesCanvas, { type Effet, type Tube } from '@/components/pix-tube/TubesCanvas';
 import { getHomepageData } from '@/lib/api';
+import PluieBadges from '@/components/mouvement/PluieBadges';
 
 // Page « show de lumière » (déc. 2026) : nos 12 Pix Tube 360 (Phocea Light) pilotés par notre
 // télécommande maison Pulse Lumière à travers le boîtier SoloLink.
@@ -527,6 +528,7 @@ export default async function ShowLumierePixTubePage() {
 
         {/* CTA final */}
         <section className="s-moutarde py-24 px-6">
+        <PluieBadges />
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
               Qu&apos;est-ce que vous voulez <span className="titre-couleur">faire apparaître</span>&nbsp;?

@@ -8,6 +8,8 @@ import FooterServer from '@/components/FooterServer';
 import Counter from '@/components/Counter';
 import ProjetCard from '@/components/ProjetCard';
 import { getHomepageData, getProjetBySlug, type Projet } from '@/lib/api';
+import PluieBadges from '@/components/mouvement/PluieBadges';
+import SalleSoiree from '@/components/mouvement/SalleSoiree';
 
 // Page pilier « animations » (oct. 2026) : le chiffre d'affaires vient des soirées,
 // séminaires et assemblées générales, plus que des stands. Cibles Search Console :
@@ -303,6 +305,8 @@ export default async function SeminaireSoireeEntreprisePage() {
           </div>
         </section>
 
+        <SalleSoiree />
+
         {/* Formats */}
         <section className="py-24 px-6">
           <div className="max-w-7xl mx-auto">
@@ -524,6 +528,7 @@ export default async function SeminaireSoireeEntreprisePage() {
 
         {/* CTA final */}
         <section className="s-moutarde py-24 px-6">
+        <PluieBadges />
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
               Un séminaire à <span className="titre-couleur">Besançon</span>, une soirée à <span className="titre-couleur">Belfort</span> ?

@@ -8,6 +8,7 @@ import FooterServer from '@/components/FooterServer';
 import Counter from '@/components/Counter';
 import ProjetCard from '@/components/ProjetCard';
 import { getHomepageData, getProjetBySlug, type Projet } from '@/lib/api';
+import PluieBadges from '@/components/mouvement/PluieBadges';
 
 // Page SEO locale : « location de stand montbéliard », « location de matériel événementiel
 // montbéliard / belfort », « transport événementiel belfort », « standiste mulhouse »…
@@ -457,6 +458,7 @@ export default async function LocationStandPage() {
 
         {/* CTA final */}
         <section className="s-moutarde py-24 px-6">
+        <PluieBadges />
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
               Un salon à <span className="titre-couleur">Montbéliard</span>, une soirée à <span className="titre-couleur">Belfort</span> ?

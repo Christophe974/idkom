@@ -180,6 +180,52 @@ body:has([data-site-public]) ::selection { background: #f2a900; color: #4a1942; 
 body:has([data-site-public]) .bento-card:hover { box-shadow: none; transform: translateY(-4px) rotate(-0.5deg); }
 body:has([data-site-public]) :is(.timeline-line, .steps-line) { background: #f2a900; opacity: 1; }
 
+body:has([data-site-public]) :is(.bouton, .bouton-2):active { transform: scale(0.95); }
+
+/* ---------- La bande de fin et son averse de badges ---------- */
+section:has(> [data-badges]) { position: relative; overflow: clip; padding-bottom: 12rem; }
+section:has(> [data-badges]) > :not([data-badges]) { position: relative; }
+
+body:has([data-site-public]) main { overflow-x: clip; }
+
+/* ---------- Mouvement (le reste est dans components/mouvement) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Le titre se pose à l'arrivée ; il reste visible dès la première image. */
+  body:has([data-site-public]) main h1 { animation: titre-pose 0.8s cubic-bezier(0.3, 1.35, 0.5, 1); }
+
+  @supports (animation-timeline: view()) {
+    /* Les cinq couleurs du logo se remplissent sous le menu à mesure qu'on lit. */
+    [data-site-public]::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 5px;
+      background: linear-gradient(90deg, #e8442e 20%, #f2a900 0 40%, #4a1942 0 60%, #ff7a59 0 80%, #1f7a5c 0);
+      animation: avancee linear both;
+      animation-timeline: scroll(root);
+      pointer-events: none;
+    }
+    /* Les bandes de couleur arrivent comme une grande pièce qu'on pose. */
+    body:has([data-site-public]) main > section:is(.s-nuit, .s-vert, .s-corail, .s-moutarde),
+    body:has([data-site-public]) main ~ section.s-moutarde {
+      animation: bande-pose linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    /* Les photos des cartes se recadrent pendant qu'elles passent. */
+    body:has([data-site-public]) main .overflow-hidden:has(> img) { view-timeline-name: --photo; }
+    body:has([data-site-public]) main .overflow-hidden > img {
+      animation: photo-passe linear both;
+      animation-timeline: --photo;
+      animation-range: cover;
+    }
+  }
+}
+@keyframes titre-pose { from { translate: 0 26px; rotate: -1.4deg; } }
+@keyframes avancee { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes bande-pose { from { clip-path: inset(0 5vw round 3.5rem); } to { clip-path: inset(0 0 round 0); } }
+@keyframes photo-passe { from { scale: 1.16; } to { scale: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
   .bouton, .bouton-2, .pave { transition: none; }
 }

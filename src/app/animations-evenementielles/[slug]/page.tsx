@@ -9,6 +9,7 @@ import FooterServer from '@/components/FooterServer';
 import { getHomepageData, getCityPageBySlug } from '@/lib/api';
 import { pageTitle } from '@/lib/seo';
 import type { CityPage as CityPageData, CityPageConcept } from '@/lib/api';
+import PluieBadges from '@/components/mouvement/PluieBadges';
 
 export const revalidate = 3600;
 
@@ -428,6 +429,7 @@ export default async function CityPage({ params }: PageProps) {
 
         {/* CTA */}
         <section className="s-moutarde py-24 px-6">
+        <PluieBadges />
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-encre mb-6">
               Un projet événementiel à <span className="titre-couleur">{city.city_name}</span> ?

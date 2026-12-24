@@ -12,6 +12,10 @@ import Nouveautes from '@/components/home/Nouveautes';
 import Picto, { type NomPicto } from '@/components/home/Picto';
 import Reveal from '@/components/home/Reveal';
 import s from '@/components/home/home.module.css';
+import Counter from '@/components/Counter';
+import Bande, { Camion } from '@/components/mouvement/Bande';
+import DuelBuzzer from '@/components/mouvement/DuelBuzzer';
+import MontageStand from '@/components/mouvement/MontageStand';
 
 export const revalidate = 300; // Revalidate every 5 minutes
 
@@ -122,7 +126,7 @@ export default async function Home() {
               {chiffres.map((c) => {
                 const contenu = (
                   <>
-                    <span className="titre block text-5xl lg:text-6xl font-bold leading-none">{c.nombre}</span>
+                    <span className="titre block text-5xl lg:text-6xl font-bold leading-none"><Counter target={c.nombre} /></span>
                     <span className="mt-2 block font-semibold leading-snug">{c.texte}</span>
                   </>
                 );
@@ -175,6 +179,8 @@ export default async function Home() {
           </div>
         </section>
 
+        <DuelBuzzer />
+
         {/* Réalisations et savoir-faire */}
         <section id="projets" className="s-blanc px-6 py-20 md:py-28 scroll-mt-16">
           <div className="max-w-7xl mx-auto">
@@ -206,6 +212,9 @@ export default async function Home() {
           </div>
         </section>
 
+        <Bande />
+        <MontageStand />
+
         {/* Témoignages */}
         {data.testimonials.length > 0 && (
           <section className="px-6 py-20 md:py-28">
@@ -236,6 +245,7 @@ export default async function Home() {
                 ))}
               </ul>
             </div>
+            <Camion />
           </section>
         )}
 
