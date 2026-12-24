@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { getHomepageData } from '@/lib/api';
-import ContactPageClient from './ContactPageClient';
+import PageContact from './ContactPage';
 
 export const revalidate = 300;
 
@@ -14,7 +14,7 @@ export default async function ContactPage() {
   const homeData = await getHomepageData();
 
   return (
-    <ContactPageClient
+    <PageContact
       site={homeData.site}
       social={homeData.social}
     />

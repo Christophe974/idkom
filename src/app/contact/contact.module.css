@@ -1,0 +1,35 @@
+/* Le logo se construit à mesure que le formulaire se remplit. */
+.logo { overflow: visible; }
+.piece { fill: #ecd3bd; transform-box: fill-box; transform-origin: center; transition: fill 0.25s ease; }
+.posee { fill: var(--teinte); }
+
+.choix { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.2s ease; }
+.choix:has(input:checked) { background: #ffffff; box-shadow: 0 0 0 3px #4a1942, 0 6px 0 3px #ebcba6; }
+.choix:has(input:focus-visible) { outline: 3px solid #e8442e; outline-offset: 5px; }
+.coche { opacity: 0; }
+.choix:has(input:checked) .coche { opacity: 1; }
+
+/* La bulle : un petit coin qui pointe vers la photo. */
+.bulle { position: relative; }
+.bulle::before {
+  content: '';
+  position: absolute;
+  left: -0.6rem;
+  top: 2.4rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 0.3rem;
+  background: inherit;
+  transform: rotate(45deg);
+}
+
+@media (hover: hover) { .choix:hover { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .posee { animation: pose 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .choix:has(input:checked) { transform: rotate(-1.5deg); }
+  .choix:has(input:checked) .coche { animation: pose 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .arrive { animation: arrive 0.35s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) { .choix { transition: none; } }
+@keyframes pose { from { transform: translateY(-14px) rotate(-14deg) scale(0.7); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(-8px); } }

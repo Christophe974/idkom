@@ -4,6 +4,10 @@ const DESSINS = {
   equipe: { grille: ['.J...J.', 'XXX.XXX', 'XXX.XXX', 'X.X.X.X'], x: '#e8442e', j: '#4a1942' },
   note: { grille: ['..XXXX', '..X..X', '..X..X', '.JJ.JJ', '.JJ.JJ'], x: '#4a1942', j: '#e8442e' },
   cadeau: { grille: ['.J.J.', 'XXJXX', 'XXJXX', 'XXJXX'], x: '#fff1dc', j: '#f2a900' },
+  stand: { grille: ['JJJJJJ', 'X....X', 'X.JJ.X', 'X.XX.X'], x: '#1f7a5c', j: '#f2a900' },
+  porteCle: { grille: ['.JJJ.', '.J.J.', '..J..', 'XXXXX', 'XXXXX', '.XXX.'], x: '#ff7a59', j: '#4a1942' },
+  ecran: { grille: ['XXXXXX', 'XJJJJX', 'XJJJJX', 'XXXXXX', '..XX..'], x: '#4a1942', j: '#f2a900' },
+  idee: { grille: ['XXX', '..X', '.XX', '...', '.J.'], x: '#1f7a5c', j: '#e8442e' },
 } as const;
 
 export type NomPicto = keyof typeof DESSINS;
