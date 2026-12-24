@@ -311,7 +311,7 @@ ${devisForm.message}`;
                 placeholder="Rechercher par référence ou désignation..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 rounded-xl carte text-encre placeholder:text-encre-2 focus:outline-none focus:border-aubergine/50 focus:ring-1 focus:ring-aubergine/50 transition-all"
+                className="w-full pl-12 pr-4 py-3 rounded-xl bg-voile border border-trait text-encre placeholder:text-encre-2 focus:outline-none focus:border-aubergine/50 focus:ring-1 focus:ring-aubergine/50 transition-all"
               />
               {search && (
                 <button
@@ -332,7 +332,7 @@ ${devisForm.message}`;
                 setCategorie(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-4 py-3 rounded-xl carte text-encre focus:outline-none focus:border-aubergine/50 focus:ring-1 focus:ring-aubergine/50 transition-all appearance-none cursor-pointer"
+              className="w-full px-4 py-3 rounded-xl bg-voile border border-trait text-encre focus:outline-none focus:border-aubergine/50 focus:ring-1 focus:ring-aubergine/50 transition-all appearance-none cursor-pointer"
               style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E")', backgroundPosition: 'right 0.75rem center', backgroundRepeat: 'no-repeat', backgroundSize: '1.25rem' }}
             >
               <option value="">Toutes catégories</option>
@@ -667,7 +667,7 @@ ${devisForm.message}`;
 
       {/* Devis Modal */}
       {showDevisModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 nuit bg-nuit/80 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 nuit bg-nuit/80 backdrop-blur-sm">
           <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl carte p-8">
             {devisSuccess ? (
               <div className="text-center py-12">
@@ -741,7 +741,7 @@ ${devisForm.message}`;
                       required
                       value={devisForm.entreprise}
                       onChange={(e) => setDevisForm({ ...devisForm, entreprise: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl carte text-encre focus:outline-none focus:border-aubergine/50"
+                      className="w-full px-4 py-3 rounded-xl bg-white border border-trait text-encre focus:outline-none focus:border-aubergine/50"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
@@ -752,7 +752,7 @@ ${devisForm.message}`;
                         required
                         value={devisForm.prenom}
                         onChange={(e) => setDevisForm({ ...devisForm, prenom: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl carte text-encre focus:outline-none focus:border-aubergine/50"
+                        className="w-full px-4 py-3 rounded-xl bg-white border border-trait text-encre focus:outline-none focus:border-aubergine/50"
                       />
                     </div>
                     <div>
@@ -762,7 +762,7 @@ ${devisForm.message}`;
                         required
                         value={devisForm.nom}
                         onChange={(e) => setDevisForm({ ...devisForm, nom: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl carte text-encre focus:outline-none focus:border-aubergine/50"
+                        className="w-full px-4 py-3 rounded-xl bg-white border border-trait text-encre focus:outline-none focus:border-aubergine/50"
                       />
                     </div>
                   </div>
@@ -774,7 +774,7 @@ ${devisForm.message}`;
                         required
                         value={devisForm.email}
                         onChange={(e) => setDevisForm({ ...devisForm, email: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl carte text-encre focus:outline-none focus:border-aubergine/50"
+                        className="w-full px-4 py-3 rounded-xl bg-white border border-trait text-encre focus:outline-none focus:border-aubergine/50"
                       />
                     </div>
                     <div>
@@ -783,7 +783,7 @@ ${devisForm.message}`;
                         type="tel"
                         value={devisForm.telephone}
                         onChange={(e) => setDevisForm({ ...devisForm, telephone: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl carte text-encre focus:outline-none focus:border-aubergine/50"
+                        className="w-full px-4 py-3 rounded-xl bg-white border border-trait text-encre focus:outline-none focus:border-aubergine/50"
                       />
                     </div>
                   </div>
@@ -794,7 +794,7 @@ ${devisForm.message}`;
                       value={devisForm.message}
                       onChange={(e) => setDevisForm({ ...devisForm, message: e.target.value })}
                       placeholder="Précisez vos dates d'événement, lieu de livraison..."
-                      className="w-full px-4 py-3 rounded-xl carte text-encre placeholder:text-encre-3 focus:outline-none focus:border-aubergine/50 resize-none"
+                      className="w-full px-4 py-3 rounded-xl bg-white border border-trait text-encre placeholder:text-encre-3 focus:outline-none focus:border-aubergine/50 resize-none"
                     />
                   </div>
                   <button
