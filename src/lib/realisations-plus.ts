@@ -121,7 +121,7 @@ export const REALISATIONS_PLUS: Record<string, RealisationPlus> = {
     clip: {
       titre: 'Ils ont même leur chanson',
       texte: '« Ça monte ! », le clip de la journée, avec leurs chiffres et leurs noms de l’Ouest dedans. Montez le son.',
-      youtube: 'xzQ7SeZ6YMk',
+      youtube: 'X42cqVu8Oi8',
       affiche: `${EIF}/clip-affiche.webp`,
       extrait: `${EIF}/clip-extrait.mp4`,
     },
