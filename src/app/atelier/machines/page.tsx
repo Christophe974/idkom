@@ -10,6 +10,7 @@ import MachineArt, { HeroStage, type MachineKind } from '@/components/machines/M
 import Reveal from '@/components/machines/Reveal';
 import styles from '@/components/machines/machines.module.css';
 import { getHomepageData } from '@/lib/api';
+import { IMAGE_PARTAGE } from '@/lib/seo';
 import GravurePrenom from '@/components/mouvement/GravurePrenom';
 
 // Page « Nos machines » (déc. 2026) : le parc de l'atelier (impression 3D, laser, impression
@@ -42,6 +43,7 @@ export const metadata: Metadata = {
     siteName: 'iDkom',
     locale: 'fr_FR',
     type: 'website',
+    images: [IMAGE_PARTAGE],
   },
 };
 

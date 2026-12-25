@@ -24,18 +24,17 @@ export const metadata: Metadata = {
   keywords: ["agence événementielle Montbéliard", "agence communication Montbéliard", "animation séminaire entreprise", "soirée d'entreprise", "team building", "animation assemblée générale", "agence événementielle Besançon", "animation entreprise Belfort", "bar à goodies", "Franche-Comté", "iDkom"],
   authors: [{ name: "iDkom" }],
   metadataBase: new URL("https://www.idkom.fr"),
+  // Ni titre ni description ici : chaque page reprend les siens. Les écrire ici faisait
+  // passer toutes les pages partagées sur LinkedIn ou Facebook pour la page d'accueil.
+  // « ./ » = l'adresse de la page affichée.
   openGraph: {
-    title: "iDkom | Animations, séminaires et soirées d'entreprise à Montbéliard",
-    description: "Agence événementielle à Montbéliard : animations de séminaires, soirées d'entreprise, team building et assemblées générales, à Belfort, Besançon et Mulhouse. 30 ans de terrain, 600+ projets.",
-    url: "https://www.idkom.fr",
+    url: "./",
     siteName: "iDkom",
     locale: "fr_FR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "iDkom | Animations, séminaires et soirées d'entreprise à Montbéliard",
-    description: "Agence événementielle à Montbéliard : animations de séminaires, soirées d'entreprise, team building et assemblées générales, à Belfort, Besançon et Mulhouse. 30 ans de terrain, 600+ projets.",
   },
   robots: {
     index: true,

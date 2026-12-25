@@ -32,6 +32,7 @@ import { WeddingDayTransition } from "@/components/mariage/sections/WeddingDayTr
 import { WeddingWrapped } from "@/components/mariage/sections/WeddingWrapped";
 import { WhyDifferent } from "@/components/mariage/sections/WhyDifferent";
 import { site } from "@/content/mariage/copy";
+import { IMAGE_PARTAGE } from "@/lib/seo";
 
 // Page concept « Le mariage iDkom » : le scroll raconte un mariage, de l'invitation au souvenir.
 // Univers visuel propre (src/app/mariage.css, components/mariage/), textes dans content/mariage/copy.ts,
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     "RSVP mariage en ligne",
   ],
   alternates: { canonical: URL, languages: { fr: URL } },
-  openGraph: { title: TITLE, description: site.description, url: URL, siteName: "iDkom", locale: "fr_FR", type: "website" },
+  openGraph: { title: TITLE, description: site.description, url: URL, siteName: "iDkom", locale: "fr_FR", type: "website", images: [IMAGE_PARTAGE] },
   twitter: { card: "summary_large_image", title: TITLE, description: site.description },
 };
 

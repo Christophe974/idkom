@@ -4,6 +4,7 @@ import { Icon } from '@iconify/react';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
 import { getHomepageData, getCityPages } from '@/lib/api';
+import { IMAGE_PARTAGE } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: "Animation d'entreprise par ville : séminaires, soirées, team building",
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
     siteName: 'iDkom',
     locale: 'fr_FR',
     type: 'website',
+    images: [IMAGE_PARTAGE],
   },
 };
 

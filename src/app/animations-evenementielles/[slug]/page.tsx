@@ -7,7 +7,7 @@ import { Icon } from '@iconify/react';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
 import { getHomepageData, getCityPageBySlug } from '@/lib/api';
-import { pageTitle } from '@/lib/seo';
+import { IMAGE_PARTAGE, pageTitle } from '@/lib/seo';
 import type { CityPage as CityPageData, CityPageConcept } from '@/lib/api';
 import PluieBadges from '@/components/mouvement/PluieBadges';
 
@@ -85,6 +85,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         siteName: 'iDkom',
         locale: 'fr_FR',
         type: 'website',
+        images: [IMAGE_PARTAGE],
       },
     };
   } catch {

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Icon } from '@iconify/react';
 import { getProjetBySlug, getProjets, getHomepageData } from '@/lib/api';
-import { pageTitle } from '@/lib/seo';
+import { pageTitle, partage } from '@/lib/seo';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
 import Counter from '@/components/Counter';
@@ -28,10 +28,13 @@ export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
   try {
     const projet = await getProjetBySlug(slug);
+    const title = pageTitle(projet.meta_title || projet.title);
+    const description = projet.excerpt || projet.meta_description;
     return {
-      title: pageTitle(projet.meta_title || projet.title),
-      description: projet.excerpt || projet.meta_description,
+      title,
+      description,
       alternates: { canonical: `https://www.idkom.fr/realisations/${slug}` },
+      ...partage({ title, description, path: `/realisations/${slug}`, image: projet.featured_image }),
     };
   } catch {
     return {

@@ -392,7 +392,7 @@ export default async function Operation103CreditMutuelPage() {
                 <Link prefetch={false} href="/atelier" className="bouton-2 inline-flex items-center gap-2 px-5 py-3 rounded-full transition-all text-sm">
                   <Icon icon="solar:printer-minimalistic-linear" width={18} /> Notre atelier
                 </Link>
-                <Link prefetch={false} href="/gravure" className="bouton-2 inline-flex items-center gap-2 px-5 py-3 rounded-full transition-all text-sm">
+                <Link prefetch={false} href="/atelier/machines" className="bouton-2 inline-flex items-center gap-2 px-5 py-3 rounded-full transition-all text-sm">
                   <Icon icon="solar:pen-new-square-linear" width={18} /> La gravure laser
                 </Link>
               </div>

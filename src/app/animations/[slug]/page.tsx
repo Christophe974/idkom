@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import { getAnimationBySlug, getHomepageData } from '@/lib/api';
-import { pageTitle } from '@/lib/seo';
+import { pageTitle, partage } from '@/lib/seo';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
 import GlowingImageFrame from '@/components/GlowingImageFrame';
@@ -19,10 +19,13 @@ export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
   try {
     const anim = await getAnimationBySlug(slug);
+    const title = pageTitle(anim.seo?.title || anim.title);
+    const description = anim.seo?.description || anim.excerpt;
     return {
-      title: pageTitle(anim.seo?.title || anim.title),
-      description: anim.seo?.description || anim.excerpt,
+      title,
+      description,
       alternates: { canonical: `https://www.idkom.fr/animations/${slug}` },
+      ...partage({ title, description, path: `/animations/${slug}`, image: anim.featured_image }),
     };
   } catch {
     return {
