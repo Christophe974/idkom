@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Icon } from '@iconify/react';
 import Link from 'next/link';
 
@@ -28,6 +28,20 @@ export default function CookieConsent() {
     }
   }, []);
 
+  // La bulle du tchat se place au-dessus du bandeau tant qu'il est là.
+  const bandeau = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = bandeau.current;
+    if (!isVisible || !el) return;
+    const racine = document.documentElement.style;
+    const mesure = new ResizeObserver(() => racine.setProperty('--hauteur-cookies', `${el.offsetHeight + 16}px`));
+    mesure.observe(el);
+    return () => {
+      mesure.disconnect();
+      racine.removeProperty('--hauteur-cookies');
+    };
+  }, [isVisible]);
+
   const handleAccept = () => {
     localStorage.setItem('cookie-consent', 'accepted');
     closePopup();
@@ -50,6 +64,7 @@ export default function CookieConsent() {
   if (document.querySelector('[data-site-public]')) {
     return (
       <div
+        ref={bandeau}
         role="region"
         aria-label="Cookies"
         className={`carte fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:max-w-sm z-50 rounded-3xl p-5 shadow-2xl shadow-aubergine/30 transition-all duration-300 ${

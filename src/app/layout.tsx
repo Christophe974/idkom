@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import CookieConsent from "@/components/CookieConsent";
+import Tchat from "@/components/tchat/Tchat";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -133,6 +134,7 @@ export default function RootLayout({
         />
         {children}
         <CookieConsent />
+        <Tchat />
       </body>
     </html>
   );

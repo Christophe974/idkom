@@ -72,7 +72,7 @@ export default async function ConfidentialitePage() {
                   <li>• Adresse email</li>
                   <li>• Numéro de téléphone</li>
                   <li>• Nom de l&apos;entreprise</li>
-                  <li>• Message (via formulaire de contact)</li>
+                  <li>• Message (via formulaire de contact ou tchat)</li>
                 </ul>
               </div>
               <div>
@@ -81,6 +81,7 @@ export default async function ConfidentialitePage() {
                   <li>• Adresse IP (anonymisée)</li>
                   <li>• Type de navigateur et système d&apos;exploitation</li>
                   <li>• Pages visitées et durée de visite</li>
+                  <li>• Pour le tchat : la page que vous regardez, en direct, sans votre identité ni votre adresse IP, afin de pouvoir vous proposer de l&apos;aide</li>
                   <li>• Source de trafic (référent)</li>
                 </ul>
               </div>
@@ -98,7 +99,7 @@ export default async function ConfidentialitePage() {
                 Vos données personnelles sont collectées et traitées pour les finalités suivantes :
               </p>
               <ul className="text-encre-2 space-y-2 ml-4">
-                <li>• <strong className="text-encre">Répondre à vos demandes</strong> : traitement de vos messages via le formulaire de contact</li>
+                <li>• <strong className="text-encre">Répondre à vos demandes</strong> : traitement de vos messages via le formulaire de contact ou le tchat</li>
                 <li>• <strong className="text-encre">Établir des devis</strong> : préparation de propositions commerciales personnalisées</li>
                 <li>• <strong className="text-encre">Améliorer nos services</strong> : analyse statistique anonymisée de la fréquentation du site</li>
                 <li>• <strong className="text-encre">Assurer le bon fonctionnement</strong> : maintenance technique et sécurité du site</li>
@@ -156,6 +157,7 @@ export default async function ConfidentialitePage() {
               </p>
               <ul className="text-encre-2 space-y-2 ml-4">
                 <li>• <strong className="text-encre">Demandes de contact</strong> : 3 ans à compter du dernier contact</li>
+                <li>• <strong className="text-encre">Tchat</strong> : 12 mois après le dernier message ; une simple visite sans message est effacée au plus tard 48 heures après</li>
                 <li>• <strong className="text-encre">Données clients</strong> : durée de la relation commerciale + 5 ans (obligations légales)</li>
                 <li>• <strong className="text-encre">Données de navigation</strong> : 13 mois maximum</li>
               </ul>
@@ -239,7 +241,7 @@ export default async function ConfidentialitePage() {
                   <Icon icon="solar:check-circle-linear" className="text-accent-3 mt-0.5" width={20} />
                   <div>
                     <p className="text-encre font-medium">Cookies strictement nécessaires</p>
-                    <p className="text-encre-2 text-sm">Indispensables au fonctionnement du site. Ne peuvent pas être désactivés.</p>
+                    <p className="text-encre-2 text-sm">Indispensables au fonctionnement du site. Ne peuvent pas être désactivés. Si vous écrivez dans le tchat, votre navigateur garde un identifiant qui permet de retrouver la conversation.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3 p-3 bg-moutarde/15 border border-moutarde/40 rounded-xl">
