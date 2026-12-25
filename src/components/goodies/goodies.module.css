@@ -1,0 +1,101 @@
+/* Bar à goodies : l'objet rond, l'essayage, les cinq objets et le coup de presse. */
+
+/* ---------- L'objet ---------- */
+.rond { position: relative; width: 100%; aspect-ratio: 1; }
+.rond:not(:has(> .dos))::before {
+  content: ''; position: absolute; inset: 1%; border-radius: 50%;
+  box-shadow: 4px 12px 24px 2px rgb(31 10 27 / 0.42), 2px 4px 7px rgb(31 10 27 / 0.35);
+}
+.coque, .disque { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; background: #fff; }
+.photo { position: absolute; max-width: none; translate: -50% -50%; user-select: none; }
+.bandeau, .brillant { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.bandeau text { font-family: 'Gabarito', 'Figtree', system-ui, sans-serif; font-weight: 700; text-anchor: middle; }
+/* L'anneau dépasse d'un cinquième au-dessus du porte-clés. */
+.anneau, .aAnneau .dos { position: absolute; left: 0; top: -20.8%; width: 100%; max-width: none; height: auto; }
+.anneau { scale: -1 1; }
+.dos { display: block; width: 100%; height: auto; filter: drop-shadow(0 9px 12px rgb(31 10 27 / 0.4)); }
+
+.prise .coque { cursor: grab; touch-action: none; }
+.tient .coque { cursor: grabbing; }
+
+/* ---------- L'essayage ---------- */
+.scene { position: relative; width: min(100%, 34rem); margin-inline: auto; aspect-ratio: 1.2; border-radius: 2rem; }
+.depose { outline: 4px dashed #f2a900; outline-offset: 8px; }
+.grand { position: absolute; left: 0; top: 0; width: 72%; rotate: -4deg; }
+.petit { position: absolute; right: 0; bottom: 2%; width: 40%; rotate: 9deg; }
+.fichier { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.fichier:focus-visible + label { outline: 3px solid #f2a900; outline-offset: 3px; }
+
+.reglages { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); }
+.champ { display: grid; gap: 0.5rem; align-content: start; }
+.champ > span { font-weight: 600; color: var(--color-encre); }
+.champ > input {
+  width: 100%; min-width: 0; padding: 0.7rem 1rem; border: 2px solid #4a1942; border-radius: 0.8rem;
+  background: #fff; color: #4a1942; font-size: 1.0625rem; font-weight: 600;
+}
+.pastilles { display: flex; align-items: center; gap: 0.5rem; min-height: 3rem; }
+.pastilles > * { flex: none; width: 2.1rem; height: 2.1rem; padding: 0; border: 2px solid #4a1942; border-radius: 50%; cursor: pointer; }
+.pastilles > [aria-pressed='true'] { outline: 3px solid #4a1942; outline-offset: 2px; }
+.pastilles > input { border-radius: 0.6rem; width: 2.9rem; margin-left: 0.25rem; overflow: hidden; background: #fff; }
+
+/* ---------- Les cinq objets ---------- */
+.cinq { display: grid; gap: 2.5rem 1.5rem; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cinq > li { grid-column: span 2; }
+.cinq > :nth-child(n + 4) { grid-column: span 3; }
+.tuile { display: grid; place-items: center; width: 100%; height: clamp(17rem, 25vw, 22rem); border-radius: 2rem; cursor: pointer; perspective: 1100px; }
+.pivot { position: relative; display: block; width: 15rem; max-width: 74%; aspect-ratio: 1; transform-style: preserve-3d; transition: transform 0.75s cubic-bezier(0.3, 1.25, 0.5, 1); }
+.menu .pivot { width: 11rem; margin-top: 1.8rem; }
+.recto, .verso { position: absolute; inset: 0; display: block; backface-visibility: hidden; }
+.verso, .retourne { transform: rotateY(180deg); }
+@media (hover: hover) { .tuile:hover .pivot:not(.retourne) { transform: rotateY(-16deg) rotate(-3deg); } }
+@media (max-width: 860px) {
+  .cinq { grid-template-columns: 1fr; }
+  .cinq > li, .cinq > :nth-child(n + 4) { grid-column: auto; }
+}
+
+/* ---------- Le coup de presse ---------- */
+.temps { display: grid; gap: 1.1rem; }
+.temps > li { padding-left: 1.2rem; border-left: 5px solid #71466a; transition: border-color 0.3s; }
+.temps > [data-actif] { border-color: #f2a900; }
+
+.etabli { position: relative; overflow: hidden; width: min(100%, 36rem); margin-inline: auto; aspect-ratio: 1; border-radius: 2rem; background: #ff7a59; }
+.etabli > * { position: absolute; transition: translate 0.7s cubic-bezier(0.3, 0, 0.2, 1), scale 0.7s, opacity 0.35s; }
+.confettis { inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.tablette { left: 14%; top: 21%; width: 72%; aspect-ratio: 1.38; padding: 3.2%; border-radius: 7% / 9.6%; background: #1f0a1b; rotate: -4deg; }
+.vue { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 0.6rem; background: #1f7a5c; }
+.vue > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 65%; }
+.tablette > i { position: absolute; left: 50%; bottom: 8%; width: 13%; aspect-ratio: 1; translate: -50% 0; border: 4px solid #fff; border-radius: 50%; background: #e8442e; }
+.etabli:not([data-temps='0']) > .tablette { translate: -140% -10%; }
+
+.imprimante { left: 13%; top: 8%; width: 74%; height: 22%; border-radius: 1.4rem; background: #4a1942; box-shadow: inset 0 -0.9rem 0 #1f0a1b; }
+.imprimante > b { position: absolute; right: 7%; top: 24%; width: 5%; aspect-ratio: 1; border-radius: 50%; background: #f2a900; }
+.etabli:not([data-temps='1']) > .imprimante { translate: 0 -160%; }
+.fente { left: 0; right: 0; top: 28%; bottom: 0; overflow: hidden; }
+.tirage {
+  position: absolute; left: 18%; top: 4%; width: 64%; aspect-ratio: 1.5; border-radius: 0.4rem; translate: 0 -112%; opacity: 0;
+  background: repeating-linear-gradient(135deg, #fff1dc 0 14px, #f8dcb8 14px 28px); box-shadow: 0 10px 22px rgb(74 25 66 / 0.35);
+}
+.tirage > span { position: absolute; left: 3%; top: 4%; padding: 0.1rem 0.45rem; border-radius: 0.4rem; background: #4a1942; color: #fff1dc; font-size: 0.8rem; font-weight: 700; }
+.tirage > .disque { inset: 7% auto auto 50%; height: 86%; aspect-ratio: 1; translate: -50% 0; }
+.etabli[data-temps='1'] .tirage { translate: 0 0; opacity: 1; transition: translate 1.7s cubic-bezier(0.25, 0.4, 0.4, 1) 0.45s; }
+
+.socle { left: 20%; bottom: 7%; width: 60%; height: 9%; border-radius: 1rem; background: #4a1942; box-shadow: 0 0.6rem 0 #1f0a1b; }
+.dessous { left: 27%; bottom: 14%; width: 46%; aspect-ratio: 1; }
+.tete { left: 24%; top: -22%; width: 52%; height: 48%; }
+.tete > i { position: absolute; left: 42%; top: 0; width: 16%; height: 72%; background: #1f0a1b; }
+.tete > b { position: absolute; inset: auto 0 0; height: 34%; border-radius: 1rem 1rem 0.5rem 0.5rem; background: #e8442e; box-shadow: inset 0 -0.7rem 0 #b52d1b; }
+.etabli:is([data-temps='0'], [data-temps='1']) > :is(.socle, .dessous, .tete) { opacity: 0; }
+.etabli:is([data-temps='0'], [data-temps='1']) > .tete { translate: 0 -60%; }
+.etabli:is([data-temps='0'], [data-temps='1']) > .dessous { scale: 1.25; }
+/* Avant le coup de presse, le rond de papier est posé à plat sur le socle. */
+.etabli:is([data-temps='2'], [data-temps='3']) > .dessous { translate: 0 6%; }
+.etabli[data-temps='3'] > .tete { translate: 0 62%; transition: translate 0.55s cubic-bezier(0.6, -0.2, 0.9, 0.6); }
+.etabli[data-temps='3'] > .dessous { scale: 1 0.42; translate: 0 32%; transition: scale 0.2s 0.38s, translate 0.2s 0.38s; }
+.etabli[data-temps='4'] > .tete { translate: 0 -60%; transition: translate 0.9s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.etabli[data-temps='4'] > .dessous { translate: 0 -14%; scale: 1.28; rotate: -5deg; transition: all 0.9s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.etabli[data-temps='4'] > .socle { translate: 0 220%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .etabli > *, .tirage, .pivot { transition: none !important; }
+}
