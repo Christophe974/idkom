@@ -493,7 +493,7 @@ export default async function TeamBuildingPage() {
           <div className="max-w-5xl mx-auto rounded-3xl encart p-8 md:p-12 text-center">
             <h2 className="text-2xl md:text-3xl font-bold text-encre mb-4">Le team building s&apos;inscrit dans un séminaire ?</h2>
             <p className="text-encre-2 max-w-2xl mx-auto mb-6">
-              Les jeux de la journée, la soirée à thème, l&apos;assemblée générale du lendemain : on écrit le séminaire en entier, avec un seul fil rouge.
+              Les jeux de la journée, la soirée à thème, l&apos;<Link prefetch={false} href="/animation-assemblee-generale" className="underline decoration-2 underline-offset-4">assemblée générale</Link> du lendemain : on écrit le séminaire en entier, avec un seul fil rouge.
             </p>
             <Link
               prefetch={false}

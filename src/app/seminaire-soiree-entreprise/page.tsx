@@ -111,8 +111,8 @@ const formats = [
     title: "L'assemblée générale qui se regarde",
     description:
       "Un quiz en direct pour faire passer le message, des collaborateurs filmés pour jouer les réponses, un vote à main levée sur téléphone. La salle reste jusqu'au bout.",
-    href: '/realisations/ag-credit-mutuel-belfort-centre-kinepolis-saynetes-quiz-bar-a-goodies',
-    linkLabel: "L'AG au Kinépolis de Belfort",
+    href: '/animation-assemblee-generale',
+    linkLabel: "L'animation d'assemblée générale",
   },
   {
     icon: 'solar:gift-linear',

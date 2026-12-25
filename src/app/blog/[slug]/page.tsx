@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import { getBlogArticleBySlug, getBlogArticles, getHomepageData } from '@/lib/api';
 import { sommaire, typo } from '@/lib/article';
-import { pageTitle } from '@/lib/seo';
+import { ficheArticle, filAriane, pageTitle } from '@/lib/seo';
+import DonneesStructurees from '@/components/DonneesStructurees';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
 import ArticleContent from '@/components/article/ArticleContent';
@@ -206,6 +207,25 @@ export default async function ArticlePage({ params }: PageProps) {
           </section>
         )}
       </main>
+
+      <DonneesStructurees
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            filAriane([{ nom: 'Blog', path: '/blog' }, { nom: article.title, path: `/blog/${article.slug}` }]),
+            // Pas de date de modification : `updated_at` bouge à chaque lecture comptée.
+            ficheArticle({
+              type: 'BlogPosting',
+              title: article.title,
+              description: article.meta_description || article.excerpt,
+              path: `/blog/${article.slug}`,
+              image: article.featured_image,
+              publie: article.published_at,
+              auteur: article.author_name?.startsWith('Christophe') ? 'Christophe Bracchini' : undefined,
+            }),
+          ],
+        }}
+      />
 
       <FooterServer site={homeData.site} social={homeData.social} />
     </>

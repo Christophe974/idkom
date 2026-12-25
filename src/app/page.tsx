@@ -19,7 +19,7 @@ import MontageStand from '@/components/mouvement/MontageStand';
 
 export const revalidate = 300; // Revalidate every 5 minutes
 
-const faqs = [
+const faqs: { q: string; a: string; lien?: { href: string; label: string } }[] = [
   {
     q: 'Où intervient iDkom ?',
     a: "Notre atelier est à Brevilliers, entre Belfort et Montbéliard. Nous animons des séminaires et des soirées d'entreprise à Montbéliard, Belfort, Besançon, Mulhouse, dans toute la Franche-Comté et l'Alsace, et partout en France quand l'événement l'exige.",
@@ -31,6 +31,7 @@ const faqs = [
   {
     q: 'Animez-vous les assemblées générales ?',
     a: "Oui : quiz en direct sur téléphone, collaborateurs filmés pour jouer les réponses, vote en salle, bar à goodies dans le hall. Nous l'avons fait pour plusieurs caisses du Crédit Mutuel, à Audincourt et au Kinépolis de Belfort.",
+    lien: { href: '/animation-assemblee-generale', label: "L'animation d'assemblée générale" },
   },
   {
     q: 'Quels sont les délais ?',
@@ -150,7 +151,7 @@ export default async function Home() {
               <h2 className="text-4xl md:text-5xl font-bold leading-[1.06] text-encre">Séminaires et soirées d&apos;entreprise</h2>
               <p className="mt-5 text-lg leading-relaxed">
                 Deux jours de formation, puis un saloon à la place de la salle de réunion : roulette, duels,
-                blind test, et des enchères à minuit. Soirées à thème, team building, assemblées générales :
+                blind test, et des enchères à minuit. Soirées à thème, team building, <Link prefetch={false} href="/animation-assemblee-generale" className="underline decoration-2 underline-offset-4">assemblées générales</Link> :
                 on écrit le déroulé, on apporte les écrans, le son et les jeux, et on anime jusqu&apos;au bout.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
@@ -257,7 +258,14 @@ export default async function Home() {
               {faqs.map((f, i) => (
                 <details key={f.q} open={i === 0} className={`${s.question} carte rounded-3xl`}>
                   <summary className="titre flex cursor-pointer items-center justify-between gap-5 px-6 py-5 text-xl font-bold leading-snug text-encre">{insecable(f.q)}</summary>
-                  <p className="px-6 pb-6 leading-relaxed">{f.a}</p>
+                  <p className="px-6 pb-6 leading-relaxed">
+                    {f.a}
+                    {f.lien && (
+                      <Link prefetch={false} href={f.lien.href} className="mt-4 block font-semibold text-encre underline decoration-tomate decoration-[3px] underline-offset-8">
+                        {f.lien.label}
+                      </Link>
+                    )}
+                  </p>
                 </details>
               ))}
             </div>

@@ -61,7 +61,7 @@ const jsonLd = {
       foundingDate: "1996",
       sameAs: [
         "https://www.instagram.com/idkom_atelier_phygital/",
-        "https://www.linkedin.com/company/idkom/",
+        "https://www.linkedin.com/company/agenceidkom/",
         "https://www.facebook.com/idkom.agence",
       ],
     },
@@ -83,8 +83,9 @@ const jsonLd = {
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 47.6217,
-        longitude: 6.8456,
+        // Zone artisanale de la Preusse (géoportail et OpenStreetMap concordent).
+        latitude: 47.5894,
+        longitude: 6.793,
       },
       areaServed: [
         { "@type": "City", name: "Besançon" },
@@ -112,11 +113,8 @@ const jsonLd = {
           closes: "18:00",
         },
       ],
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "5.0",
-        reviewCount: "16",
-      },
+      // Pas de note ici : Google n'affiche pas d'étoiles pour les avis qu'une entreprise
+      // publie sur elle-même, et un nombre écrit en dur devient faux au premier avis reçu.
     },
   ],
 };

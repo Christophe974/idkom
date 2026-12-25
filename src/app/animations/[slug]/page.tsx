@@ -2,7 +2,8 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import { getAnimationBySlug, getHomepageData } from '@/lib/api';
-import { pageTitle, partage } from '@/lib/seo';
+import { filAriane, pageTitle, partage } from '@/lib/seo';
+import DonneesStructurees from '@/components/DonneesStructurees';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
 import GlowingImageFrame from '@/components/GlowingImageFrame';
@@ -143,6 +144,25 @@ export default async function AnimationDetailPage({ params }: PageProps) {
           </div>
         </div>
       </main>
+
+      <DonneesStructurees
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            filAriane([{ nom: 'Animations', path: '/animations' }, { nom: anim.title, path: `/animations/${anim.slug}` }]),
+            {
+              '@type': 'Service',
+              name: anim.title,
+              serviceType: 'Animation événementielle',
+              description: anim.seo?.description || anim.excerpt,
+              image: anim.featured_image?.url,
+              url: `https://www.idkom.fr/animations/${anim.slug}`,
+              provider: { '@id': 'https://www.idkom.fr/#localbusiness' },
+              areaServed: { '@type': 'Country', name: 'France' },
+            },
+          ],
+        }}
+      />
 
       <FooterServer site={homeData.site} social={homeData.social} />
     </>

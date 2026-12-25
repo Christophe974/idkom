@@ -153,7 +153,7 @@ const themes = [
     icon: 'solar:chat-square-like-linear',
     title: 'Votre assemblée générale',
     description: "Un quiz sur vos messages, des réponses sur téléphone : à Audincourt, 113 sociétaires sur 130 ont joué.",
-    href: '/realisations/ag-credit-mutuel-audincourt-quiz-antifraude-live',
+    href: '/animation-assemblee-generale',
   },
   {
     icon: 'solar:pen-new-square-linear',

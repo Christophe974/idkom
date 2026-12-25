@@ -66,6 +66,8 @@ export interface Projet {
   };
   meta_title?: string;
   meta_description?: string;
+  published_at?: string;
+  updated_at?: string;
 }
 
 export interface BlogArticle {
@@ -267,7 +269,7 @@ export async function getHomepageData(): Promise<HomepageData> {
 
 // Projets / Réalisations — servi depuis Supabase (cms_projets). Forme identique à l'API PHP.
 const PROJET_BASE_FIELDS =
-  'legacy_id,title,slug,excerpt,client_name,location,surface,event_name,project_date,meta_title,meta_description,is_featured,published_at,' +
+  'legacy_id,title,slug,excerpt,client_name,location,surface,event_name,project_date,meta_title,meta_description,is_featured,published_at,updated_at,' +
   'category:cms_categories(id,name,color,slug,icon),' +
   'media:cms_medias!cms_projets_featured_image_id_fkey(url,alt_text,width,height)';
 const PROJET_DETAIL_SELECT =
@@ -294,6 +296,8 @@ function mapProjetBase(r: any): Projet {
       : undefined,
     meta_title: r.meta_title ?? undefined,
     meta_description: r.meta_description ?? undefined,
+    published_at: r.published_at ?? undefined,
+    updated_at: r.updated_at ?? undefined,
   };
 }
 
@@ -520,11 +524,12 @@ export interface Animation {
   seo?: { title: string; description: string };
   is_featured: boolean;
   published_at: string;
+  updated_at?: string;
 }
 
 // Animations — servies depuis Supabase (cms_animations). Forme identique à l'ancienne API PHP.
 const ANIM_SELECT =
-  'legacy_id,title,slug,excerpt,description,is_featured,published_at,meta_title,meta_description,' +
+  'legacy_id,title,slug,excerpt,description,is_featured,published_at,updated_at,meta_title,meta_description,' +
   'media:cms_medias!cms_animations_featured_image_id_fkey(url,alt_text,width,height),' +
   'steps:cms_animation_steps(id,step_order,title,description,photos)';
 
@@ -558,6 +563,7 @@ function mapAnimation(r: any, withSteps: boolean): Animation {
     seo: { title: r.meta_title || `${r.title} | iDkom`, description: r.meta_description || r.excerpt || '' },
     is_featured: !!r.is_featured,
     published_at: r.published_at ?? '',
+    updated_at: r.updated_at ?? undefined,
   };
 }
 

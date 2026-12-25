@@ -4,7 +4,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Icon } from '@iconify/react';
 import { getProjetBySlug, getProjets, getHomepageData } from '@/lib/api';
-import { pageTitle, partage } from '@/lib/seo';
+import { ficheArticle, filAriane, pageTitle, partage } from '@/lib/seo';
+import DonneesStructurees from '@/components/DonneesStructurees';
 import NavbarServer from '@/components/NavbarServer';
 import FooterServer from '@/components/FooterServer';
 import Counter from '@/components/Counter';
@@ -212,12 +213,33 @@ export default async function ProjetPage({ params }: PageProps) {
             </Link>
             <p className="mx-auto mt-8 max-w-7xl">
               <Link prefetch={false} href="/realisations" className="font-semibold text-encre underline decoration-tomate decoration-[3px] underline-offset-8">Toutes nos réalisations</Link>
+              {slug.startsWith('ag-') && (
+                <Link prefetch={false} href="/animation-assemblee-generale" className="ml-8 font-semibold text-encre underline decoration-tomate decoration-[3px] underline-offset-8">L’animation d’assemblée générale</Link>
+              )}
             </p>
           </section>
         )}
 
         <CTASection />
       </main>
+
+      <DonneesStructurees
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            filAriane([{ nom: 'Réalisations', path: '/realisations' }, { nom: projet.title, path: `/realisations/${slug}` }]),
+            ficheArticle({
+              type: 'Article',
+              title: projet.title,
+              description: projet.excerpt || projet.meta_description,
+              path: `/realisations/${slug}`,
+              image: projet.featured_image,
+              publie: projet.published_at,
+              modifie: projet.updated_at,
+            }),
+          ],
+        }}
+      />
 
       <FooterServer site={homeData.site} social={homeData.social} />
     </>

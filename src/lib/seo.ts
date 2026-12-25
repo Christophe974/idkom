@@ -45,3 +45,44 @@ export function partage({ title, description, path, image }: {
     },
   };
 }
+
+const SITE = 'https://www.idkom.fr';
+const ORGANISATION = { '@id': `${SITE}/#organization` };
+
+/** Fil d'Ariane pour Google : l'accueil, puis les étapes données dans l'ordre. */
+export function filAriane(etapes: { nom: string; path: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ nom: 'Accueil', path: '' }, ...etapes].map((e, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: e.nom,
+      item: `${SITE}${e.path}`,
+    })),
+  };
+}
+
+/** Un article ou une réalisation, avec sa photo et ses dates. */
+export function ficheArticle({ type, title, description, path, image, publie, modifie, auteur }: {
+  type: 'BlogPosting' | 'Article';
+  title: string;
+  description?: string | null;
+  path: string;
+  image?: ImagePartage;
+  publie?: string;
+  modifie?: string;
+  auteur?: string;
+}) {
+  return {
+    '@type': type,
+    headline: title,
+    description: description || undefined,
+    mainEntityOfPage: `${SITE}${path}`,
+    image: image?.url || undefined,
+    datePublished: publie || undefined,
+    dateModified: modifie || undefined,
+    author: auteur ? { '@type': 'Person', name: auteur, worksFor: ORGANISATION } : ORGANISATION,
+    publisher: ORGANISATION,
+    inLanguage: 'fr',
+  };
+}

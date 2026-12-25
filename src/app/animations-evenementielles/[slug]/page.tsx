@@ -370,6 +370,14 @@ export default async function CityPage({ params }: PageProps) {
               </Link>
               <Link
                 prefetch={false}
+                href="/animation-assemblee-generale"
+                className="bouton-2 inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all"
+              >
+                Animation d&apos;assemblée générale
+                <Icon icon="solar:arrow-right-linear" width={18} />
+              </Link>
+              <Link
+                prefetch={false}
                 href="/animations/village-givre"
                 className="bouton-2 inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all"
               >
