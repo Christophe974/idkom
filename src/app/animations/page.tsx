@@ -70,8 +70,8 @@ export default async function AnimationsPage() {
                 )}
                 {/* Gradient overlay on hover */}
 
-                {/* Steps count badge */}
-                {anim.steps_count && anim.steps_count > 0 && (
+                {/* Steps count badge (pas pour le bar à goodies : sa page dédiée n'affiche plus ces étapes) */}
+                {anim.slug !== 'le-bar-goodies' && anim.steps_count && anim.steps_count > 0 && (
                   <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-voile backdrop-blur-sm text-xs font-medium text-accent-3 flex items-center gap-1.5">
                     <Icon icon="solar:play-circle-linear" width={14} />
                     {anim.steps_count} étape{anim.steps_count > 1 ? 's' : ''}
