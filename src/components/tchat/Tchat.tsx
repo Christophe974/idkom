@@ -14,6 +14,8 @@ type Etat = { disponible: boolean; email: string | null; messages: Message[] };
 const MEMOIRE = 'idkom-tchat';
 /** Sans geste du visiteur depuis ce délai, la page ne se signale plus (onglet oublié). */
 const OUBLI_MS = 10 * 60_000;
+/** Bulle fermée : rythme auquel on regarde si l'équipe a écrit. */
+const VEILLE_MS = 10_000;
 /** Un message resté sans réponse ce temps : on propose de répondre par mail. */
 const PATIENCE_MS = 90_000;
 
@@ -49,10 +51,14 @@ async function parler(corps: Record<string, unknown>): Promise<(Etat & { ok: tru
   }
 }
 
+/** Le visiteur est en train d'écrire ailleurs dans la page (formulaire) : on ne lui couvre pas l'écran. */
+const occupe = () => Boolean(document.activeElement?.matches('input, textarea, select'));
+
 export default function Tchat() {
   const chemin = usePathname();
   const [visible, setVisible] = useState(false);
   const [ouvert, setOuvert] = useState(false);
+  const [seul, setSeul] = useState(false); // ouvert par un message de l'équipe, pas par le visiteur
   const [etat, setEtat] = useState<Etat | null>(null);
   const [texte, setTexte] = useState('');
   const [email, setEmail] = useState('');
@@ -61,6 +67,7 @@ export default function Tchat() {
   const [erreur, setErreur] = useState<string | null>(null);
   const [vus, setVus] = useState(0); // dernier message de l'équipe déjà lu
   const [maintenant, setMaintenant] = useState(0);
+  const refuse = useRef(false); // il a fermé après nous avoir lus : on ne rouvre plus de force, l'aperçu suffit
   const eveille = useRef(false);
   const dernierGeste = useRef(0);
   const liste = useRef<HTMLDivElement>(null);
@@ -77,10 +84,17 @@ export default function Tchat() {
     if (document.visibilityState !== 'visible') return;
     const r = await parler({ action: 'pouls', page: window.location.pathname, titre: document.title, lu: ouvert });
     setMaintenant(Date.now());
-    if (r.ok) setEtat({ disponible: r.disponible, email: r.email, messages: r.messages });
+    if (!r.ok) return;
+    setEtat({ disponible: r.disponible, email: r.email, messages: r.messages });
+    // L'équipe vient d'écrire : la conversation s'ouvre d'elle-même.
+    const recu = r.messages.findLast((m) => m.auteur === 'equipe');
+    if (!ouvert && recu && !recu.lu && !refuse.current && !occupe()) {
+      setSeul(true);
+      setOuvert(true);
+    }
   }, [ouvert]);
 
-  // La page se signale après un premier geste (un robot n'en fait pas), puis toutes les 20 s ;
+  // La page se signale après un premier geste (un robot n'en fait pas), puis toutes les 10 s ;
   // toutes les 3 s quand la conversation est ouverte.
   useEffect(() => {
     if (!visible) return;
@@ -98,7 +112,7 @@ export default function Tchat() {
     gestes.forEach((g) => window.addEventListener(g, geste, { passive: true }));
     const t = setInterval(() => {
       if (eveille.current && Date.now() - dernierGeste.current < OUBLI_MS) pouls();
-    }, ouvert ? 3000 : 20_000);
+    }, ouvert ? 3000 : VEILLE_MS);
     return () => {
       clearInterval(t);
       clearTimeout(depart);
@@ -118,13 +132,21 @@ export default function Tchat() {
   }, [ouvert, dernier?.id]);
 
   useEffect(() => {
-    if (ouvert && window.matchMedia('(pointer: fine)').matches) saisie.current?.focus();
-  }, [ouvert]);
+    if (ouvert && !seul && window.matchMedia('(pointer: fine)').matches) saisie.current?.focus();
+  }, [ouvert, seul]);
 
   const fermer = () => {
-    if (dernierEquipe) setVus(dernierEquipe.id);
+    if (dernierEquipe) {
+      setVus(dernierEquipe.id);
+      refuse.current = true;
+    }
     setOuvert(false);
     setTimeout(() => bulle.current?.focus(), 0);
+  };
+
+  const ouvrir = () => {
+    setSeul(false);
+    setOuvert(true);
   };
 
   const envoyer = async () => {
@@ -168,7 +190,7 @@ export default function Tchat() {
         <section
           role="dialog"
           aria-label="Tchat avec Christophe"
-          className={`s-creme ${styles.panneau}`}
+          className={`s-creme ${styles.panneau} ${seul ? styles.seul : ''}`}
           onKeyDown={(e) => e.key === 'Escape' && fermer()}
         >
           <header className={`s-nuit ${styles.tete}`}>
@@ -261,14 +283,14 @@ export default function Tchat() {
       )}
 
       {aLire && (
-        <button onClick={() => setOuvert(true)} className={`s-creme ${styles.apercu}`}>
+        <button onClick={ouvrir} className={`s-creme ${styles.apercu}`}>
           <span className="block text-sm font-bold text-encre">{aLire.prenom ?? 'Christophe'} vous écrit</span>
           <span className="mt-0.5 line-clamp-3 text-sm text-encre-2">{aLire.texte}</span>
         </button>
       )}
 
       {!ouvert && (
-        <button ref={bulle} onClick={() => setOuvert(true)} className={styles.bulle} aria-label={aLire ? 'Ouvrir le tchat, un message à lire' : 'Une question ? Ouvrir le tchat'}>
+        <button ref={bulle} onClick={ouvrir} className={styles.bulle} aria-label={aLire ? 'Ouvrir le tchat, un message à lire' : 'Une question ? Ouvrir le tchat'}>
           <span className={styles.point} /><span className={styles.point} /><span className={styles.point} />
           {aLire && <span className={styles.pastille}>1</span>}
         </button>
