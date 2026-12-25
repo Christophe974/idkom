@@ -14,7 +14,7 @@ export const revalidate = 300;
 
 export const metadata = {
   title: '600+ Projets événementiels — Stands, Digital & Salons',
-  description: 'Découvrez nos réalisations : stands BeMatrix pour salons professionnels, solutions digitales et événements d\'entreprise. La Poste, EDF, Crédit Mutuel nous font confiance.',
+  description: "Stands montés, soirées jouées, applis et objets fabriqués à l'atelier : les projets iDkom racontés en photos, de La Poste au Crédit Mutuel.",
   alternates: { canonical: 'https://www.idkom.fr/realisations' },
 };
 
