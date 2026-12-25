@@ -187,7 +187,7 @@ export default function Tchat() {
           <div ref={liste} className={styles.fil} aria-live="polite">
             {etat && (
               <p className={`${styles.message} ${styles.lui}`}>
-                {la
+                {la || dernierEquipe
                   ? 'Bonjour ! Une soirée, un séminaire, un stand en tête ? Racontez-moi, je vous réponds ici.'
                   : 'Bonjour ! Je ne suis pas devant mon écran. Écrivez-moi ici, je vous réponds par mail sous 48 h.'}
               </p>
