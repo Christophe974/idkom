@@ -1,0 +1,63 @@
+/* La page du cahier imprimé, en vrai : spirale, petits points, cases à cocher. */
+.page {
+  position: relative;
+  padding: 1.75rem 1.5rem 1rem 3.5rem;
+  border-radius: 1rem;
+  background: radial-gradient(#cdbcc9 1.1px, transparent 1.3px) 0 0 / 22px 22px, #fff;
+  box-shadow: 0 10px 0 #12513c;
+  color: #6b4164;
+  --color-encre: #4a1942;
+  --color-encre-2: #6b4164;
+  --color-accent: #c2321d;
+  text-align: left;
+}
+.spirale {
+  position: absolute;
+  inset: 1rem auto 1rem -0.7rem;
+  width: 2.4rem;
+  background:
+    radial-gradient(circle at 1.95rem 50%, #4a1942 0 4px, transparent 4.5px) 0 0 / 100% 30px,
+    linear-gradient(#d9ced6, #d9ced6) 0 12px / 1.9rem 0 no-repeat;
+}
+.spirale::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(transparent 0 12px, #f4edf2 12px 15px, #b9a9b5 15px 17px, transparent 17px 30px);
+  width: 2rem;
+  border-radius: 6px;
+}
+.case {
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 3px solid;
+  border-radius: 0.4rem;
+  transition: background-color 0.25s ease;
+}
+.case:nth-child(odd) { transform: rotate(-6deg); }
+.case:nth-child(even) { transform: rotate(5deg); }
+.zone { min-height: 10.5rem; display: grid; align-items: center; padding-block: 1rem; }
+.idee {
+  color: #4a1942;
+  font-size: clamp(1.6rem, 5.4vw, 2.5rem);
+  line-height: 1.12;
+  font-weight: 800;
+  text-wrap: balance;
+}
+.choix {
+  min-height: 2.75rem;
+  padding: 0.35rem 1rem;
+  border: 2.5px solid #4a1942;
+  border-radius: 0.8rem;
+  background: #fff;
+  color: #4a1942;
+  font-weight: 600;
+  cursor: pointer;
+}
+.choix[aria-pressed='true'] { background: #4a1942; color: #fff1dc; }
+@media (prefers-reduced-motion: no-preference) {
+  .idee { animation: tombe 0.5s cubic-bezier(0.3, 1.5, 0.5, 1); }
+  .choix { transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .choix:hover { transform: rotate(-2deg); }
+}
+@keyframes tombe { from { translate: 0 -28px; rotate: -3deg; opacity: 0; } }
